@@ -3,7 +3,11 @@
 A chat page on your domain that talks to your Foundry agent. The page is plain HTML. A small Python function sits behind it and holds the Azure sign-in details, so visitors never see them.
 
 ```
-frontend/index.html               the chat page
+frontend/index.html               the home page (greatwesternbooks.ai)
+frontend/tutor/index.html         the chat page (/tutor/)
+frontend/about/index.html         the About page
+frontend/assets/site.css          shared styles, matched to gregormilligan.com
+frontend/robots.txt, sitemap.xml  for Google and Bing
 frontend/staticwebapp.config.json  tells Azure to run the Python function
 api/chat/__init__.py              receives a question, asks your agent, returns the answer
 ```
@@ -59,6 +63,17 @@ Open the URL on the Static Web App's **Overview** page (`https://<something>.azu
 1. In the Static Web App, open **Custom domains**, then **Add**, then **Custom domain on other DNS**.
 2. Enter a subdomain such as `tutor.yourdomain.com`. A subdomain is simpler than the bare domain.
 3. Azure shows a **CNAME** record. Add it at the company where you bought the domain, then click **Validate**. Azure sets up HTTPS for you.
+
+## Step 7. Serve the home page on the main domain
+
+The home page, the About page and the tutor are all in this one Static Web App. The Free plan allows two custom domains, so it can answer on both `greatwesternbooks.ai` and `tutor.greatwesternbooks.ai`. Visitors to the `tutor.` address go straight to the chat.
+
+1. In the Static Web App, open **Custom domains**, then **Add**, then **Custom domain on other DNS**, and enter `greatwesternbooks.ai`.
+2. Azure asks you to prove you own it with a **TXT** record. In Cloudflare, add that TXT record, then click **Validate**. It can take a few minutes.
+3. In Cloudflare, remove the records that point the bare domain at GitHub Pages, and add a **CNAME** with name `@` and the target `<something>.azurestaticapps.net` from the Overview page. Cloudflare flattens it for the bare domain. Set it to **DNS only** (grey cloud).
+4. Optional: add `www` as a CNAME to the same target.
+
+Then add the site to Google Search Console and Bing Webmaster Tools, and submit `https://greatwesternbooks.ai/sitemap.xml`.
 
 ## Good to know
 
