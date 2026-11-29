@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ask the tutor · Great Western Books</title>
+<meta name="description" content="Ask a free AI tutor about the Great Books of the Western World, from Homer and Plato to Shakespeare and Darwin, and get answers that cite the text.">
+<link rel="canonical" href="https://greatwesternbooks.ai/tutor/">
+<meta property="og:title" content="Ask the tutor · Great Western Books">
+<meta property="og:description" content="A free AI tutor for the Great Books of the Western World. Answers cite the text.">
+<meta property="og:url" content="https://greatwesternbooks.ai/tutor/">
+<meta name="theme-color" content="#fcf8ef">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono&family=Spectral:wght@300;400;500&display=swap">
+<link rel="stylesheet" href="/assets/site.css">
+<style>
+  :root { --panel: var(--card); --quiet: var(--muted); --accent: var(--navy);
+          --accent-soft: #fbeec0; --you: var(--card-2); }
+  * { box-sizing: border-box; }
+  body { font-size: 17px; line-height: 1.6; }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 32px 16px 150px; }
+  .top { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px;
+         border-bottom: 1px solid var(--line); padding-bottom: 16px; margin-bottom: 20px; }
+  .top h1 { font-size: clamp(30px, 5vw, 40px); font-weight: 300; letter-spacing: -0.015em; line-height: 1.1; margin: 12px 0 6px; }
+  .top p:not(.kicker) { margin: 0; color: var(--quiet); font-size: 16px; }
+  button { font: inherit; cursor: pointer; }
+  .link { background: none; border: 1px solid var(--line); color: var(--quiet); border-radius: 999px;
+          padding: 4px 10px; font-size: .85rem; white-space: nowrap; }
+  .intro { color: var(--quiet); }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 4px; }
+  .chip { background: var(--panel); border: 1px solid var(--line); color: var(--ink); border-radius: 999px;
+          padding: 6px 12px; font-size: .9rem; text-align: left; }
+  .chip:hover { border-color: var(--accent); }
+  .msg { margin: 16px 0; padding: 12px 16px; border-radius: 10px; }
+  .msg.you { background: var(--you); margin-left: 15%; }
+  .msg.tutor { background: var(--panel); border: 1px solid var(--line); }
+  .msg.error { background: var(--accent-soft); color: var(--ink); }
+  .msg p { margin: 0 0 .7em; } .msg p:last-child { margin-bottom: 0; }
+  .who { font: 400 11px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase;
+         color: var(--quiet); margin-bottom: 6px; }
+  .sources { margin-top: 10px; padding-top: 8px; border-top: 1px solid var(--line);
+             font: 14px/1.45 var(--serif); color: var(--quiet); }
+  .sources ul { margin: 4px 0 0; padding-left: 18px; }
+  form { position: fixed; left: 0; right: 0; bottom: 0; background: var(--bg); border-top: 1px solid var(--line); }
+  .bar { max-width: 760px; margin: 0 auto; padding: 12px 16px; display: flex; gap: 8px; }
+  textarea { flex: 1; resize: none; min-height: 48px; max-height: 160px; padding: 12px; border-radius: 8px;
+             border: 1px solid var(--line); background: var(--panel); color: var(--ink); font: inherit; }
+  textarea:focus { outline: 2px solid var(--accent); outline-offset: -1px; }
+  .send { background: var(--accent); color: #fffdf6; border: 0; border-radius: 999px; padding: 0 22px; font-weight: 500; }
+  .send:disabled { opacity: .5; cursor: default; }
+  .note { max-width: 760px; margin: 0 auto; padding: 0 16px 10px; color: var(--quiet); font: 13px/1.4 var(--serif); }
+</style>
+</head>
+<body>
+<header class="site-header"><div class="container">
+  <a class="brand" href="/">Great Western Books</a>
+  <nav class="nav" aria-label="Main">
+    <a href="/tutor/" aria-current="page">Tutor</a>
+    <a href="/#books">Books</a>
+    <a href="/about/">About</a>
+  </nav>
+</div></header>
+<div class="wrap">
+  <div class="top">
+    <div>
+      <p class="kicker">Free AI tutor</p>
+      <h1>Ask the tutor</h1>
+      <p>Ask about the Great Books of the Western World. Answers cite the text.</p>
+    </div>
+    <button class="link" id="reset" type="button">New conversation</button>
+  </div>
+
+  <div id="log">
+    <div class="intro" id="intro">
+      <p>The tutor reads Plato, Aristotle, Shakespeare, Smith, Darwin and many more, and points you to the passages behind each answer. Try one of these:</p>
+      <div class="chips">
+        <button class="chip" type="button">Why does Socrates think the unexamined life is not worth living?</button>
+        <button class="chip" type="button">How do Hobbes and Locke differ on the state of nature?</button>
+        <button class="chip" type="button">What does Machiavelli say about whether it is better to be loved or feared?</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<form id="ask">
+  <div class="bar">
+    <textarea id="q" rows="1" maxlength="1500" placeholder="Ask a question about the books…" aria-label="Your question"></textarea>
+    <button class="send" id="send" type="submit">Ask</button>
+  </div>
+  <div class="note">Answers come only from public-domain texts and can still be wrong. Check the cited passage. <a href="/about/">About the tutor</a></div>
+</form>
+
+<script>
+  const log = document.getElementById('log');
+  const q = document.getElementById('q');
+  const send = document.getElementById('send');
+  let conversationId = null;
+  try { conversationId = sessionStorage.getItem('gb-conversation'); } catch (e) {}
+
+  function add(kind, text, sources) {
+    const intro = document.getElementById('intro');
+    if (intro) intro.remove();
+    const box = document.createElement('div');
+    box.className = 'msg ' + kind;
+    const who = document.createElement('div');
+    who.className = 'who';
+    who.textContent = kind === 'you' ? 'You' : kind === 'tutor' ? 'Tutor' : 'Notice';
+    box.appendChild(who);
+    for (const para of text.split(/\n{2,}/)) {
+      const p = document.createElement('p');
+      p.textContent = para.trim();
+      box.appendChild(p);
+    }
+    if (sources && sources.length) {
+      const s = document.createElement('div');
+      s.className = 'sources';
+      s.textContent = 'Sources searched';
+      const ul = document.createElement('ul');
+      for (const name of sources) {
+        const li = document.createElement('li');
+        li.textContent = name;
+        ul.appendChild(li);
+      }
+      s.appendChild(ul);
+      box.appendChild(s);
+    }
+    log.appendChild(box);
+    box.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    return box;
+  }
+
+  async function ask(text) {
+    text = text.trim();
+    if (!text || send.disabled) return;
+    add('you', text);
+    q.value = '';
+    send.disabled = true;
+    const waiting = add('tutor', 'Reading the books…');
+    try {
+      const r = await fetch('/api/chat', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ message: text, conversation_id: conversationId })
+      });
+      const data = await r.json().catch(() => ({}));
+      waiting.remove();
+      if (!r.ok) { add('error', data.error || 'Something went wrong. Please try again.'); return; }
+      conversationId = data.conversation_id;
+      try { sessionStorage.setItem('gb-conversation', conversationId); } catch (e) {}
+      add('tutor', data.reply || '(no answer)', data.sources);
+    } catch (e) {
+      waiting.remove();
+      add('error', 'Could not reach the tutor. Check your connection and try again.');
+    } finally {
+      send.disabled = false;
+      q.focus();
+    }
+  }
+
+  document.getElementById('ask').addEventListener('submit', e => { e.preventDefault(); ask(q.value); });
+  q.addEventListener('keydown', e => {
+    if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); ask(q.value); }
+  });
+  q.addEventListener('input', () => { q.style.height = 'auto'; q.style.height = Math.min(q.scrollHeight, 160) + 'px'; });
+  // A question passed from the home page (?q=...) is placed in the box, ready to send.
+  try {
+    const pre = new URLSearchParams(location.search).get('q');
+    if (pre) { q.value = pre.slice(0, 1500); q.dispatchEvent(new Event('input')); q.focus(); }
+  } catch (e) {}
+  document.querySelectorAll('.chip').forEach(c => c.addEventListener('click', () => ask(c.textContent)));
+  document.getElementById('reset').addEventListener('click', () => {
+    conversationId = null;
+    try { sessionStorage.removeItem('gb-conversation'); } catch (e) {}
+    location.href = '/tutor/';
+  });
+</script>
+</body>
+</html>
