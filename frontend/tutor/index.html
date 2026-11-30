@@ -54,11 +54,11 @@
              font: 14px/1.45 var(--serif); color: var(--quiet); }
   .sources ul { margin: 4px 0 0; padding-left: 18px; }
   form { position: fixed; left: 0; right: 0; bottom: 0; background: var(--bg); border-top: 1px solid var(--line); }
-  .bar { max-width: 760px; margin: 0 auto; padding: 12px 16px; display: flex; gap: 8px; }
-  textarea { flex: 1; resize: none; min-height: 48px; max-height: 160px; padding: 12px; border-radius: 8px;
+  .bar { max-width: 760px; margin: 0 auto; padding: 12px 16px; display: flex; align-items: flex-end; gap: 8px; }
+  textarea { flex: 1; resize: none; height: 48px; min-height: 48px; overflow-y: hidden; max-height: 160px; padding: 10px 12px; line-height: 26px; border-radius: 8px;
              border: 1px solid var(--line); background: var(--panel); color: var(--ink); font: inherit; }
   textarea:focus { outline: 2px solid var(--accent); outline-offset: -1px; }
-  .send { background: var(--accent); color: var(--on-navy); border: 0; border-radius: 999px; padding: 0 22px; font-weight: 500; }
+  .send { background: var(--accent); color: var(--on-navy); border: 0; border-radius: 999px; padding: 0 22px; height: 48px; font-weight: 500; }
   .send:disabled { opacity: .5; cursor: default; }
   .note { max-width: 760px; margin: 0 auto; padding: 0 16px 10px; color: var(--quiet); font: 13px/1.4 var(--serif); }
 </style>
@@ -192,6 +192,7 @@
     if (!text || send.disabled) return;
     add('you', text);
     q.value = '';
+    fitBox();
     send.disabled = true;
     const waiting = add('tutor', mode === 'guide' ? 'Finding passages for you…' : 'Reading the books…');
     try {
@@ -219,7 +220,15 @@
   q.addEventListener('keydown', e => {
     if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); ask(q.value); }
   });
-  q.addEventListener('input', () => { q.style.height = 'auto'; q.style.height = Math.min(q.scrollHeight, 160) + 'px'; });
+  // The box grows with the text up to 160px, then scrolls, and shrinks back when text is removed or sent.
+  function fitBox() {
+    q.style.height = 'auto';
+    const need = q.scrollHeight + 2;   // + the 1px border top and bottom
+    const h = need <= 50 ? 48 : Math.min(need, 160);
+    q.style.height = h + 'px';
+    q.style.overflowY = q.scrollHeight + 2 > 160 ? 'auto' : 'hidden';
+  }
+  q.addEventListener('input', fitBox);
   // A question passed from the home page (?q=...) is placed in the box, ready to send.
   try {
     const pre = new URLSearchParams(location.search).get('q');
