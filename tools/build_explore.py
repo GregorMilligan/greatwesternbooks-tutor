@@ -5,7 +5,7 @@ It writes frontend/timeline/, frontend/conversations/ and frontend/great-convers
 books.json holds one entry per UK-cleared work: dates are approximate dates of
 writing or first publication, and "form" is the type used for grouping.
 """
-import hashlib, html, json, pathlib, sys
+import hashlib, html, json, math, pathlib, re, sys
 from urllib.parse import quote
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -105,8 +105,13 @@ def page(slug, title, desc, current, body):
 KIND = {"drama": "plays", "poetry": "poetry", "novels": "novels",
         "philosophy": "ideas", "history": "ideas", "politics": "ideas", "economics-science": "ideas"}
 KINDS = [("plays", "Plays"), ("poetry", "Poetry"), ("novels", "Novels and stories"), ("ideas", "Philosophy, history and science")]
-LO, HI, BIN = -800, 1950, 25   # the time scale, and the width of each pile in years
-
+# The chart's time scale: 50-year piles, with the empty stretch between Augustine and Dante
+# drawn as a break in the axis so the centuries that have books get the room.
+LO, HI, BIN = -800, 1950, 50
+GAP = (450, 1300)
+CHART_W, GAP_W, PAD = 1032, 64, 4          # chart units; 1 unit is 1px when the page is at full width
+BINS_A, BINS_B = (GAP[0] - LO) // BIN, (HI - GAP[1]) // BIN
+BIN_W = (CHART_W - GAP_W - 2 * PAD) / (BINS_A + BINS_B)
 
 def jitter(key, n):
     return int(hashlib.md5(key.encode()).hexdigest(), 16) % n
@@ -126,32 +131,73 @@ def row(b):
             f'<a class="tl-ask" href="{ask_link(b)}" aria-label="Ask the tutor about {e(b["title"])}">Ask</a></li>')
 
 
-def piles():
-    """Each book is a small block, stacked on the 25-year period it was written in."""
-    span = HI - LO
-    bins = {}
-    for b in sorted(BOOKS, key=lambda b: (b["year"], b["title"])):
-        bins.setdefault((b["year"] - LO) // BIN, []).append(b)
-    cols = []
-    for i, bs in sorted(bins.items()):
-        left = i * BIN / span * 100
-        blocks = []
-        for b in bs:
-            w = 82 + jitter(b["id"], 19)            # % of the pile's width, so the stack looks hand-made
-            off = jitter(b["id"][::-1], 101 - w)
-            blocks.append(f'<a class="brick" data-k="{KIND[b["form"]]}" href="#{e(b["id"])}" style="width:{w}%;margin-left:{off}%" '
-                          f'data-t="{e(b["title"])}" data-a="{e(short_author(b))}" data-w="{e(b["when"])}" '
-                          f'aria-label="{e(b["title"])}, {e(short_author(b))}, {e(b["when"])}"></a>')
-        cols.append(f'<div class="pile" style="left:{left:.3f}%;width:{BIN / span * 100:.3f}%">{"".join(blocks)}</div>')
-    ticks = "".join(f'<span class="pile-tick" style="left:{(y - LO) / span * 100:.2f}%">{lab}</span>'
-                    for y, lab in [(-750, "750 BC"), (-500, "500 BC"), (-250, "250 BC"), (0, "AD 1"), (250, "250"), (500, "500"),
-                                   (750, "750"), (1000, "1000"), (1250, "1250"), (1500, "1500"), (1750, "1750"), (1900, "1900")])
-    gap_l, gap_r = (480 - LO) / span * 100, (1290 - LO) / span * 100
-    shake = (1595 - LO) / span * 100
-    notes = (f'<p class="pile-note" style="left:{gap_l:.2f}%;width:{gap_r - gap_l:.2f}%">Nothing in the library between Augustine (426) and Dante (around 1320)</p>'
-             f'<p class="pile-note pile-note-right" style="right:{100 - shake + 1.2:.2f}%">Shakespeare’s 38 plays and poems</p>')
-    return f'<div class="piles" role="group" aria-label="The 98 books stacked by the 25-year period they were written in">{"".join(cols)}{notes}{ticks}</div>'
+def chart_x(year):
+    """Horizontal position of a year on the chart, in chart units."""
+    if year < GAP[0]:
+        return PAD + (year - LO) / BIN * BIN_W
+    return PAD + BINS_A * BIN_W + GAP_W + (year - GAP[1]) / BIN * BIN_W
 
+
+def thickness(b):
+    """Longer books make thicker blocks, as on the home page shelf."""
+    return max(5.0, min(15.0, 3.8 + 2.3 * math.log(b.get("words", 20000) / 8000)))
+
+
+def piles():
+    """Each book is a block lying flat, stacked on the 50 years it was written in.
+    Shakespeare's 38 works go in one box, or their pile would dwarf everything else."""
+    shakes = [b for b in BOOKS if b["id"].startswith("william-shakespeare")]
+    bins = {}
+    for b in sorted([b for b in BOOKS if b not in shakes] + [None], key=lambda b: (b["year"], b["title"]) if b else (1590, "")):
+        year = b["year"] if b else 1590
+        bins.setdefault(year - (year - LO) % BIN, []).append(b)
+    stacks, top, tops = [], 0.0, {}
+    for start, bs in sorted(bins.items()):
+        x0, y = chart_x(start), 0.0
+        for b in bs:
+            if b is None:   # Shakespeare's box
+                w, h = BIN_W * 0.9, 36.0
+                x = x0 + (BIN_W - w) / 2
+                stacks.append((y + h, f'<a class="brick box" data-k="plays" href="#shakespeare" data-t="William Shakespeare" '
+                               f'data-a="37 plays and the Sonnets, in one box here" data-w="c. 1590–1613" '
+                               f'aria-label="William Shakespeare, 38 plays and poems, about 1590 to 1613">'
+                               f'<rect rx="1.5" x="{x:.1f}" width="{w:.1f}" height="{h:.1f}" data-y="{y:.1f}"/>'
+                               f'<rect class="slips" x="{x + 2.5:.1f}" width="{w - 5:.1f}" height="{h - 5:.1f}" data-y="{y + 2.5:.1f}"/></a>'))
+            else:
+                k = KIND[b["form"]]
+                w = BIN_W * 0.78 + jitter(b["id"], 5) * 0.9
+                x = x0 + jitter(b["id"][::-1], int((BIN_W - w) * 10) + 1) / 10
+                h = thickness(b)
+                band = f'<rect class="band" x="{x + w * 0.2:.1f}" width="{w * 0.1:.1f}" height="{h:.1f}" data-y="{y:.1f}"/>' if k == "plays" else ""
+                stacks.append((y + h, f'<a class="brick" data-k="{k}" href="#{e(b["id"])}" data-t="{e(b["title"])}" '
+                               f'data-a="{e(short_author(b))}" data-w="{e(b["when"])}" aria-label="{e(b["title"])}, {e(short_author(b))}, {e(b["when"])}">'
+                               f'<rect rx="1" x="{x:.1f}" width="{w:.1f}" height="{h:.1f}" data-y="{y:.1f}"/>{band}</a>'))
+            y += h + 1.5
+        top, tops[start] = max(top, y), y
+    height = math.ceil(top + 34)
+    base = height - 4                       # the axis is 4 units thick at the bottom
+
+    def flip(m):                            # y measured up from the axis becomes SVG's y measured down from the top
+        hgt, y = float(m.group(1)), float(m.group(2))
+        return f'height="{hgt:.1f}" y="{base - y - hgt:.1f}"'
+    bricks = re.sub(r'height="([\d.]+)" data-y="([\d.]+)"', flip, "".join(s for _, s in stacks))
+    gx0, gx1 = chart_x(GAP[0] - 0.01), chart_x(GAP[1])
+    axis = (f'<rect class="axis" x="0" y="{base}" width="{gx0 + 6:.1f}" height="4"/>'
+            f'<rect class="axis" x="{gx1 - 6:.1f}" y="{base}" width="{CHART_W - gx1 + 6:.1f}" height="4"/>'
+            f'<path class="axis-break" d="M{gx0 + 2:.1f} {base + 9} l8 -14 M{gx1 - 10:.1f} {base + 9} l8 -14 M{gx0 + 14:.1f} {base + 2} H{gx1 - 14:.1f}"/>')
+    pct = lambda v: f"{v / CHART_W * 100:.2f}%"
+    ticks = [(-800, "800 BC"), (-600, "600 BC"), (-400, "400 BC"), (-200, "200 BC"), (1, "AD 1"), (200, "200"), (400, "400"),
+             (1300, "1300"), (1400, "1400"), (1500, "1500"), (1600, "1600"), (1700, "1700"), (1800, "1800"), (1900, "1900")]
+    tick_html = "".join(f'<span class="pile-tick" style="left:{pct(chart_x(y))}">{lab}</span>' for y, lab in ticks)
+    note = (f'<p class="pile-note" style="left:{pct(gx0 - 40)};width:{pct(gx1 - gx0 + 80)};bottom:{46 / height * 100:.1f}%">'
+            f'No books in the library for almost 900 years</p>')
+    names = {-750: "Homer", -450: "Athens", -50: "Virgil", 400: "Augustine", 1300: "Dante", 1400: "Chaucer", 1550: "Shakespeare"}
+    note += "".join(f'<span class="pile-name" style="left:{pct(chart_x(y) + BIN_W / 2)};bottom:{(tops[y] + 9) / height * 100:.1f}%">{n}</span>'
+                    for y, n in names.items())
+    return (f'<div class="piles" role="group" aria-label="The 98 books stacked by the 50 years they were written in">'
+            f'<div class="piles-plot"><svg viewBox="0 0 {CHART_W} {height}" focusable="false">'
+            f'<defs><pattern id="slips" width="2.6" height="8" patternUnits="userSpaceOnUse"><rect width="1.1" height="8"/></pattern></defs>'
+            f'{bricks}{axis}</svg>{note}</div><div class="pile-ticks" aria-hidden="true">{tick_html}</div></div>')
 
 def timeline_body():
     counts = {k: sum(KIND[b["form"]] == k for b in BOOKS) for k, _ in KINDS}
@@ -170,7 +216,7 @@ def timeline_body():
                 if not placed:  # one grouped entry for Shakespeare's 38 works
                     placed = True
                     inner = "".join(row(s) for s in shakes)
-                    items.append(f'<li class="tl-row tl-group" data-k="plays poetry"><span class="tl-when">c. 1590–1613</span>'
+                    items.append(f'<li class="tl-row tl-group" id="shakespeare" data-k="plays poetry"><span class="tl-when">c. 1590–1613</span>'
                                  f'<span class="mini" data-k="plays" aria-hidden="true"></span>'
                                  f'<span class="tl-what"><span class="tl-title">William Shakespeare</span> '
                                  f'<span class="tl-author">37 plays and the Sonnets, in the rough order he wrote them</span>'
@@ -188,10 +234,10 @@ def timeline_body():
 
   <section class="piles-section" aria-labelledby="span-h">
     <h2 class="sr-only" id="span-h">The whole span at a glance</h2>
-    <ul class="shelf-key" aria-label="Colour key">{''.join(f'<li><span class="sw" data-k="{k}"></span>{e(l)}</li>' for k, l in KINDS)}</ul>
+    <ul class="shelf-key" aria-label="Colour key">{''.join(f'<li><span class="sw" data-k="{k}"></span>{e(l)}</li>' for k, l in KINDS)}<li><span class="sw sw-box"></span>Shakespeare’s 38 plays and poems, in one box</li></ul>
     <a class="skip-shelf sr-only" href="#tl-h">Skip to the list</a>
     <div class="piles-scroll">{piles()}</div>
-    <p class="shelf-caption" id="pile-caption" aria-live="polite"><span class="hint-hover">Each block is a book. Point at one to see what it is, or click to find it in the list.</span><span class="hint-touch">Each block is a book. Swipe along, and tap one to find it in the list.</span></p>
+    <p class="shelf-caption" id="pile-caption" aria-live="polite"><span class="hint-hover">Each block is a book, and longer books are thicker. Point at one to see what it is, or click to find it in the list.</span><span class="hint-touch">Each block is a book, and longer books are thicker. Swipe along, and tap one to find it in the list.</span></p>
   </section>
 
   <section aria-labelledby="tl-h" class="tl-section">
@@ -212,7 +258,7 @@ def timeline_body():
       if (on && !li.classList.contains("tl-group")) shown++;
     }});
     document.querySelectorAll(".tl-era").forEach(function (s) {{ s.hidden = !s.querySelector(".tl-era > .tl-list > .tl-row:not([hidden])"); }});
-    bricks.forEach(function (b) {{ b.classList.toggle("dim", f !== "all" && b.getAttribute("data-k") !== f); }});
+    bricks.forEach(function (b) {{ b.classList.toggle("dim", f !== "all" && b.getAttribute("data-k") !== f && !(f === "poetry" && b.classList.contains("box"))); }});
     tabs.forEach(function (t) {{ t.setAttribute("aria-pressed", t.getAttribute("data-filter") === f ? "true" : "false"); }});
     count.textContent = f === "all" ? "" : "Showing " + shown + " of {len(BOOKS)} books.";
   }}
@@ -233,7 +279,7 @@ def timeline_body():
   function reveal(id) {{
     var el = document.getElementById(id); if (!el || !el.classList.contains("tl-row")) return;
     if (el.hidden) apply("all");
-    var d = el.closest("details"); if (d) d.open = true;
+    var d = el.closest("details") || (el.classList.contains("tl-group") && el.querySelector("details")); if (d) d.open = true;
     el.scrollIntoView({{ block: "center" }});
     el.classList.add("flash"); setTimeout(function () {{ el.classList.remove("flash"); }}, 1800);
   }}
