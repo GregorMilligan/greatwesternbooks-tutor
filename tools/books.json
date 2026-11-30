@@ -7,7 +7,8 @@
   "url": "https://standardebooks.org/ebooks/homer/the-iliad/william-cullen-bryant",
   "year": -750,
   "when": "c. 750 BC",
-  "form": "poetry"
+  "form": "poetry",
+  "words": 153265
  },
  {
   "id": "homer__the-odyssey__william-cullen-bryant",
@@ -17,7 +18,8 @@
   "url": "https://standardebooks.org/ebooks/homer/the-odyssey/william-cullen-bryant",
   "year": -725,
   "when": "c. 725 BC",
-  "form": "poetry"
+  "form": "poetry",
+  "words": 117720
  },
  {
   "id": "sophocles__ajax__francis-storr",
@@ -27,7 +29,8 @@
   "url": "https://standardebooks.org/ebooks/sophocles/ajax/francis-storr",
   "year": -442,
   "when": "c. 440s BC",
-  "form": "drama"
+  "form": "drama",
+  "words": 11702
  },
  {
   "id": "sophocles__antigone__francis-storr",
@@ -37,7 +40,8 @@
   "url": "https://standardebooks.org/ebooks/sophocles/antigone/francis-storr",
   "year": -441,
   "when": "c. 441 BC",
-  "form": "drama"
+  "form": "drama",
+  "words": 10323
  },
  {
   "id": "herodotus__histories__g-c-macaulay",
@@ -47,7 +51,8 @@
   "url": "https://standardebooks.org/ebooks/herodotus/histories/g-c-macaulay",
   "year": -430,
   "when": "c. 430 BC",
-  "form": "history"
+  "form": "history",
+  "words": 307554
  },
  {
   "id": "sophocles__the-trachiniae__francis-storr",
@@ -57,7 +62,8 @@
   "url": "https://standardebooks.org/ebooks/sophocles/the-trachiniae/francis-storr",
   "year": -430,
   "when": "c. 430 BC",
-  "form": "drama"
+  "form": "drama",
+  "words": 10413
  },
  {
   "id": "sophocles__oedipus-rex__francis-storr",
@@ -67,7 +73,8 @@
   "url": "https://standardebooks.org/ebooks/sophocles/oedipus-rex/francis-storr",
   "year": -429,
   "when": "c. 429 BC",
-  "form": "drama"
+  "form": "drama",
+  "words": 12866
  },
  {
   "id": "aristophanes__the-birds__the-athenian-society",
@@ -77,7 +84,8 @@
   "url": "https://standardebooks.org/ebooks/aristophanes/the-birds/the-athenian-society",
   "year": -414,
   "when": "414 BC",
-  "form": "drama"
+  "form": "drama",
+  "words": 17003
  },
  {
   "id": "sophocles__electra__francis-storr",
@@ -87,7 +95,8 @@
   "url": "https://standardebooks.org/ebooks/sophocles/electra/francis-storr",
   "year": -413,
   "when": "c. 413 BC",
-  "form": "drama"
+  "form": "drama",
+  "words": 12188
  },
  {
   "id": "sophocles__philoctetes__francis-storr",
@@ -97,7 +106,8 @@
   "url": "https://standardebooks.org/ebooks/sophocles/philoctetes/francis-storr",
   "year": -409,
   "when": "409 BC",
-  "form": "drama"
+  "form": "drama",
+  "words": 12394
  },
  {
   "id": "sophocles__oedipus-at-colonus__francis-storr",
@@ -107,7 +117,8 @@
   "url": "https://standardebooks.org/ebooks/sophocles/oedipus-at-colonus/francis-storr",
   "year": -401,
   "when": "401 BC (staged after his death)",
-  "form": "drama"
+  "form": "drama",
+  "words": 14050
  },
  {
   "id": "thucydides__history-of-the-peloponnesian-war__richard-crawley",
@@ -117,7 +128,8 @@
   "url": "https://standardebooks.org/ebooks/thucydides/history-of-the-peloponnesian-war/richard-crawley",
   "year": -400,
   "when": "c. 400 BC",
-  "form": "history"
+  "form": "history",
+  "words": 204048
  },
  {
   "id": "plato__dialogues__benjamin-jowett",
@@ -126,8 +138,9 @@
   "translators": "Benjamin Jowett",
   "url": "https://standardebooks.org/ebooks/plato/dialogues/benjamin-jowett",
   "year": -380,
-  "when": "c. 399–347 BC",
-  "form": "philosophy"
+  "when": "c. 399\u2013347 BC",
+  "form": "philosophy",
+  "words": 1204422
  },
  {
   "id": "aristotle__nicomachean-ethics__f-h-peters",
@@ -137,7 +150,8 @@
   "url": "https://standardebooks.org/ebooks/aristotle/nicomachean-ethics/f-h-peters",
   "year": -340,
   "when": "c. 340 BC",
-  "form": "philosophy"
+  "form": "philosophy",
+  "words": 91459
  },
  {
   "id": "virgil__the-eclogues__john-dryden",
@@ -147,7 +161,8 @@
   "url": "https://standardebooks.org/ebooks/virgil/the-eclogues/john-dryden",
   "year": -38,
   "when": "c. 38 BC",
-  "form": "poetry"
+  "form": "poetry",
+  "words": 9664
  },
  {
   "id": "virgil__the-georgics__john-dryden",
@@ -157,7 +172,8 @@
   "url": "https://standardebooks.org/ebooks/virgil/the-georgics/john-dryden",
   "year": -29,
   "when": "29 BC",
-  "form": "poetry"
+  "form": "poetry",
+  "words": 24373
  },
  {
   "id": "virgil__the-aeneid__john-dryden",
@@ -167,7 +183,8 @@
   "url": "https://standardebooks.org/ebooks/virgil/the-aeneid/john-dryden",
   "year": -19,
   "when": "19 BC",
-  "form": "poetry"
+  "form": "poetry",
+  "words": 106325
  },
  {
   "id": "epictetus__discourses__george-long",
@@ -177,7 +194,8 @@
   "url": "https://standardebooks.org/ebooks/epictetus/discourses/george-long",
   "year": 108,
   "when": "c. AD 108",
-  "form": "philosophy"
+  "form": "philosophy",
+  "words": 158091
  },
  {
   "id": "marcus-aurelius__meditations__george-long",
@@ -186,8 +204,9 @@
   "translators": "George Long",
   "url": "https://standardebooks.org/ebooks/marcus-aurelius/meditations/george-long",
   "year": 175,
-  "when": "c. AD 170–180",
-  "form": "philosophy"
+  "when": "c. AD 170\u2013180",
+  "form": "philosophy",
+  "words": 45350
  },
  {
   "id": "augustine-of-hippo__the-city-of-god__marcus-dods_george-wilson_j-j-smith",
@@ -196,8 +215,9 @@
   "translators": "Marcus Dods, George Wilson, J. J. Smith",
   "url": "https://standardebooks.org/ebooks/augustine-of-hippo/the-city-of-god/marcus-dods_george-wilson_j-j-smith",
   "year": 426,
-  "when": "AD 413–426",
-  "form": "philosophy"
+  "when": "AD 413\u2013426",
+  "form": "philosophy",
+  "words": 437758
  },
  {
   "id": "dante-alighieri__the-divine-comedy__henry-wadsworth-longfellow",
@@ -206,8 +226,9 @@
   "translators": "Henry Wadsworth Longfellow",
   "url": "https://standardebooks.org/ebooks/dante-alighieri/the-divine-comedy/henry-wadsworth-longfellow",
   "year": 1320,
-  "when": "c. 1308–1320",
-  "form": "poetry"
+  "when": "c. 1308\u20131320",
+  "form": "poetry",
+  "words": 312214
  },
  {
   "id": "geoffrey-chaucer__the-canterbury-tales",
@@ -216,18 +237,20 @@
   "translators": "",
   "url": "https://standardebooks.org/ebooks/geoffrey-chaucer/the-canterbury-tales",
   "year": 1400,
-  "when": "c. 1387–1400",
-  "form": "poetry"
+  "when": "c. 1387\u20131400",
+  "form": "poetry",
+  "words": 183791
  },
  {
   "id": "niccolo-machiavelli__the-prince__w-k-marriott",
   "title": "The Prince",
-  "authors": "Niccolò Machiavelli",
+  "authors": "Niccol\u00f2 Machiavelli",
   "translators": "W. K. Marriott",
   "url": "https://standardebooks.org/ebooks/niccolo-machiavelli/the-prince/w-k-marriott",
   "year": 1513,
   "when": "written 1513, published 1532",
-  "form": "politics"
+  "form": "politics",
+  "words": 34161
  },
  {
   "id": "william-shakespeare__the-two-gentlemen-of-verona",
@@ -237,7 +260,8 @@
   "url": "https://standardebooks.org/ebooks/william-shakespeare/the-two-gentlemen-of-verona",
   "year": 1590,
   "when": "c. 1590",
-  "form": "drama"
+  "form": "drama",
+  "words": 18158
  },
  {
   "id": "william-shakespeare__henry-vi-part-ii",
@@ -247,7 +271,8 @@
   "url": "https://standardebooks.org/ebooks/william-shakespeare/henry-vi-part-ii",
   "year": 1591,
   "when": "c. 1591",
-  "form": "drama"
+  "form": "drama",
+  "words": 26551
  },
  {
   "id": "william-shakespeare__henry-vi-part-iii",
@@ -257,7 +282,8 @@
   "url": "https://standardebooks.org/ebooks/william-shakespeare/henry-vi-part-iii",
   "year": 1591,
   "when": "c. 1591",
-  "form": "drama"
+  "form": "drama",
+  "words": 25704
  },
  {
   "id": "william-shakespeare__the-taming-of-the-shrew",
@@ -267,7 +293,8 @@
   "url": "https://standardebooks.org/ebooks/william-shakespeare/the-taming-of-the-shrew",
   "year": 1591,
   "when": "c. 1591",
-  "form": "drama"
+  "form": "drama",
+  "words": 22036
  },
  {
   "id": "william-shakespeare__henry-vi-part-i",
@@ -277,7 +304,8 @@
   "url": "https://standardebooks.org/ebooks/william-shakespeare/henry-vi-part-i",
   "year": 1592,
   "when": "c. 1592",
-  "form": "drama"
+  "form": "drama",
+  "words": 22583
  },
  {
   "id": "william-shakespeare__titus-andronicus",
@@ -287,7 +315,8 @@
   "url": "https://standardebooks.org/ebooks/william-shakespeare/titus-andronicus",
   "year": 1592,
   "when": "c. 1592",
-  "form": "drama"
+  "form": "drama",
+  "words": 21534
  },
  {
   "id": "william-shakespeare__richard-iii",
@@ -297,7 +326,8 @@
   "url": "https://standardebooks.org/ebooks/william-shakespeare/richard-iii",
   "year": 1593,
   "when": "c. 1593",
-  "form": "drama"
+  "form": "drama",
+  "words": 31025
  },
  {
   "id": "william-shakespeare__the-comedy-of-errors",
@@ -307,27 +337,30 @@
   "url": "https://standardebooks.org/ebooks/william-shakespeare/the-comedy-of-errors",
   "year": 1594,
   "when": "c. 1594",
-  "form": "drama"
+  "form": "drama",
+  "words": 16157
  },
  {
   "id": "william-shakespeare__a-midsummer-nights-dream",
-  "title": "A Midsummer Night’s Dream",
+  "title": "A Midsummer Night\u2019s Dream",
   "authors": "William Shakespeare",
   "translators": "",
   "url": "https://standardebooks.org/ebooks/william-shakespeare/a-midsummer-nights-dream",
   "year": 1595,
   "when": "c. 1595",
-  "form": "drama"
+  "form": "drama",
+  "words": 17114
  },
  {
   "id": "william-shakespeare__loves-labours-lost",
-  "title": "Love’s Labour’s Lost",
+  "title": "Love\u2019s Labour\u2019s Lost",
   "authors": "William Shakespeare",
   "translators": "",
   "url": "https://standardebooks.org/ebooks/william-shakespeare/loves-labours-lost",
   "year": 1595,
   "when": "c. 1595",
-  "form": "drama"
+  "form": "drama",
+  "words": 22577
  },
  {
   "id": "william-shakespeare__richard-ii",
@@ -337,7 +370,8 @@
   "url": "https://standardebooks.org/ebooks/william-shakespeare/richard-ii",
   "year": 1595,
   "when": "c. 1595",
-  "form": "drama"
+  "form": "drama",
+  "words": 23195
  },
  {
   "id": "william-shakespeare__romeo-and-juliet",
@@ -347,7 +381,8 @@
   "url": "https://standardebooks.org/ebooks/william-shakespeare/romeo-and-juliet",
   "year": 1595,
   "when": "c. 1595",
-  "form": "drama"
+  "form": "drama",
+  "words": 25706
  },
  {
   "id": "william-shakespeare__king-john",
@@ -357,7 +392,8 @@
   "url": "https://standardebooks.org/ebooks/william-shakespeare/king-john",
   "year": 1596,
   "when": "c. 1596",
-  "form": "drama"
+  "form": "drama",
+  "words": 21667
  },
  {
   "id": "william-shakespeare__henry-iv-part-i",
@@ -367,7 +403,8 @@
   "url": "https://standardebooks.org/ebooks/william-shakespeare/henry-iv-part-i",
   "year": 1597,
   "when": "c. 1597",
-  "form": "drama"
+  "form": "drama",
+  "words": 25574
  },
  {
   "id": "william-shakespeare__the-merchant-of-venice",
@@ -377,7 +414,8 @@
   "url": "https://standardebooks.org/ebooks/william-shakespeare/the-merchant-of-venice",
   "year": 1597,
   "when": "c. 1597",
-  "form": "drama"
+  "form": "drama",
+  "words": 22154
  },
  {
   "id": "william-shakespeare__the-merry-wives-of-windsor",
@@ -387,7 +425,8 @@
   "url": "https://standardebooks.org/ebooks/william-shakespeare/the-merry-wives-of-windsor",
   "year": 1597,
   "when": "c. 1597",
-  "form": "drama"
+  "form": "drama",
+  "words": 24557
  },
  {
   "id": "william-shakespeare__henry-iv-part-ii",
@@ -397,7 +436,8 @@
   "url": "https://standardebooks.org/ebooks/william-shakespeare/henry-iv-part-ii",
   "year": 1598,
   "when": "c. 1598",
-  "form": "drama"
+  "form": "drama",
+  "words": 27438
  },
  {
   "id": "william-shakespeare__much-ado-about-nothing",
@@ -407,7 +447,8 @@
   "url": "https://standardebooks.org/ebooks/william-shakespeare/much-ado-about-nothing",
   "year": 1598,
   "when": "c. 1598",
-  "form": "drama"
+  "form": "drama",
+  "words": 22426
  },
  {
   "id": "william-shakespeare__as-you-like-it",
@@ -417,7 +458,8 @@
   "url": "https://standardebooks.org/ebooks/william-shakespeare/as-you-like-it",
   "year": 1599,
   "when": "c. 1599",
-  "form": "drama"
+  "form": "drama",
+  "words": 22821
  },
  {
   "id": "william-shakespeare__henry-v",
@@ -427,7 +469,8 @@
   "url": "https://standardebooks.org/ebooks/william-shakespeare/henry-v",
   "year": 1599,
   "when": "c. 1599",
-  "form": "drama"
+  "form": "drama",
+  "words": 27263
  },
  {
   "id": "william-shakespeare__julius-caesar",
@@ -437,7 +480,8 @@
   "url": "https://standardebooks.org/ebooks/william-shakespeare/julius-caesar",
   "year": 1599,
   "when": "c. 1599",
-  "form": "drama"
+  "form": "drama",
+  "words": 20797
  },
  {
   "id": "william-shakespeare__hamlet",
@@ -447,7 +491,8 @@
   "url": "https://standardebooks.org/ebooks/william-shakespeare/hamlet",
   "year": 1600,
   "when": "c. 1600",
-  "form": "drama"
+  "form": "drama",
+  "words": 31771
  },
  {
   "id": "william-shakespeare__twelfth-night",
@@ -457,7 +502,8 @@
   "url": "https://standardebooks.org/ebooks/william-shakespeare/twelfth-night",
   "year": 1601,
   "when": "c. 1601",
-  "form": "drama"
+  "form": "drama",
+  "words": 21107
  },
  {
   "id": "william-shakespeare__troilus-and-cressida",
@@ -467,7 +513,8 @@
   "url": "https://standardebooks.org/ebooks/william-shakespeare/troilus-and-cressida",
   "year": 1602,
   "when": "c. 1602",
-  "form": "drama"
+  "form": "drama",
+  "words": 27427
  },
  {
   "id": "william-shakespeare__measure-for-measure",
@@ -477,7 +524,8 @@
   "url": "https://standardebooks.org/ebooks/william-shakespeare/measure-for-measure",
   "year": 1603,
   "when": "c. 1603",
-  "form": "drama"
+  "form": "drama",
+  "words": 22832
  },
  {
   "id": "william-shakespeare__othello",
@@ -487,17 +535,19 @@
   "url": "https://standardebooks.org/ebooks/william-shakespeare/othello",
   "year": 1604,
   "when": "c. 1604",
-  "form": "drama"
+  "form": "drama",
+  "words": 27714
  },
  {
   "id": "william-shakespeare__alls-well-that-ends-well",
-  "title": "All’s Well That Ends Well",
+  "title": "All\u2019s Well That Ends Well",
   "authors": "William Shakespeare",
   "translators": "",
   "url": "https://standardebooks.org/ebooks/william-shakespeare/alls-well-that-ends-well",
   "year": 1605,
   "when": "c. 1605",
-  "form": "drama"
+  "form": "drama",
+  "words": 24246
  },
  {
   "id": "miguel-de-cervantes-saavedra__don-quixote__john-ormsby",
@@ -507,7 +557,8 @@
   "url": "https://standardebooks.org/ebooks/miguel-de-cervantes-saavedra/don-quixote/john-ormsby",
   "year": 1605,
   "when": "1605 and 1615",
-  "form": "novels"
+  "form": "novels",
+  "words": 446051
  },
  {
   "id": "william-shakespeare__timon-of-athens",
@@ -517,7 +568,8 @@
   "url": "https://standardebooks.org/ebooks/william-shakespeare/timon-of-athens",
   "year": 1605,
   "when": "c. 1605",
-  "form": "drama"
+  "form": "drama",
+  "words": 19568
  },
  {
   "id": "william-shakespeare__antony-and-cleopatra",
@@ -527,7 +579,8 @@
   "url": "https://standardebooks.org/ebooks/william-shakespeare/antony-and-cleopatra",
   "year": 1606,
   "when": "c. 1606",
-  "form": "drama"
+  "form": "drama",
+  "words": 26331
  },
  {
   "id": "william-shakespeare__king-lear",
@@ -537,7 +590,8 @@
   "url": "https://standardebooks.org/ebooks/william-shakespeare/king-lear",
   "year": 1606,
   "when": "c. 1606",
-  "form": "drama"
+  "form": "drama",
+  "words": 27582
  },
  {
   "id": "william-shakespeare__macbeth",
@@ -547,7 +601,8 @@
   "url": "https://standardebooks.org/ebooks/william-shakespeare/macbeth",
   "year": 1606,
   "when": "c. 1606",
-  "form": "drama"
+  "form": "drama",
+  "words": 18115
  },
  {
   "id": "william-shakespeare__pericles",
@@ -557,7 +612,8 @@
   "url": "https://standardebooks.org/ebooks/william-shakespeare/pericles",
   "year": 1607,
   "when": "c. 1607",
-  "form": "drama"
+  "form": "drama",
+  "words": 19453
  },
  {
   "id": "william-shakespeare__coriolanus",
@@ -567,7 +623,8 @@
   "url": "https://standardebooks.org/ebooks/william-shakespeare/coriolanus",
   "year": 1608,
   "when": "c. 1608",
-  "form": "drama"
+  "form": "drama",
+  "words": 29093
  },
  {
   "id": "william-shakespeare__poetry",
@@ -577,7 +634,8 @@
   "url": "https://standardebooks.org/ebooks/william-shakespeare/poetry",
   "year": 1609,
   "when": "Sonnets published 1609",
-  "form": "poetry"
+  "form": "poetry",
+  "words": 48158
  },
  {
   "id": "william-shakespeare__cymbeline",
@@ -587,17 +645,19 @@
   "url": "https://standardebooks.org/ebooks/william-shakespeare/cymbeline",
   "year": 1610,
   "when": "c. 1610",
-  "form": "drama"
+  "form": "drama",
+  "words": 28646
  },
  {
   "id": "william-shakespeare__the-winters-tale",
-  "title": "The Winter’s Tale",
+  "title": "The Winter\u2019s Tale",
   "authors": "William Shakespeare",
   "translators": "",
   "url": "https://standardebooks.org/ebooks/william-shakespeare/the-winters-tale",
   "year": 1610,
   "when": "c. 1610",
-  "form": "drama"
+  "form": "drama",
+  "words": 25801
  },
  {
   "id": "william-shakespeare__the-tempest",
@@ -607,7 +667,8 @@
   "url": "https://standardebooks.org/ebooks/william-shakespeare/the-tempest",
   "year": 1611,
   "when": "c. 1611",
-  "form": "drama"
+  "form": "drama",
+  "words": 17370
  },
  {
   "id": "william-shakespeare__henry-viii",
@@ -617,17 +678,19 @@
   "url": "https://standardebooks.org/ebooks/william-shakespeare/henry-viii",
   "year": 1613,
   "when": "c. 1613",
-  "form": "drama"
+  "form": "drama",
+  "words": 25727
  },
  {
   "id": "rene-descartes__philosophical-works__john-veitch",
   "title": "Philosophical Works",
-  "authors": "René Descartes",
+  "authors": "Ren\u00e9 Descartes",
   "translators": "John Veitch",
   "url": "https://standardebooks.org/ebooks/rene-descartes/philosophical-works/john-veitch",
   "year": 1637,
-  "when": "1637–1644",
-  "form": "philosophy"
+  "when": "1637\u20131644",
+  "form": "philosophy",
+  "words": 81355
  },
  {
   "id": "thomas-hobbes__leviathan",
@@ -637,17 +700,19 @@
   "url": "https://standardebooks.org/ebooks/thomas-hobbes/leviathan",
   "year": 1651,
   "when": "1651",
-  "form": "politics"
+  "form": "politics",
+  "words": 206292
  },
  {
   "id": "moliere__tartuffe__curtis-hidden-page",
   "title": "Tartuffe",
-  "authors": "Molière",
+  "authors": "Moli\u00e8re",
   "translators": "Curtis Hidden Page",
   "url": "https://standardebooks.org/ebooks/moliere/tartuffe/curtis-hidden-page",
   "year": 1664,
   "when": "1664 (final version 1669)",
-  "form": "drama"
+  "form": "drama",
+  "words": 19263
  },
  {
   "id": "john-milton__paradise-lost",
@@ -657,7 +722,8 @@
   "url": "https://standardebooks.org/ebooks/john-milton/paradise-lost",
   "year": 1667,
   "when": "1667",
-  "form": "poetry"
+  "form": "poetry",
+  "words": 82046
  },
  {
   "id": "john-locke__two-treatises-of-government",
@@ -667,17 +733,19 @@
   "url": "https://standardebooks.org/ebooks/john-locke/two-treatises-of-government",
   "year": 1689,
   "when": "1689",
-  "form": "politics"
+  "form": "politics",
+  "words": 101585
  },
  {
   "id": "jonathan-swift__gullivers-travels",
-  "title": "Gulliver’s Travels",
+  "title": "Gulliver\u2019s Travels",
   "authors": "Jonathan Swift",
   "translators": "",
   "url": "https://standardebooks.org/ebooks/jonathan-swift/gullivers-travels",
   "year": 1726,
   "when": "1726",
-  "form": "novels"
+  "form": "novels",
+  "words": 102617
  },
  {
   "id": "david-hume__an-enquiry-concerning-human-understanding",
@@ -687,7 +755,8 @@
   "url": "https://standardebooks.org/ebooks/david-hume/an-enquiry-concerning-human-understanding",
   "year": 1748,
   "when": "1748",
-  "form": "philosophy"
+  "form": "philosophy",
+  "words": 47850
  },
  {
   "id": "henry-fielding__the-history-of-tom-jones-a-foundling",
@@ -697,7 +766,8 @@
   "url": "https://standardebooks.org/ebooks/henry-fielding/the-history-of-tom-jones-a-foundling",
   "year": 1749,
   "when": "1749",
-  "form": "novels"
+  "form": "novels",
+  "words": 339899
  },
  {
   "id": "voltaire__candide__the-modern-library",
@@ -707,7 +777,8 @@
   "url": "https://standardebooks.org/ebooks/voltaire/candide/the-modern-library",
   "year": 1759,
   "when": "1759",
-  "form": "novels"
+  "form": "novels",
+  "words": 33295
  },
  {
   "id": "laurence-sterne__the-life-and-opinions-of-tristram-shandy-gentleman",
@@ -716,8 +787,9 @@
   "translators": "",
   "url": "https://standardebooks.org/ebooks/laurence-sterne/the-life-and-opinions-of-tristram-shandy-gentleman",
   "year": 1759,
-  "when": "1759–1767",
-  "form": "novels"
+  "when": "1759\u20131767",
+  "form": "novels",
+  "words": 184805
  },
  {
   "id": "edward-gibbon__the-history-of-the-decline-and-fall-of-the-roman-empire",
@@ -726,8 +798,9 @@
   "translators": "",
   "url": "https://standardebooks.org/ebooks/edward-gibbon/the-history-of-the-decline-and-fall-of-the-roman-empire",
   "year": 1776,
-  "when": "1776–1789",
-  "form": "history"
+  "when": "1776\u20131789",
+  "form": "history",
+  "words": 1599216
  },
  {
   "id": "adam-smith__the-wealth-of-nations",
@@ -737,7 +810,8 @@
   "url": "https://standardebooks.org/ebooks/adam-smith/the-wealth-of-nations",
   "year": 1776,
   "when": "1776",
-  "form": "economics-science"
+  "form": "economics-science",
+  "words": 432268
  },
  {
   "id": "alexander-hamilton_john-jay_james-madison__the-federalist-papers",
@@ -746,8 +820,9 @@
   "translators": "",
   "url": "https://standardebooks.org/ebooks/alexander-hamilton_john-jay_james-madison/the-federalist-papers",
   "year": 1787,
-  "when": "1787–1788",
-  "form": "politics"
+  "when": "1787\u20131788",
+  "form": "politics",
+  "words": 193376
  },
  {
   "id": "jane-austen__emma",
@@ -757,7 +832,8 @@
   "url": "https://standardebooks.org/ebooks/jane-austen/emma",
   "year": 1815,
   "when": "1815",
-  "form": "novels"
+  "form": "novels",
+  "words": 156791
  },
  {
   "id": "karl-marx_friedrich-engels__the-communist-manifesto__samuel-moore",
@@ -767,7 +843,8 @@
   "url": "https://standardebooks.org/ebooks/karl-marx_friedrich-engels/the-communist-manifesto/samuel-moore",
   "year": 1848,
   "when": "1848",
-  "form": "economics-science"
+  "form": "economics-science",
+  "words": 13095
  },
  {
   "id": "herman-melville__moby-dick",
@@ -777,7 +854,8 @@
   "url": "https://standardebooks.org/ebooks/herman-melville/moby-dick",
   "year": 1851,
   "when": "1851",
-  "form": "novels"
+  "form": "novels",
+  "words": 208500
  },
  {
   "id": "charles-dickens__little-dorrit",
@@ -786,8 +864,9 @@
   "translators": "",
   "url": "https://standardebooks.org/ebooks/charles-dickens/little-dorrit",
   "year": 1855,
-  "when": "1855–1857",
-  "form": "novels"
+  "when": "1855\u20131857",
+  "form": "novels",
+  "words": 336410
  },
  {
   "id": "john-stuart-mill__on-liberty",
@@ -797,7 +876,8 @@
   "url": "https://standardebooks.org/ebooks/john-stuart-mill/on-liberty",
   "year": 1859,
   "when": "1859",
-  "form": "politics"
+  "form": "politics",
+  "words": 50520
  },
  {
   "id": "charles-darwin__the-origin-of-species",
@@ -807,7 +887,8 @@
   "url": "https://standardebooks.org/ebooks/charles-darwin/the-origin-of-species",
   "year": 1859,
   "when": "1859",
-  "form": "economics-science"
+  "form": "economics-science",
+  "words": 198346
  },
  {
   "id": "leo-tolstoy__war-and-peace__louise-maude_aylmer-maude",
@@ -816,8 +897,9 @@
   "translators": "Louise Maude, Aylmer Maude",
   "url": "https://standardebooks.org/ebooks/leo-tolstoy/war-and-peace/louise-maude_aylmer-maude",
   "year": 1867,
-  "when": "1865–1869",
-  "form": "novels"
+  "when": "1865\u20131869",
+  "form": "novels",
+  "words": 562632
  },
  {
   "id": "george-eliot__middlemarch",
@@ -826,18 +908,20 @@
   "translators": "",
   "url": "https://standardebooks.org/ebooks/george-eliot/middlemarch",
   "year": 1871,
-  "when": "1871–1872",
-  "form": "novels"
+  "when": "1871\u20131872",
+  "form": "novels",
+  "words": 312217
  },
  {
   "id": "henrik-ibsen__a-dolls-house__r-farquharson-sharp",
-  "title": "A Doll’s House",
+  "title": "A Doll\u2019s House",
   "authors": "Henrik Ibsen",
   "translators": "R. Farquharson Sharp",
   "url": "https://standardebooks.org/ebooks/henrik-ibsen/a-dolls-house/r-farquharson-sharp",
   "year": 1879,
   "when": "1879",
-  "form": "drama"
+  "form": "drama",
+  "words": 26463
  },
  {
   "id": "fyodor-dostoevsky__the-brothers-karamazov__constance-garnett",
@@ -846,8 +930,9 @@
   "translators": "Constance Garnett",
   "url": "https://standardebooks.org/ebooks/fyodor-dostoevsky/the-brothers-karamazov/constance-garnett",
   "year": 1880,
-  "when": "1879–1880",
-  "form": "novels"
+  "when": "1879\u20131880",
+  "form": "novels",
+  "words": 349288
  },
  {
   "id": "mark-twain__the-adventures-of-huckleberry-finn",
@@ -857,7 +942,8 @@
   "url": "https://standardebooks.org/ebooks/mark-twain/the-adventures-of-huckleberry-finn",
   "year": 1884,
   "when": "1884",
-  "form": "novels"
+  "form": "novels",
+  "words": 110168
  },
  {
   "id": "friedrich-nietzsche__beyond-good-and-evil__helen-zimmern",
@@ -867,7 +953,8 @@
   "url": "https://standardebooks.org/ebooks/friedrich-nietzsche/beyond-good-and-evil/helen-zimmern",
   "year": 1886,
   "when": "1886",
-  "form": "philosophy"
+  "form": "philosophy",
+  "words": 62027
  },
  {
   "id": "henrik-ibsen__hedda-gabler__edmund-gosse_william-archer",
@@ -877,7 +964,8 @@
   "url": "https://standardebooks.org/ebooks/henrik-ibsen/hedda-gabler/edmund-gosse_william-archer",
   "year": 1890,
   "when": "1890",
-  "form": "drama"
+  "form": "drama",
+  "words": 29502
  },
  {
   "id": "anton-chekhov__uncle-vanya__constance-garnett",
@@ -887,7 +975,8 @@
   "url": "https://standardebooks.org/ebooks/anton-chekhov/uncle-vanya/constance-garnett",
   "year": 1897,
   "when": "1897",
-  "form": "drama"
+  "form": "drama",
+  "words": 16735
  },
  {
   "id": "joseph-conrad__short-fiction",
@@ -896,8 +985,9 @@
   "translators": "",
   "url": "https://standardebooks.org/ebooks/joseph-conrad/short-fiction",
   "year": 1899,
-  "when": "1890s–1910s",
-  "form": "novels"
+  "when": "1890s\u20131910s",
+  "form": "novels",
+  "words": 452530
  },
  {
   "id": "thorstein-veblen__the-theory-of-the-leisure-class",
@@ -907,7 +997,8 @@
   "url": "https://standardebooks.org/ebooks/thorstein-veblen/the-theory-of-the-leisure-class",
   "year": 1899,
   "when": "1899",
-  "form": "economics-science"
+  "form": "economics-science",
+  "words": 105634
  },
  {
   "id": "william-james__pragmatism",
@@ -917,7 +1008,8 @@
   "url": "https://standardebooks.org/ebooks/william-james/pragmatism",
   "year": 1907,
   "when": "1907",
-  "form": "philosophy"
+  "form": "philosophy",
+  "words": 50861
  },
  {
   "id": "marcel-proust__in-search-of-lost-time__c-k-scott-moncrieff",
@@ -926,8 +1018,9 @@
   "translators": "C. K. Scott Moncrieff",
   "url": "https://standardebooks.org/ebooks/marcel-proust/in-search-of-lost-time/c-k-scott-moncrieff",
   "year": 1913,
-  "when": "1913–1927",
-  "form": "novels"
+  "when": "1913\u20131927",
+  "form": "novels",
+  "words": 1212443
  },
  {
   "id": "james-joyce__a-portrait-of-the-artist-as-a-young-man",
@@ -937,7 +1030,8 @@
   "url": "https://standardebooks.org/ebooks/james-joyce/a-portrait-of-the-artist-as-a-young-man",
   "year": 1916,
   "when": "1916",
-  "form": "novels"
+  "form": "novels",
+  "words": 84801
  },
  {
   "id": "luigi-pirandello__six-characters-in-search-of-an-author__edward-storer",
@@ -947,7 +1041,8 @@
   "url": "https://standardebooks.org/ebooks/luigi-pirandello/six-characters-in-search-of-an-author/edward-storer",
   "year": 1921,
   "when": "1921",
-  "form": "drama"
+  "form": "drama",
+  "words": 19919
  },
  {
   "id": "george-bernard-shaw__saint-joan",
@@ -957,7 +1052,8 @@
   "url": "https://standardebooks.org/ebooks/george-bernard-shaw/saint-joan",
   "year": 1923,
   "when": "1923",
-  "form": "drama"
+  "form": "drama",
+  "words": 55957
  },
  {
   "id": "f-scott-fitzgerald__the-great-gatsby",
@@ -967,7 +1063,8 @@
   "url": "https://standardebooks.org/ebooks/f-scott-fitzgerald/the-great-gatsby",
   "year": 1925,
   "when": "1925",
-  "form": "novels"
+  "form": "novels",
+  "words": 48103
  },
  {
   "id": "virginia-woolf__to-the-lighthouse",
@@ -977,6 +1074,7 @@
   "url": "https://standardebooks.org/ebooks/virginia-woolf/to-the-lighthouse",
   "year": 1927,
   "when": "1927",
-  "form": "novels"
+  "form": "novels",
+  "words": 69323
  }
 ]

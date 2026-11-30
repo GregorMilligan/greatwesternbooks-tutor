@@ -17,7 +17,7 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono&family=Spectral:wght@300;400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono&family=Spectral:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap">
 <link rel="stylesheet" href="/assets/site.css">
 <script src="/assets/theme.js"></script>
 <script>
@@ -43,69 +43,211 @@
 <main>
 <div class="container">
 
-  <!-- 1. Hero: who it is for, what it does, and a box to ask straight away.
-       Gregor: the headline and one-line pitch are the two lines to rewrite in your voice. -->
-  <div class="hero hero-home">
+  <!-- Gregor: the headline and the sentence under it are the two lines to rewrite in your voice. -->
+  <div class="home-top">
     <h1>Think through the Great Books with a tutor</h1>
-    <p class="lede">Ask about Homer, Plato, Shakespeare or Darwin. The tutor reads the texts and <span class="mark">shows you the passages</span>. Free, no sign-up.</p>
+    <p class="home-lede">Ask about Homer, Plato, Shakespeare or Darwin. The tutor reads the texts and <span class="mark">shows you the passages</span>. Free, no sign-up.</p>
+  </div>
 
-    <!-- Works without JavaScript: it opens /tutor/ with the question and sends it. -->
-    <form class="askbox" action="/tutor/" method="get">
+  <div class="home-start">
+    <!-- Your own question. Works without JavaScript: it opens /tutor/ with the question and sends it. -->
+    <form class="ask" action="/tutor/" method="get" aria-labelledby="ask-h">
+      <h2 class="start-h" id="ask-h">Ask your own question</h2>
       <input type="hidden" name="send" value="1">
-      <div class="askbox-modes">
-        <div class="seg" role="radiogroup" aria-label="Tutor mode">
-          <label><input type="radio" name="mode" value="guide" checked><span>Guide me</span></label>
-          <label><input type="radio" name="mode" value="answer"><span>Answer</span></label>
-        </div>
-        <span class="mode-help" id="mode-help">The tutor asks you questions and points you to passages.</span>
-      </div>
-      <div class="askbox-bar">
-        <label class="sr-only" for="home-q">Your question</label>
-        <textarea id="home-q" name="q" rows="2" maxlength="1500" required placeholder="Ask anything, e.g. Is Hamlet really mad?"></textarea>
-        <button class="button" type="submit">Ask</button>
+      <fieldset class="ask-modes">
+        <legend class="sr-only">How should the tutor reply?</legend>
+        <label><input type="radio" name="mode" value="guide" checked><span>Guide me</span></label>
+        <label><input type="radio" name="mode" value="answer"><span>Answer</span></label>
+      </fieldset>
+      <p class="ask-help" id="mode-help">The tutor asks you questions and points you to passages, so you work it out.</p>
+      <label class="sr-only" for="home-q">Your question</label>
+      <textarea id="home-q" name="q" rows="3" maxlength="1500" required placeholder="Is Hamlet really mad, or pretending?" aria-describedby="mode-help"></textarea>
+      <div class="ask-foot">
+        <button class="ask-send" type="submit">Ask the tutor</button>
+        <span class="ask-note">It cites what it uses. <a href="/about/">How it works</a></span>
       </div>
     </form>
 
-    <div class="starters">
-      <p class="label">Or start with a big question</p>
-      <div class="questions questions-compact">
-<a class="question" href="/tutor/?send=1&amp;q=Thrasymachus%20says%20justice%20is%20the%20interest%20of%20the%20stronger.%20How%20does%20Socrates%20answer%20him%3F"><span class="tag">Justice</span>Thrasymachus says justice is the interest of the stronger. How does Socrates answer him?<span class="src">Plato, Republic</span></a>
-<a class="question" href="/tutor/?send=1&amp;q=What%20drives%20Macbeth%20to%20murder%3A%20the%20witches%2C%20his%20wife%20or%20himself%3F"><span class="tag">Ambition</span>What drives Macbeth to murder: the witches, his wife or himself?<span class="src">Shakespeare, Macbeth</span></a>
-<a class="question" href="/tutor/?send=1&amp;q=When%20does%20Mill%20think%20society%20may%20limit%20what%20a%20person%20does%3F"><span class="tag">Liberty</span>When does Mill think society may limit what a person does?<span class="src">Mill, On Liberty</span></a>
-<a class="question" href="/tutor/?send=1&amp;q=What%20evidence%20does%20Darwin%20give%20for%20natural%20selection%3F"><span class="tag">Nature</span>What evidence does Darwin give for natural selection?<span class="src">Darwin, The Origin of Species</span></a>
+    <!-- A passage from one of the books, different on each visit. The list lives in tools/passages.json. -->
+    <section class="passage" aria-labelledby="passage-h">
+      <div class="passage-head">
+        <h2 class="start-h" id="passage-h">Or start from a passage</h2>
+        <button class="passage-next" type="button" id="passage-next" hidden>Another <span aria-hidden="true">↻</span></button>
       </div>
-      <details class="more-questions">
-        <summary>Six more big questions</summary>
-        <div class="questions questions-compact">
-<a class="question" href="/tutor/?send=1&amp;q=Why%20does%20Aristotle%20say%20happiness%20is%20an%20activity%20rather%20than%20a%20feeling%3F"><span class="tag">Happiness</span>Why does Aristotle say happiness is an activity rather than a feeling?<span class="src">Aristotle, Nicomachean Ethics</span></a>
-<a class="question" href="/tutor/?send=1&amp;q=Why%20does%20Hobbes%20think%20we%20need%20an%20absolute%20sovereign%2C%20and%20where%20does%20Locke%20disagree%3F"><span class="tag">Power</span>Why does Hobbes think we need an absolute sovereign, and where does Locke disagree?<span class="src">Hobbes, Leviathan · Locke, Two Treatises</span></a>
-<a class="question" href="/tutor/?send=1&amp;q=How%20does%20Descartes%20rebuild%20knowledge%20after%20doubting%20everything%2C%20and%20why%20would%20Hume%20be%20sceptical%3F"><span class="tag">Knowledge</span>How does Descartes rebuild knowledge after doubting everything, and why would Hume be sceptical?<span class="src">Descartes, Meditations · Hume, Enquiry</span></a>
-<a class="question" href="/tutor/?send=1&amp;q=Is%20Oedipus%20to%20blame%20for%20what%20happens%20to%20him%3F"><span class="tag">Fate</span>Is Oedipus to blame for what happens to him?<span class="src">Sophocles, Oedipus Rex</span></a>
-<a class="question" href="/tutor/?send=1&amp;q=What%20is%20Ivan%27s%20case%20against%20God%20in%20%E2%80%9CRebellion%E2%80%9D%2C%20and%20how%20does%20the%20novel%20answer%20it%3F"><span class="tag">Faith and evil</span>What is Ivan&#x27;s case against God in “Rebellion”, and how does the novel answer it?<span class="src">Dostoevsky, The Brothers Karamazov</span></a>
-<a class="question" href="/tutor/?send=1&amp;q=How%20do%20Smith%20and%20Marx%20see%20the%20division%20of%20labour%20differently%3F"><span class="tag">Work</span>How do Smith and Marx see the division of labour differently?<span class="src">Smith, Wealth of Nations · Marx and Engels, Manifesto</span></a>
-        </div>
-      </details>
-    </div>
+      <!-- passage:start -->
+      <figure data-i="0">
+        <blockquote class="">…daily to discourse about virtue … is the greatest good of man, and that the unexamined life is not worth living</blockquote>
+        <figcaption><span class="p-who">Plato, Dialogues</span> <span class="p-where">Apology</span> <span class="p-tr">tr. Benjamin Jowett</span></figcaption>
+        <a class="p-ask" href="/tutor/?send=1&amp;q=Socrates%20says%20the%20unexamined%20life%20is%20not%20worth%20living.%20What%20does%20he%20mean%2C%20and%20is%20he%20right%3F">Talk about this passage <span aria-hidden="true">→</span></a>
+      </figure>
+      <!-- passage:end -->
+    </section>
   </div>
 
-  <!-- 2. Short routes into the rest of the site -->
-  <section aria-labelledby="explore">
-    <div class="section-head"><div><p class="label">Explore</p><h2 id="explore">Other ways in</h2></div></div>
-    <div class="routes">
-      <a class="route" href="/conversations/"><span class="tag">Conversations</span><h3>Ten arguments across the centuries</h3><p>Justice, God, love, power: who said what, and who answered whom.</p></a>
-      <a class="route" href="/timeline/"><span class="tag">Timeline</span><h3>2,700 years on one page</h3><p>See when each book was written and what came before it.</p></a>
-      <a class="route" href="/books/"><span class="tag">Library</span><h3>All 98 works</h3><p>Homer to Woolf, with translators and free ebooks.</p></a>
+  <section class="bigq" aria-labelledby="bigq-h">
+    <div class="home-section-head">
+      <h2 id="bigq-h">Ten big questions</h2>
+      <a class="textlink" href="/conversations/">Follow each one through the books →</a>
     </div>
+    <ol class="bigq-list" id="bigq-list">
+      <li><a href="/tutor/?send=1&amp;q=Thrasymachus%20says%20justice%20is%20the%20interest%20of%20the%20stronger.%20How%20does%20Socrates%20answer%20him%3F"><span class="bq-topic">Justice</span><span class="bq-q">Thrasymachus says justice is the interest of the stronger. How does Socrates answer him?</span><span class="bq-src">Plato, Republic</span></a></li>
+      <li><a href="/tutor/?send=1&amp;q=Why%20does%20Aristotle%20say%20happiness%20is%20an%20activity%20rather%20than%20a%20feeling%3F"><span class="bq-topic">Happiness</span><span class="bq-q">Why does Aristotle say happiness is an activity rather than a feeling?</span><span class="bq-src">Aristotle, Nicomachean Ethics</span></a></li>
+      <li><a href="/tutor/?send=1&amp;q=Why%20does%20Hobbes%20think%20we%20need%20an%20absolute%20sovereign%2C%20and%20where%20does%20Locke%20disagree%3F"><span class="bq-topic">Power</span><span class="bq-q">Why does Hobbes think we need an absolute sovereign, and where does Locke disagree?</span><span class="bq-src">Hobbes, Leviathan · Locke, Two Treatises</span></a></li>
+      <li><a href="/tutor/?send=1&amp;q=When%20does%20Mill%20think%20society%20may%20limit%20what%20a%20person%20does%3F"><span class="bq-topic">Liberty</span><span class="bq-q">When does Mill think society may limit what a person does?</span><span class="bq-src">Mill, On Liberty</span></a></li>
+      <li><a href="/tutor/?send=1&amp;q=How%20does%20Descartes%20rebuild%20knowledge%20after%20doubting%20everything%2C%20and%20why%20would%20Hume%20be%20sceptical%3F"><span class="bq-topic">Knowledge</span><span class="bq-q">How does Descartes rebuild knowledge after doubting everything, and why would Hume be sceptical?</span><span class="bq-src">Descartes, Meditations · Hume, Enquiry</span></a></li>
+      <li><a href="/tutor/?send=1&amp;q=Is%20Oedipus%20to%20blame%20for%20what%20happens%20to%20him%3F"><span class="bq-topic">Fate</span><span class="bq-q">Is Oedipus to blame for what happens to him?</span><span class="bq-src">Sophocles, Oedipus Rex</span></a></li>
+      <li><a href="/tutor/?send=1&amp;q=What%20drives%20Macbeth%20to%20murder%3A%20the%20witches%2C%20his%20wife%20or%20himself%3F"><span class="bq-topic">Ambition</span><span class="bq-q">What drives Macbeth to murder: the witches, his wife or himself?</span><span class="bq-src">Shakespeare, Macbeth</span></a></li>
+      <li><a href="/tutor/?send=1&amp;q=What%20is%20Ivan%27s%20case%20against%20God%20in%20%E2%80%9CRebellion%E2%80%9D%2C%20and%20how%20does%20the%20novel%20answer%20it%3F"><span class="bq-topic">Faith and evil</span><span class="bq-q">What is Ivan&#x27;s case against God in “Rebellion”, and how does the novel answer it?</span><span class="bq-src">Dostoevsky, The Brothers Karamazov</span></a></li>
+      <li><a href="/tutor/?send=1&amp;q=How%20do%20Smith%20and%20Marx%20see%20the%20division%20of%20labour%20differently%3F"><span class="bq-topic">Work</span><span class="bq-q">How do Smith and Marx see the division of labour differently?</span><span class="bq-src">Smith, Wealth of Nations · Marx and Engels, Manifesto</span></a></li>
+      <li><a href="/tutor/?send=1&amp;q=What%20evidence%20does%20Darwin%20give%20for%20natural%20selection%3F"><span class="bq-topic">Nature</span><span class="bq-q">What evidence does Darwin give for natural selection?</span><span class="bq-src">Darwin, The Origin of Species</span></a></li>
+    </ol>
+    <button class="bigq-more" type="button" id="bigq-more" aria-controls="bigq-list">Show all ten</button>
   </section>
 
-  <!-- 3. How it works, in three short lines -->
-  <section aria-labelledby="how" class="how">
-    <p class="label" id="how">How it works</p>
-    <ol class="how-list">
-      <li><strong>Guide me</strong> asks you questions and points you to passages, so you work it out yourself.</li>
-      <li><strong>Answer</strong> gives a direct answer that cites the text.</li>
-      <li>Answers come only from the books. Check the cited passage. <a href="/about/">More about the tutor</a></li>
-    </ol>
+  <section class="shelf-section" aria-labelledby="shelf-h">
+    <div class="home-section-head">
+      <h2 id="shelf-h">The shelf</h2>
+      <span class="home-section-links"><a class="textlink" href="/books/">Full list</a><a class="textlink" href="/timeline/">Timeline</a></span>
+    </div>
+    <p class="shelf-intro">All 98 books the tutor reads, oldest on the left. Thicker spines are longer books. Pick one to ask the tutor where to start.</p>
+    <ul class="shelf-key" aria-label="Colour key">
+      <li><span class="sw" data-k="plays"></span>Plays</li>
+      <li><span class="sw" data-k="poetry"></span>Poetry</li>
+      <li><span class="sw" data-k="novels"></span>Novels and stories</li>
+      <li><span class="sw" data-k="ideas"></span>Philosophy, history and science</li>
+    </ul>
+    <a class="skip-shelf sr-only" href="#after-shelf">Skip past the 98 books</a>
+    <div class="shelf-scroll">
+      <!-- shelf:start -->
+      <div class="shelf">
+      <div class="era-run" style="flex-grow:50.00">
+        <ul class="spines" aria-label="Greece and Rome, 20 books">
+          <li style="flex-grow:3.65"><a class="spine" data-k="poetry" style="height:93px" href="/tutor/?send=1&amp;q=I%E2%80%99d%20like%20to%20read%20The%20Iliad%20by%20Homer.%20Where%20should%20I%20start%2C%20and%20what%20should%20I%20look%20out%20for%3F" data-t="The Iliad" data-a="Homer" data-w="c. 750 BC" aria-label="The Iliad, Homer, c. 750 BC. Ask the tutor where to start."></a></li>
+          <li style="flex-grow:3.38"><a class="spine" data-k="poetry" style="height:108px" href="/tutor/?send=1&amp;q=I%E2%80%99d%20like%20to%20read%20The%20Odyssey%20by%20Homer.%20Where%20should%20I%20start%2C%20and%20what%20should%20I%20look%20out%20for%3F" data-t="The Odyssey" data-a="Homer" data-w="c. 725 BC" aria-label="The Odyssey, Homer, c. 725 BC. Ask the tutor where to start."></a></li>
+          <li style="flex-grow:1.07"><a class="spine" data-k="plays" style="height:91px" href="/tutor/?send=1&amp;q=I%E2%80%99d%20like%20to%20read%20Ajax%20by%20Sophocles.%20Where%20should%20I%20start%2C%20and%20what%20should%20I%20look%20out%20for%3F" data-t="Ajax" data-a="Sophocles" data-w="c. 440s BC" aria-label="Ajax, Sophocles, c. 440s BC. Ask the tutor where to start."></a></li>
+          <li style="flex-grow:0.95"><a class="spine" data-k="plays" style="height:89px" href="/tutor/?send=1&amp;q=I%E2%80%99d%20like%20to%20read%20Antigone%20by%20Sophocles.%20Where%20should%20I%20start%2C%20and%20what%20should%20I%20look%20out%20for%3F" data-t="Antigone" data-a="Sophocles" data-w="c. 441 BC" aria-label="Antigone, Sophocles, c. 441 BC. Ask the tutor where to start."></a></li>
+          <li style="flex-grow:4.34"><a class="spine" data-k="ideas" style="height:105px" href="/tutor/?send=1&amp;q=I%E2%80%99d%20like%20to%20read%20Histories%20by%20Herodotus.%20Where%20should%20I%20start%2C%20and%20what%20should%20I%20look%20out%20for%3F" data-t="Histories" data-a="Herodotus" data-w="c. 430 BC" aria-label="Histories, Herodotus, c. 430 BC. Ask the tutor where to start."></a></li>
+          <li style="flex-grow:0.96"><a class="spine" data-k="plays" style="height:84px" href="/tutor/?send=1&amp;q=I%E2%80%99d%20like%20to%20read%20The%20Trachiniae%20by%20Sophocles.%20Where%20should%20I%20start%2C%20and%20what%20should%20I%20look%20out%20for%3F" data-t="The Trachiniae" data-a="Sophocles" data-w="c. 430 BC" aria-label="The Trachiniae, Sophocles, c. 430 BC. Ask the tutor where to start."></a></li>
+          <li style="flex-grow:1.17"><a class="spine" data-k="plays" style="height:81px" href="/tutor/?send=1&amp;q=I%E2%80%99d%20like%20to%20read%20Oedipus%20Rex%20by%20Sophocles.%20Where%20should%20I%20start%2C%20and%20what%20should%20I%20look%20out%20for%3F" data-t="Oedipus Rex" data-a="Sophocles" data-w="c. 429 BC" aria-label="Oedipus Rex, Sophocles, c. 429 BC. Ask the tutor where to start."></a></li>
+          <li style="flex-grow:1.45"><a class="spine" data-k="plays" style="height:82px" href="/tutor/?send=1&amp;q=I%E2%80%99d%20like%20to%20read%20The%20Birds%20by%20Aristophanes.%20Where%20should%20I%20start%2C%20and%20what%20should%20I%20look%20out%20for%3F" data-t="The Birds" data-a="Aristophanes" data-w="414 BC" aria-label="The Birds, Aristophanes, 414 BC. Ask the tutor where to start."></a></li>
+          <li style="flex-grow:1.11"><a class="spine" data-k="plays" style="height:91px" href="/tutor/?send=1&amp;q=I%E2%80%99d%20like%20to%20read%20Electra%20by%20Sophocles.%20Where%20should%20I%20start%2C%20and%20what%20should%20I%20look%20out%20for%3F" data-t="Electra" data-a="Sophocles" data-w="c. 413 BC" aria-label="Electra, Sophocles, c. 413 BC. Ask the tutor where to start."></a></li>
+          <li style="flex-grow:1.13"><a class="spine" data-k="plays" style="height:80px" href="/tutor/?send=1&amp;q=I%E2%80%99d%20like%20to%20read%20Philoctetes%20by%20Sophocles.%20Where%20should%20I%20start%2C%20and%20what%20should%20I%20look%20out%20for%3F" data-t="Philoctetes" data-a="Sophocles" data-w="409 BC" aria-label="Philoctetes, Sophocles, 409 BC. Ask the tutor where to start."></a></li>
+          <li style="flex-grow:1.26"><a class="spine" data-k="plays" style="height:77px" href="/tutor/?send=1&amp;q=I%E2%80%99d%20like%20to%20read%20Oedipus%20at%20Colonus%20by%20Sophocles.%20Where%20should%20I%20start%2C%20and%20what%20should%20I%20look%20out%20for%3F" data-t="Oedipus at Colonus" data-a="Sophocles" data-w="401 BC (staged after his death)" aria-label="Oedipus at Colonus, Sophocles, 401 BC (staged after his death). Ask the tutor where to start."></a></li>
+          <li style="flex-grow:3.93"><a class="spine" data-k="ideas" style="height:105px" href="/tutor/?send=1&amp;q=I%E2%80%99d%20like%20to%20read%20History%20of%20the%20Peloponnesian%20War%20by%20Thucydides.%20Where%20should%20I%20start%2C%20and%20what%20should%20I%20look%20out%20for%3F" data-t="History of the Peloponnesian War" data-a="Thucydides" data-w="c. 400 BC" aria-label="History of the Peloponnesian War, Thucydides, c. 400 BC. Ask the tutor where to start."></a></li>
+          <li style="flex-grow:5.71"><a class="spine" data-k="ideas" style="height:108px" href="/tutor/?send=1&amp;q=I%E2%80%99d%20like%20to%20read%20Dialogues%20by%20Plato.%20Where%20should%20I%20start%2C%20and%20what%20should%20I%20look%20out%20for%3F" data-t="Dialogues" data-a="Plato" data-w="c. 399–347 BC" aria-label="Dialogues, Plato, c. 399–347 BC. Ask the tutor where to start."></a></li>
+          <li style="flex-grow:3.13"><a class="spine" data-k="ideas" style="height:106px" href="/tutor/?send=1&amp;q=I%E2%80%99d%20like%20to%20read%20Nicomachean%20Ethics%20by%20Aristotle.%20Where%20should%20I%20start%2C%20and%20what%20should%20I%20look%20out%20for%3F" data-t="Nicomachean Ethics" data-a="Aristotle" data-w="c. 340 BC" aria-label="Nicomachean Ethics, Aristotle, c. 340 BC. Ask the tutor where to start."></a></li>
+          <li style="flex-grow:0.88"><a class="spine" data-k="poetry" style="height:77px" href="/tutor/?send=1&amp;q=I%E2%80%99d%20like%20to%20read%20The%20Eclogues%20by%20Virgil.%20Where%20should%20I%20start%2C%20and%20what%20should%20I%20look%20out%20for%3F" data-t="The Eclogues" data-a="Virgil" data-w="c. 38 BC" aria-label="The Eclogues, Virgil, c. 38 BC. Ask the tutor where to start."></a></li>
+          <li style="flex-grow:1.81"><a class="spine" data-k="poetry" style="height:84px" href="/tutor/?send=1&amp;q=I%E2%80%99d%20like%20to%20read%20The%20Georgics%20by%20Virgil.%20Where%20should%20I%20start%2C%20and%20what%20should%20I%20look%20out%20for%3F" data-t="The Georgics" data-a="Virgil" data-w="29 BC" aria-label="The Georgics, Virgil, 29 BC. Ask the tutor where to start."></a></li>
+          <li style="flex-grow:3.28"><a class="spine" data-k="poetry" style="height:90px" href="/tutor/?send=1&amp;q=I%E2%80%99d%20like%20to%20read%20The%20Aeneid%20by%20Virgil.%20Where%20should%20I%20start%2C%20and%20what%20should%20I%20look%20out%20for%3F" data-t="The Aeneid" data-a="Virgil" data-w="19 BC" aria-label="The Aeneid, Virgil, 19 BC. Ask the tutor where to start."></a></li>
+          <li style="flex-grow:3.68"><a class="spine" data-k="ideas" style="height:92px" href="/tutor/?send=1&amp;q=I%E2%80%99d%20like%20to%20read%20Discourses%20by%20Epictetus.%20Where%20should%20I%20start%2C%20and%20what%20should%20I%20look%20out%20for%3F" data-t="Discourses" data-a="Epictetus" data-w="c. AD 108" aria-label="Discourses, Epictetus, c. AD 108. Ask the tutor where to start."></a></li>
+          <li style="flex-grow:2.43"><a class="spine" data-k="ideas" style="height:92px" href="/tutor/?send=1&amp;q=I%E2%80%99d%20like%20to%20read%20Meditations%20by%20Marcus%20Aurelius.%20Where%20should%20I%20start%2C%20and%20what%20should%20I%20look%20out%20for%3F" data-t="Meditations" data-a="Marcus Aurelius" data-w="c. AD 170–180" aria-label="Meditations, Marcus Aurelius, c. AD 170–180. Ask the tutor where to start."></a></li>
+          <li style="flex-grow:4.70"><a class="spine" data-k="ideas" style="height:101px" href="/tutor/?send=1&amp;q=I%E2%80%99d%20like%20to%20read%20The%20City%20of%20God%20by%20Augustine%20of%20Hippo.%20Where%20should%20I%20start%2C%20and%20what%20should%20I%20look%20out%20for%3F" data-t="The City of God" data-a="Augustine of Hippo" data-w="AD 413–426" aria-label="The City of God, Augustine of Hippo, AD 413–426. Ask the tutor where to start."></a></li>
+        </ul>
+        <p class="era-name" aria-hidden="true">Greece and Rome</p>
+      </div>
+      <div class="era-run" style="flex-grow:97.76">
+        <ul class="spines" aria-label="1300–1700, 47 books">
+          <li style="flex-grow:4.36"><a class="spine" data-k="poetry" style="height:104px" href="/tutor/?send=1&amp;q=I%E2%80%99d%20like%20to%20read%20The%20Divine%20Comedy%20by%20Dante%20Alighieri.%20Where%20should%20I%20start%2C%20and%20what%20should%20I%20look%20out%20for%3F" data-t="The Divine Comedy" data-a="Dante Alighieri" data-w="c. 1308–1320" aria-label="The Divine Comedy, Dante Alighieri, c. 1308–1320. Ask the tutor where to start."></a></li>
+          <li style="flex-grow:3.83"><a class="spine" data-k="poetry" style="height:97px" href="/tutor/?send=1&amp;q=I%E2%80%99d%20like%20to%20read%20The%20Canterbury%20Tales%20by%20Geoffrey%20Chaucer.%20Where%20should%20I%20start%2C%20and%20what%20should%20I%20look%20out%20for%3F" data-t="The Canterbury Tales" data-a="Geoffrey Chaucer" data-w="c. 1387–1400" aria-label="The Canterbury Tales, Geoffrey Chaucer, c. 1387–1400. Ask the tutor where to start."></a></li>
+          <li style="flex-grow:2.14"><a class="spine" data-k="ideas" style="height:86px" href="/tutor/?send=1&amp;q=I%E2%80%99d%20like%20to%20read%20The%20Prince%20by%20Niccol%C3%B2%20Machiavelli.%20Where%20should%20I%20start%2C%20and%20what%20should%20I%20look%20out%20for%3F" data-t="The Prince" data-a="Niccolò Machiavelli" data-w="written 1513, published 1532" aria-label="The Prince, Niccolò Machiavelli, written 1513, published 1532. Ask the tutor where to start."></a></li>
+          <li style="flex-grow:1.51"><a class="spine" data-k="plays" style="height:90px" href="/tutor/?send=1&amp;q=I%E2%80%99d%20like%20to%20read%20The%20Two%20Gentlemen%20of%20Verona%20by%20William%20Shakespeare.%20Where%20should%20I%20start%2C%20and%20what%20should%20I%20look%20out%20for%3F" data-t="The Two Gentlemen of Verona" data-a="William Shakespeare" data-w="c. 1590" aria-label="The Two Gentlemen of Verona, William Shakespeare, c. 1590. Ask the tutor where to start."></a></li>
+          <li style="flex-grow:1.89"><a class="spine" data-k="plays" style="height:91px" href="/tutor/?send=1&amp;q=I%E2%80%99d%20like%20to%20read%20Henry%20VI%2C%20Part%20II%20by%20William%20Shakespeare.%20Where%20should%20I%20start%2C%20and%20what%20should%20I%20look%20out%20for%3F" data-t="Henry VI, Part II" data-a="William Shakespeare" data-w="c. 1591" aria-label="Henry VI, Part II, William Shakespeare, c. 1591. Ask the tutor where to start."></a></li>
+          <li style="flex-grow:1.86"><a class="spine" data-k="plays" style="height:84px" href="/tutor/?send=1&amp;q=I%E2%80%99d%20like%20to%20read%20Henry%20VI%2C%20Part%20III%20by%20William%20Shakespeare.%20Where%20should%20I%20start%2C%20and%20what%20should%20I%20look%20out%20for%3F" data-t="Henry VI, Part III" data-a="William Shakespeare" data-w="c. 1591" aria-label="Henry VI, Part III, William Shakespeare, c. 1591. Ask the tutor where to start."></a></li>
+          <li style="flex-grow:1.71"><a class="spine" data-k="plays" style="height:91px" href="/tutor/?send=1&amp;q=I%E2%80%99d%20like%20to%20read%20The%20Taming%20of%20the%20Shrew%20by%20William%20Shakespeare.%20Where%20should%20I%20start%2C%20and%20what%20should%20I%20look%20out%20for%3F" data-t="The Taming of the Shrew" data-a="William Shakespeare" data-w="c. 1591" aria-label="The Taming of the Shrew, William Shakespeare, c. 1591. Ask the tutor where to start."></a></li>
+          <li style="flex-grow:1.73"><a class="spine" data-k="plays" style="height:80px" href="/tutor/?send=1&amp;q=I%E2%80%99d%20like%20to%20read%20Henry%20VI%2C%20Part%20I%20by%20William%20Shakespeare.%20Where%20should%20I%20start%2C%20and%20what%20should%20I%20look%20out%20for%3F" data-t="Henry VI, Part I" data-a="William Shakespeare" data-w="c. 1592" aria-label="Henry VI, Part I, William Shakespeare, c. 1592. Ask the tutor where to start."></a></li>
+          <li style="flex-grow:1.68"><a class="spine" data-k="plays" style="height:89px" href="/tutor/?send=1&amp;q=I%E2%80%99d%20like%20to%20read%20Titus%20Andronicus%20by%20William%20Shakespeare.%20Where%20should%20I%20start%2C%20and%20what%20should%20I%20look%20out%20for%3F" data-t="Titus Andronicus" data-a="William Shakespeare" data-w="c. 1592" aria-label="Titus Andronicus, William Shakespeare, c. 1592. Ask the tutor where to start."></a></li>
+          <li style="flex-grow:2.05"><a class="spine" data-k="plays" style="height:90px" href="/tutor/?send=1&amp;q=I%E2%80%99d%20like%20to%20read%20Richard%20III%20by%20William%20Shakespeare.%20Where%20should%20I%20start%2C%20and%20what%20should%20I%20look%20out%20for%3F" data-t="Richard III" data-a="William Shakespeare" data-w="c. 1593" aria-label="Richard III, William Shakespeare, c. 1593. Ask the tutor where to start."></a></li>
+          <li style="flex-grow:1.40"><a class="spine" data-k="plays" style="height:94px" href="/tutor/?send=1&amp;q=I%E2%80%99d%20like%20to%20read%20The%20Comedy%20of%20Errors%20by%20William%20Shakespeare.%20Where%20should%20I%20start%2C%20and%20what%20should%20I%20look%20out%20for%3F" data-t="The Comedy of Errors" data-a="William Shakespeare" data-w="c. 1594" aria-label="The Comedy of Errors, William Shakespeare, c. 1594. Ask the tutor where to start."></a></li>
+          <li style="flex-grow:1.45"><a class="spine" data-k="plays" style="height:89px" href="/tutor/?send=1&amp;q=I%E2%80%99d%20like%20to%20read%20A%20Midsummer%20Night%E2%80%99s%20Dream%20by%20William%20Shakespeare.%20Where%20should%20I%20start%2C%20and%20what%20should%20I%20look%20out%20for%3F" data-t="A Midsummer Night’s Dream" data-a="William Shakespeare" data-w="c. 1595" aria-label="A Midsummer Night’s Dream, William Shakespeare, c. 1595. Ask the tutor where to start."></a></li>
+          <li style="flex-grow:1.73"><a class="spine" data-k="plays" style="height:93px" href="/tutor/?send=1&amp;q=I%E2%80%99d%20like%20to%20read%20Love%E2%80%99s%20Labour%E2%80%99s%20Lost%20by%20William%20Shakespeare.%20Where%20should%20I%20start%2C%20and%20what%20should%20I%20look%20out%20for%3F" data-t="Love’s Labour’s Lost" data-a="William Shakespeare" data-w="c. 1595" aria-label="Love’s Labour’s Lost, William Shakespeare, c. 1595. Ask the tutor where to start."></a></li>
+          <li style="flex-grow:1.76"><a class="spine" data-k="plays" style="height:81px" href="/tutor/?send=1&amp;q=I%E2%80%99d%20like%20to%20read%20Richard%20II%20by%20William%20Shakespeare.%20Where%20should%20I%20start%2C%20and%20what%20should%20I%20look%20out%20for%3F" data-t="Richard II" data-a="William Shakespeare" data-w="c. 1595" aria-label="Richard II, William Shakespeare, c. 1595. Ask the tutor where to start."></a></li>
+          <li style="flex-grow:1.86"><a class="spine" data-k="plays" style="height:91px" href="/tutor/?send=1&amp;q=I%E2%80%99d%20like%20to%20read%20Romeo%20and%20Juliet%20by%20William%20Shakespeare.%20Where%20should%20I%20start%2C%20and%20what%20should%20I%20look%20out%20for%3F" data-t="Romeo and Juliet" data-a="William Shakespeare" data-w="c. 1595" aria-label="Romeo and Juliet, William Shakespeare, c. 1595. Ask the tutor where to start."></a></li>
+          <li style="flex-grow:1.69"><a class="spine" data-k="plays" style="height:98px" href="/tutor/?send=1&amp;q=I%E2%80%99d%20like%20to%20read%20King%20John%20by%20William%20Shakespeare.%20Where%20should%20I%20start%2C%20and%20what%20should%20I%20look%20out%20for%3F" data-t="King John" data-a="William Shakespeare" data-w="c. 1596" aria-label="King John, William Shakespeare, c. 1596. Ask the tutor where to start."></a></li>
+          <li style="flex-grow:1.86"><a class="spine" data-k="plays" style="height:84px" href="/tutor/?send=1&amp;q=I%E2%80%99d%20like%20to%20read%20Henry%20IV%2C%20Part%20I%20by%20William%20Shakespeare.%20Where%20should%20I%20start%2C%20and%20what%20should%20I%20look%20out%20for%3F" data-t="Henry IV, Part I" data-a="William Shakespeare" data-w="c. 1597" aria-label="Henry IV, Part I, William Shakespeare, c. 1597. Ask the tutor where to start."></a></li>
+          <li style="flex-grow:1.71"><a class="spine" data-k="plays" style="height:95px" href="/tutor/?send=1&amp;q=I%E2%80%99d%20like%20to%20read%20The%20Merchant%20of%20Venice%20by%20William%20Shakespeare.%20Where%20should%20I%20start%2C%20and%20what%20should%20I%20look%20out%20for%3F" data-t="The Merchant of Venice" data-a="William Shakespeare" data-w="c. 1597" aria-label="The Merchant of Venice, William Shakespeare, c. 1597. Ask the tutor where to start."></a></li>
+          <li style="flex-grow:1.81"><a class="spine" data-k="plays" style="height:91px" href="/tutor/?send=1&amp;q=I%E2%80%99d%20like%20to%20read%20The%20Merry%20Wives%20of%20Windsor%20by%20William%20Shakespeare.%20Where%20should%20I%20start%2C%20and%20what%20should%20I%20look%20out%20for%3F" data-t="The Merry Wives of Windsor" data-a="William Shakespeare" data-w="c. 1597" aria-label="The Merry Wives of Windsor, William Shakespeare, c. 1597. Ask the tutor where to start."></a></li>
+          <li style="flex-grow:1.93"><a class="spine" data-k="plays" style="height:85px" href="/tutor/?send=1&amp;q=I%E2%80%99d%20like%20to%20read%20Henry%20IV%2C%20Part%20II%20by%20William%20Shakespeare.%20Where%20should%20I%20start%2C%20and%20what%20should%20I%20look%20out%20for%3F" data-t="Henry IV, Part II" data-a="William Shakespeare" data-w="c. 1598" aria-label="Henry IV, Part II, William Shakespeare, c. 1598. Ask the tutor where to start."></a></li>
+          <li style="flex-grow:1.72"><a class="spine" data-k="plays" style="height:95px" href="/tutor/?send=1&amp;q=I%E2%80%99d%20like%20to%20read%20Much%20Ado%20About%20Nothing%20by%20William%20Shakespeare.%20Where%20should%20I%20start%2C%20and%20what%20should%20I%20look%20out%20for%3F" data-t="Much Ado About Nothing" data-a="William Shakespeare" data-w="c. 1598" aria-label="Much Ado About Nothing, William Shakespeare, c. 1598. Ask the tutor where to start."></a></li>
+          <li style="flex-grow:1.74"><a class="spine" data-k="plays" style="height:85px" href="/tutor/?send=1&amp;q=I%E2%80%99d%20like%20to%20read%20As%20You%20Like%20It%20by%20William%20Shakespeare.%20Where%20should%20I%20start%2C%20and%20what%20should%20I%20look%20out%20for%3F" data-t="As You Like It" data-a="William Shakespeare" data-w="c. 1599" aria-label="As You Like It, William Shakespeare, c. 1599. Ask the tutor where to start."></a></li>
+          <li style="flex-grow:1.92"><a class="spine" data-k="plays" style="height:99px" href="/tutor/?send=1&amp;q=I%E2%80%99d%20like%20to%20read%20Henry%20V%20by%20William%20Shakespeare.%20Where%20should%20I%20start%2C%20and%20what%20should%20I%20look%20out%20for%3F" data-t="Henry V" data-a="William Shakespeare" data-w="c. 1599" aria-label="Henry V, William Shakespeare, c. 1599. Ask the tutor where to start."></a></li>
+          <li style="flex-grow:1.65"><a class="spine" data-k="plays" style="height:94px" href="/tutor/?send=1&amp;q=I%E2%80%99d%20like%20to%20read%20Julius%20Caesar%20by%20William%20Shakespeare.%20Where%20should%20I%20start%2C%20and%20what%20should%20I%20look%20out%20for%3F" data-t="Julius Caesar" data-a="William Shakespeare" data-w="c. 1599" aria-label="Julius Caesar, William Shakespeare, c. 1599. Ask the tutor where to start."></a></li>
+          <li style="flex-grow:2.07"><a class="spine" data-k="plays" style="height:86px" href="/tutor/?send=1&amp;q=I%E2%80%99d%20like%20to%20read%20Hamlet%20by%20William%20Shakespeare.%20Where%20should%20I%20start%2C%20and%20what%20should%20I%20look%20out%20for%3F" data-t="Hamlet" data-a="William Shakespeare" data-w="c. 1600" aria-label="Hamlet, William Shakespeare, c. 1600. Ask the tutor where to start."></a></li>
+          <li style="flex-grow:1.66"><a class="spine" data-k="plays" style="height:97px" href="/tutor/?send=1&amp;q=I%E2%80%99d%20like%20to%20read%20Twelfth%20Night%20by%20William%20Shakespeare.%20Where%20should%20I%20start%2C%20and%20what%20should%20I%20look%20out%20for%3F" data-t="Twelfth Night" data-a="William Shakespeare" data-w="c. 1601" aria-label="Twelfth Night, William Shakespeare, c. 1601. Ask the tutor where to start."></a></li>
+          <li style="flex-grow:1.93"><a class="spine" data-k="plays" style="height:93px" href="/tutor/?send=1&amp;q=I%E2%80%99d%20like%20to%20read%20Troilus%20and%20Cressida%20by%20William%20Shakespeare.%20Where%20should%20I%20start%2C%20and%20what%20should%20I%20look%20out%20for%3F" data-t="Troilus and Cressida" data-a="William Shakespeare" data-w="c. 1602" aria-label="Troilus and Cressida, William Shakespeare, c. 1602. Ask the tutor where to start."></a></li>
+          <li style="flex-grow:1.74"><a class="spine" data-k="plays" style="height:93px" href="/tutor/?send=1&amp;q=I%E2%80%99d%20like%20to%20read%20Measure%20for%20Measure%20by%20William%20Shakespeare.%20Where%20should%20I%20start%2C%20and%20what%20should%20I%20look%20out%20for%3F" data-t="Measure for Measure" data-a="William Shakespeare" data-w="c. 1603" aria-label="Measure for Measure, William Shakespeare, c. 1603. Ask the tutor where to start."></a></li>
+          <li style="flex-grow:1.94"><a class="spine" data-k="plays" style="height:90px" href="/tutor/?send=1&amp;q=I%E2%80%99d%20like%20to%20read%20Othello%20by%20William%20Shakespeare.%20Where%20should%20I%20start%2C%20and%20what%20should%20I%20look%20out%20for%3F" data-t="Othello" data-a="William Shakespeare" data-w="c. 1604" aria-label="Othello, William Shakespeare, c. 1604. Ask the tutor where to start."></a></li>
+          <li style="flex-grow:1.80"><a class="spine" data-k="plays" style="height:84px" href="/tutor/?send=1&amp;q=I%E2%80%99d%20like%20to%20read%20All%E2%80%99s%20Well%20That%20Ends%20Well%20by%20William%20Shakespeare.%20Where%20should%20I%20start%2C%20and%20what%20should%20I%20look%20out%20for%3F" data-t="All’s Well That Ends Well" data-a="William Shakespeare" data-w="c. 1605" aria-label="All’s Well That Ends Well, William Shakespeare, c. 1605. Ask the tutor where to start."></a></li>
+          <li style="flex-grow:4.71"><a class="spine" data-k="novels" style="height:115px" href="/tutor/?send=1&amp;q=I%E2%80%99d%20like%20to%20read%20Don%20Quixote%20by%20Miguel%20de%20Cervantes%20Saavedra.%20Where%20should%20I%20start%2C%20and%20what%20should%20I%20look%20out%20for%3F" data-t="Don Quixote" data-a="Miguel de Cervantes Saavedra" data-w="1605 and 1615" aria-label="Don Quixote, Miguel de Cervantes Saavedra, 1605 and 1615. Ask the tutor where to start."></a></li>
+          <li style="flex-grow:1.59"><a class="spine" data-k="plays" style="height:97px" href="/tutor/?send=1&amp;q=I%E2%80%99d%20like%20to%20read%20Timon%20of%20Athens%20by%20William%20Shakespeare.%20Where%20should%20I%20start%2C%20and%20what%20should%20I%20look%20out%20for%3F" data-t="Timon of Athens" data-a="William Shakespeare" data-w="c. 1605" aria-label="Timon of Athens, William Shakespeare, c. 1605. Ask the tutor where to start."></a></li>
+          <li style="flex-grow:1.88"><a class="spine" data-k="plays" style="height:97px" href="/tutor/?send=1&amp;q=I%E2%80%99d%20like%20to%20read%20Antony%20and%20Cleopatra%20by%20William%20Shakespeare.%20Where%20should%20I%20start%2C%20and%20what%20should%20I%20look%20out%20for%3F" data-t="Antony and Cleopatra" data-a="William Shakespeare" data-w="c. 1606" aria-label="Antony and Cleopatra, William Shakespeare, c. 1606. Ask the tutor where to start."></a></li>
+          <li style="flex-grow:1.93"><a class="spine" data-k="plays" style="height:84px" href="/tutor/?send=1&amp;q=I%E2%80%99d%20like%20to%20read%20King%20Lear%20by%20William%20Shakespeare.%20Where%20should%20I%20start%2C%20and%20what%20should%20I%20look%20out%20for%3F" data-t="King Lear" data-a="William Shakespeare" data-w="c. 1606" aria-label="King Lear, William Shakespeare, c. 1606. Ask the tutor where to start."></a></li>
+          <li style="flex-grow:1.51"><a class="spine" data-k="plays" style="height:97px" href="/tutor/?send=1&amp;q=I%E2%80%99d%20like%20to%20read%20Macbeth%20by%20William%20Shakespeare.%20Where%20should%20I%20start%2C%20and%20what%20should%20I%20look%20out%20for%3F" data-t="Macbeth" data-a="William Shakespeare" data-w="c. 1606" aria-label="Macbeth, William Shakespeare, c. 1606. Ask the tutor where to start."></a></li>
+          <li style="flex-grow:1.58"><a class="spine" data-k="plays" style="height:92px" href="/tutor/?send=1&amp;q=I%E2%80%99d%20like%20to%20read%20Pericles%20by%20William%20Shakespeare.%20Where%20should%20I%20start%2C%20and%20what%20should%20I%20look%20out%20for%3F" data-t="Pericles" data-a="William Shakespeare" data-w="c. 1607" aria-label="Pericles, William Shakespeare, c. 1607. Ask the tutor where to start."></a></li>
+          <li style="flex-grow:1.98"><a class="spine" data-k="plays" style="height:85px" href="/tutor/?send=1&amp;q=I%E2%80%99d%20like%20to%20read%20Coriolanus%20by%20William%20Shakespeare.%20Where%20should%20I%20start%2C%20and%20what%20should%20I%20look%20out%20for%3F" data-t="Coriolanus" data-a="William Shakespeare" data-w="c. 1608" aria-label="Coriolanus, William Shakespeare, c. 1608. Ask the tutor where to start."></a></li>
+          <li style="flex-grow:2.49"><a class="spine" data-k="poetry" style="height:87px" href="/tutor/?send=1&amp;q=I%E2%80%99d%20like%20to%20read%20Poetry%20by%20William%20Shakespeare.%20Where%20should%20I%20start%2C%20and%20what%20should%20I%20look%20out%20for%3F" data-t="Poetry" data-a="William Shakespeare" data-w="Sonnets published 1609" aria-label="Poetry, William Shakespeare, Sonnets published 1609. Ask the tutor where to start."></a></li>
+          <li style="flex-grow:1.97"><a class="spine" data-k="plays" style="height:93px" href="/tutor/?send=1&amp;q=I%E2%80%99d%20like%20to%20read%20Cymbeline%20by%20William%20Shakespeare.%20Where%20should%20I%20start%2C%20and%20what%20should%20I%20look%20out%20for%3F" data-t="Cymbeline" data-a="William Shakespeare" data-w="c. 1610" aria-label="Cymbeline, William Shakespeare, c. 1610. Ask the tutor where to start."></a></li>
+          <li style="flex-grow:1.86"><a class="spine" data-k="plays" style="height:91px" href="/tutor/?send=1&amp;q=I%E2%80%99d%20like%20to%20read%20The%20Winter%E2%80%99s%20Tale%20by%20William%20Shakespeare.%20Where%20should%20I%20start%2C%20and%20what%20should%20I%20look%20out%20for%3F" data-t="The Winter’s Tale" data-a="William Shakespeare" data-w="c. 1610" aria-label="The Winter’s Tale, William Shakespeare, c. 1610. Ask the tutor where to start."></a></li>
+          <li style="flex-grow:1.47"><a class="spine" data-k="plays" style="height:96px" href="/tutor/?send=1&amp;q=I%E2%80%99d%20like%20to%20read%20The%20Tempest%20by%20William%20Shakespeare.%20Where%20should%20I%20start%2C%20and%20what%20should%20I%20look%20out%20for%3F" data-t="The Tempest" data-a="William Shakespeare" data-w="c. 1611" aria-label="The Tempest, William Shakespeare, c. 1611. Ask the tutor where to start."></a></li>
+          <li style="flex-grow:1.86"><a class="spine" data-k="plays" style="height:90px" href="/tutor/?send=1&amp;q=I%E2%80%99d%20like%20to%20read%20Henry%20VIII%20by%20William%20Shakespeare.%20Where%20should%20I%20start%2C%20and%20what%20should%20I%20look%20out%20for%3F" data-t="Henry VIII" data-a="William Shakespeare" data-w="c. 1613" aria-label="Henry VIII, William Shakespeare, c. 1613. Ask the tutor where to start."></a></li>
+          <li style="flex-grow:3.01"><a class="spine" data-k="ideas" style="height:103px" href="/tutor/?send=1&amp;q=I%E2%80%99d%20like%20to%20read%20Philosophical%20Works%20by%20Ren%C3%A9%20Descartes.%20Where%20should%20I%20start%2C%20and%20what%20should%20I%20look%20out%20for%3F" data-t="Philosophical Works" data-a="René Descartes" data-w="1637–1644" aria-label="Philosophical Works, René Descartes, 1637–1644. Ask the tutor where to start."></a></li>
+          <li style="flex-grow:3.94"><a class="spine" data-k="ideas" style="height:96px" href="/tutor/?send=1&amp;q=I%E2%80%99d%20like%20to%20read%20Leviathan%20by%20Thomas%20Hobbes.%20Where%20should%20I%20start%2C%20and%20what%20should%20I%20look%20out%20for%3F" data-t="Leviathan" data-a="Thomas Hobbes" data-w="1651" aria-label="Leviathan, Thomas Hobbes, 1651. Ask the tutor where to start."></a></li>
+          <li style="flex-grow:1.57"><a class="spine" data-k="plays" style="height:91px" href="/tutor/?send=1&amp;q=I%E2%80%99d%20like%20to%20read%20Tartuffe%20by%20Moli%C3%A8re.%20Where%20should%20I%20start%2C%20and%20what%20should%20I%20look%20out%20for%3F" data-t="Tartuffe" data-a="Molière" data-w="1664 (final version 1669)" aria-label="Tartuffe, Molière, 1664 (final version 1669). Ask the tutor where to start."></a></li>
+          <li style="flex-grow:3.02"><a class="spine" data-k="poetry" style="height:92px" href="/tutor/?send=1&amp;q=I%E2%80%99d%20like%20to%20read%20Paradise%20Lost%20by%20John%20Milton.%20Where%20should%20I%20start%2C%20and%20what%20should%20I%20look%20out%20for%3F" data-t="Paradise Lost" data-a="John Milton" data-w="1667" aria-label="Paradise Lost, John Milton, 1667. Ask the tutor where to start."></a></li>
+          <li style="flex-grow:3.23"><a class="spine" data-k="ideas" style="height:98px" href="/tutor/?send=1&amp;q=I%E2%80%99d%20like%20to%20read%20Two%20Treatises%20of%20Government%20by%20John%20Locke.%20Where%20should%20I%20start%2C%20and%20what%20should%20I%20look%20out%20for%3F" data-t="Two Treatises of Government" data-a="John Locke" data-w="1689" aria-label="Two Treatises of Government, John Locke, 1689. Ask the tutor where to start."></a></li>
+        </ul>
+        <p class="era-name" aria-hidden="true">1300–1700</p>
+      </div>
+      <div class="era-run" style="flex-grow:30.67">
+        <ul class="spines" aria-label="1700s, 8 books">
+          <li style="flex-grow:3.24"><a class="spine" data-k="novels" style="height:107px" href="/tutor/?send=1&amp;q=I%E2%80%99d%20like%20to%20read%20Gulliver%E2%80%99s%20Travels%20by%20Jonathan%20Swift.%20Where%20should%20I%20start%2C%20and%20what%20should%20I%20look%20out%20for%3F" data-t="Gulliver’s Travels" data-a="Jonathan Swift" data-w="1726" aria-label="Gulliver’s Travels, Jonathan Swift, 1726. Ask the tutor where to start."></a></li>
+          <li style="flex-grow:2.48"><a class="spine" data-k="ideas" style="height:84px" href="/tutor/?send=1&amp;q=I%E2%80%99d%20like%20to%20read%20An%20Enquiry%20Concerning%20Human%20Understanding%20by%20David%20Hume.%20Where%20should%20I%20start%2C%20and%20what%20should%20I%20look%20out%20for%3F" data-t="An Enquiry Concerning Human Understanding" data-a="David Hume" data-w="1748" aria-label="An Enquiry Concerning Human Understanding, David Hume, 1748. Ask the tutor where to start."></a></li>
+          <li style="flex-grow:4.44"><a class="spine" data-k="novels" style="height:98px" href="/tutor/?send=1&amp;q=I%E2%80%99d%20like%20to%20read%20The%20History%20of%20Tom%20Jones%2C%20a%20Foundling%20by%20Henry%20Fielding.%20Where%20should%20I%20start%2C%20and%20what%20should%20I%20look%20out%20for%3F" data-t="The History of Tom Jones, a Foundling" data-a="Henry Fielding" data-w="1749" aria-label="The History of Tom Jones, a Foundling, Henry Fielding, 1749. Ask the tutor where to start."></a></li>
+          <li style="flex-grow:2.12"><a class="spine" data-k="novels" style="height:95px" href="/tutor/?send=1&amp;q=I%E2%80%99d%20like%20to%20read%20Candide%20by%20Voltaire.%20Where%20should%20I%20start%2C%20and%20what%20should%20I%20look%20out%20for%3F" data-t="Candide" data-a="Voltaire" data-w="1759" aria-label="Candide, Voltaire, 1759. Ask the tutor where to start."></a></li>
+          <li style="flex-grow:3.83"><a class="spine" data-k="novels" style="height:98px" href="/tutor/?send=1&amp;q=I%E2%80%99d%20like%20to%20read%20The%20Life%20and%20Opinions%20of%20Tristram%20Shandy%2C%20Gentleman%20by%20Laurence%20Sterne.%20Where%20should%20I%20start%2C%20and%20what%20should%20I%20look%20out%20for%3F" data-t="The Life and Opinions of Tristram Shandy, Gentleman" data-a="Laurence Sterne" data-w="1759–1767" aria-label="The Life and Opinions of Tristram Shandy, Gentleman, Laurence Sterne, 1759–1767. Ask the tutor where to start."></a></li>
+          <li style="flex-grow:5.99"><a class="spine" data-k="ideas" style="height:111px" href="/tutor/?send=1&amp;q=I%E2%80%99d%20like%20to%20read%20The%20History%20of%20the%20Decline%20and%20Fall%20of%20the%20Roman%20Empire%20by%20Edward%20Gibbon.%20Where%20should%20I%20start%2C%20and%20what%20should%20I%20look%20out%20for%3F" data-t="The History of the Decline and Fall of the Roman Empire" data-a="Edward Gibbon" data-w="1776–1789" aria-label="The History of the Decline and Fall of the Roman Empire, Edward Gibbon, 1776–1789. Ask the tutor where to start."></a></li>
+          <li style="flex-grow:4.68"><a class="spine" data-k="ideas" style="height:102px" href="/tutor/?send=1&amp;q=I%E2%80%99d%20like%20to%20read%20The%20Wealth%20of%20Nations%20by%20Adam%20Smith.%20Where%20should%20I%20start%2C%20and%20what%20should%20I%20look%20out%20for%3F" data-t="The Wealth of Nations" data-a="Adam Smith" data-w="1776" aria-label="The Wealth of Nations, Adam Smith, 1776. Ask the tutor where to start."></a></li>
+          <li style="flex-grow:3.88"><a class="spine" data-k="ideas" style="height:95px" href="/tutor/?send=1&amp;q=I%E2%80%99d%20like%20to%20read%20The%20Federalist%20Papers%20by%20Hamilton%2C%20Madison%20and%20Jay.%20Where%20should%20I%20start%2C%20and%20what%20should%20I%20look%20out%20for%3F" data-t="The Federalist Papers" data-a="Hamilton, Madison and Jay" data-w="1787–1788" aria-label="The Federalist Papers, Hamilton, Madison and Jay, 1787–1788. Ask the tutor where to start."></a></li>
+        </ul>
+        <p class="era-name" aria-hidden="true">1700s</p>
+      </div>
+      <div class="era-run" style="flex-grow:52.83">
+        <ul class="spines" aria-label="1800s, 16 books">
+          <li style="flex-grow:3.67"><a class="spine" data-k="novels" style="height:96px" href="/tutor/?send=1&amp;q=I%E2%80%99d%20like%20to%20read%20Emma%20by%20Jane%20Austen.%20Where%20should%20I%20start%2C%20and%20what%20should%20I%20look%20out%20for%3F" data-t="Emma" data-a="Jane Austen" data-w="1815" aria-label="Emma, Jane Austen, 1815. Ask the tutor where to start."></a></li>
+          <li style="flex-grow:1.19"><a class="spine" data-k="ideas" style="height:91px" href="/tutor/?send=1&amp;q=I%E2%80%99d%20like%20to%20read%20The%20Communist%20Manifesto%20by%20Marx%20and%20Engels.%20Where%20should%20I%20start%2C%20and%20what%20should%20I%20look%20out%20for%3F" data-t="The Communist Manifesto" data-a="Marx and Engels" data-w="1848" aria-label="The Communist Manifesto, Marx and Engels, 1848. Ask the tutor where to start."></a></li>
+          <li style="flex-grow:3.95"><a class="spine" data-k="novels" style="height:100px" href="/tutor/?send=1&amp;q=I%E2%80%99d%20like%20to%20read%20Moby%20Dick%20by%20Herman%20Melville.%20Where%20should%20I%20start%2C%20and%20what%20should%20I%20look%20out%20for%3F" data-t="Moby Dick" data-a="Herman Melville" data-w="1851" aria-label="Moby Dick, Herman Melville, 1851. Ask the tutor where to start."></a></li>
+          <li style="flex-grow:4.43"><a class="spine" data-k="novels" style="height:114px" href="/tutor/?send=1&amp;q=I%E2%80%99d%20like%20to%20read%20Little%20Dorrit%20by%20Charles%20Dickens.%20Where%20should%20I%20start%2C%20and%20what%20should%20I%20look%20out%20for%3F" data-t="Little Dorrit" data-a="Charles Dickens" data-w="1855–1857" aria-label="Little Dorrit, Charles Dickens, 1855–1857. Ask the tutor where to start."></a></li>
+          <li style="flex-grow:2.54"><a class="spine" data-k="ideas" style="height:98px" href="/tutor/?send=1&amp;q=I%E2%80%99d%20like%20to%20read%20On%20Liberty%20by%20John%20Stuart%20Mill.%20Where%20should%20I%20start%2C%20and%20what%20should%20I%20look%20out%20for%3F" data-t="On Liberty" data-a="John Stuart Mill" data-w="1859" aria-label="On Liberty, John Stuart Mill, 1859. Ask the tutor where to start."></a></li>
+          <li style="flex-grow:3.90"><a class="spine" data-k="ideas" style="height:110px" href="/tutor/?send=1&amp;q=I%E2%80%99d%20like%20to%20read%20The%20Origin%20of%20Species%20by%20Charles%20Darwin.%20Where%20should%20I%20start%2C%20and%20what%20should%20I%20look%20out%20for%3F" data-t="The Origin of Species" data-a="Charles Darwin" data-w="1859" aria-label="The Origin of Species, Charles Darwin, 1859. Ask the tutor where to start."></a></li>
+          <li style="flex-grow:4.95"><a class="spine" data-k="novels" style="height:114px" href="/tutor/?send=1&amp;q=I%E2%80%99d%20like%20to%20read%20War%20and%20Peace%20by%20Leo%20Tolstoy.%20Where%20should%20I%20start%2C%20and%20what%20should%20I%20look%20out%20for%3F" data-t="War and Peace" data-a="Leo Tolstoy" data-w="1865–1869" aria-label="War and Peace, Leo Tolstoy, 1865–1869. Ask the tutor where to start."></a></li>
+          <li style="flex-grow:4.36"><a class="spine" data-k="novels" style="height:112px" href="/tutor/?send=1&amp;q=I%E2%80%99d%20like%20to%20read%20Middlemarch%20by%20George%20Eliot.%20Where%20should%20I%20start%2C%20and%20what%20should%20I%20look%20out%20for%3F" data-t="Middlemarch" data-a="George Eliot" data-w="1871–1872" aria-label="Middlemarch, George Eliot, 1871–1872. Ask the tutor where to start."></a></li>
+          <li style="flex-grow:1.89"><a class="spine" data-k="plays" style="height:89px" href="/tutor/?send=1&amp;q=I%E2%80%99d%20like%20to%20read%20A%20Doll%E2%80%99s%20House%20by%20Henrik%20Ibsen.%20Where%20should%20I%20start%2C%20and%20what%20should%20I%20look%20out%20for%3F" data-t="A Doll’s House" data-a="Henrik Ibsen" data-w="1879" aria-label="A Doll’s House, Henrik Ibsen, 1879. Ask the tutor where to start."></a></li>
+          <li style="flex-grow:4.47"><a class="spine" data-k="novels" style="height:101px" href="/tutor/?send=1&amp;q=I%E2%80%99d%20like%20to%20read%20The%20Brothers%20Karamazov%20by%20Fyodor%20Dostoevsky.%20Where%20should%20I%20start%2C%20and%20what%20should%20I%20look%20out%20for%3F" data-t="The Brothers Karamazov" data-a="Fyodor Dostoevsky" data-w="1879–1880" aria-label="The Brothers Karamazov, Fyodor Dostoevsky, 1879–1880. Ask the tutor where to start."></a></li>
+          <li style="flex-grow:3.32"><a class="spine" data-k="novels" style="height:100px" href="/tutor/?send=1&amp;q=I%E2%80%99d%20like%20to%20read%20The%20Adventures%20of%20Huckleberry%20Finn%20by%20Mark%20Twain.%20Where%20should%20I%20start%2C%20and%20what%20should%20I%20look%20out%20for%3F" data-t="The Adventures of Huckleberry Finn" data-a="Mark Twain" data-w="1884" aria-label="The Adventures of Huckleberry Finn, Mark Twain, 1884. Ask the tutor where to start."></a></li>
+          <li style="flex-grow:2.74"><a class="spine" data-k="ideas" style="height:104px" href="/tutor/?send=1&amp;q=I%E2%80%99d%20like%20to%20read%20Beyond%20Good%20and%20Evil%20by%20Friedrich%20Nietzsche.%20Where%20should%20I%20start%2C%20and%20what%20should%20I%20look%20out%20for%3F" data-t="Beyond Good and Evil" data-a="Friedrich Nietzsche" data-w="1886" aria-label="Beyond Good and Evil, Friedrich Nietzsche, 1886. Ask the tutor where to start."></a></li>
+          <li style="flex-grow:2.00"><a class="spine" data-k="plays" style="height:92px" href="/tutor/?send=1&amp;q=I%E2%80%99d%20like%20to%20read%20Hedda%20Gabler%20by%20Henrik%20Ibsen.%20Where%20should%20I%20start%2C%20and%20what%20should%20I%20look%20out%20for%3F" data-t="Hedda Gabler" data-a="Henrik Ibsen" data-w="1890" aria-label="Hedda Gabler, Henrik Ibsen, 1890. Ask the tutor where to start."></a></li>
+          <li style="flex-grow:1.43"><a class="spine" data-k="plays" style="height:82px" href="/tutor/?send=1&amp;q=I%E2%80%99d%20like%20to%20read%20Uncle%20Vanya%20by%20Anton%20Chekhov.%20Where%20should%20I%20start%2C%20and%20what%20should%20I%20look%20out%20for%3F" data-t="Uncle Vanya" data-a="Anton Chekhov" data-w="1897" aria-label="Uncle Vanya, Anton Chekhov, 1897. Ask the tutor where to start."></a></li>
+          <li style="flex-grow:4.73"><a class="spine" data-k="novels" style="height:114px" href="/tutor/?send=1&amp;q=I%E2%80%99d%20like%20to%20read%20Short%20Fiction%20by%20Joseph%20Conrad.%20Where%20should%20I%20start%2C%20and%20what%20should%20I%20look%20out%20for%3F" data-t="Short Fiction" data-a="Joseph Conrad" data-w="1890s–1910s" aria-label="Short Fiction, Joseph Conrad, 1890s–1910s. Ask the tutor where to start."></a></li>
+          <li style="flex-grow:3.27"><a class="spine" data-k="ideas" style="height:100px" href="/tutor/?send=1&amp;q=I%E2%80%99d%20like%20to%20read%20The%20Theory%20of%20the%20Leisure%20Class%20by%20Thorstein%20Veblen.%20Where%20should%20I%20start%2C%20and%20what%20should%20I%20look%20out%20for%3F" data-t="The Theory of the Leisure Class" data-a="Thorstein Veblen" data-w="1899" aria-label="The Theory of the Leisure Class, Thorstein Veblen, 1899. Ask the tutor where to start."></a></li>
+        </ul>
+        <p class="era-name" aria-hidden="true">1800s</p>
+      </div>
+      <div class="era-run" style="flex-grow:20.89">
+        <ul class="spines" aria-label="1900s, 7 books">
+          <li style="flex-grow:2.54"><a class="spine" data-k="ideas" style="height:86px" href="/tutor/?send=1&amp;q=I%E2%80%99d%20like%20to%20read%20Pragmatism%20by%20William%20James.%20Where%20should%20I%20start%2C%20and%20what%20should%20I%20look%20out%20for%3F" data-t="Pragmatism" data-a="William James" data-w="1907" aria-label="Pragmatism, William James, 1907. Ask the tutor where to start."></a></li>
+          <li style="flex-grow:5.71"><a class="spine" data-k="novels" style="height:122px" href="/tutor/?send=1&amp;q=I%E2%80%99d%20like%20to%20read%20In%20Search%20of%20Lost%20Time%20by%20Marcel%20Proust.%20Where%20should%20I%20start%2C%20and%20what%20should%20I%20look%20out%20for%3F" data-t="In Search of Lost Time" data-a="Marcel Proust" data-w="1913–1927" aria-label="In Search of Lost Time, Marcel Proust, 1913–1927. Ask the tutor where to start."></a></li>
+          <li style="flex-grow:3.05"><a class="spine" data-k="novels" style="height:100px" href="/tutor/?send=1&amp;q=I%E2%80%99d%20like%20to%20read%20A%20Portrait%20of%20the%20Artist%20as%20a%20Young%20Man%20by%20James%20Joyce.%20Where%20should%20I%20start%2C%20and%20what%20should%20I%20look%20out%20for%3F" data-t="A Portrait of the Artist as a Young Man" data-a="James Joyce" data-w="1916" aria-label="A Portrait of the Artist as a Young Man, James Joyce, 1916. Ask the tutor where to start."></a></li>
+          <li style="flex-grow:1.61"><a class="spine" data-k="plays" style="height:86px" href="/tutor/?send=1&amp;q=I%E2%80%99d%20like%20to%20read%20Six%20Characters%20in%20Search%20of%20an%20Author%20by%20Luigi%20Pirandello.%20Where%20should%20I%20start%2C%20and%20what%20should%20I%20look%20out%20for%3F" data-t="Six Characters in Search of an Author" data-a="Luigi Pirandello" data-w="1921" aria-label="Six Characters in Search of an Author, Luigi Pirandello, 1921. Ask the tutor where to start."></a></li>
+          <li style="flex-grow:2.64"><a class="spine" data-k="plays" style="height:89px" href="/tutor/?send=1&amp;q=I%E2%80%99d%20like%20to%20read%20Saint%20Joan%20by%20George%20Bernard%20Shaw.%20Where%20should%20I%20start%2C%20and%20what%20should%20I%20look%20out%20for%3F" data-t="Saint Joan" data-a="George Bernard Shaw" data-w="1923" aria-label="Saint Joan, George Bernard Shaw, 1923. Ask the tutor where to start."></a></li>
+          <li style="flex-grow:2.49"><a class="spine" data-k="novels" style="height:85px" href="/tutor/?send=1&amp;q=I%E2%80%99d%20like%20to%20read%20The%20Great%20Gatsby%20by%20F.%20Scott%20Fitzgerald.%20Where%20should%20I%20start%2C%20and%20what%20should%20I%20look%20out%20for%3F" data-t="The Great Gatsby" data-a="F. Scott Fitzgerald" data-w="1925" aria-label="The Great Gatsby, F. Scott Fitzgerald, 1925. Ask the tutor where to start."></a></li>
+          <li style="flex-grow:2.85"><a class="spine" data-k="novels" style="height:87px" href="/tutor/?send=1&amp;q=I%E2%80%99d%20like%20to%20read%20To%20the%20Lighthouse%20by%20Virginia%20Woolf.%20Where%20should%20I%20start%2C%20and%20what%20should%20I%20look%20out%20for%3F" data-t="To the Lighthouse" data-a="Virginia Woolf" data-w="1927" aria-label="To the Lighthouse, Virginia Woolf, 1927. Ask the tutor where to start."></a></li>
+        </ul>
+        <p class="era-name" aria-hidden="true">1900s</p>
+      </div>
+      </div>
+      <!-- shelf:end -->
+    </div>
+    <p class="shelf-caption" id="shelf-caption" aria-live="polite"><span class="hint-hover">Point at a book to see what it is.</span><span class="hint-touch">Swipe along the shelf, and tap a book to ask about it.</span></p>
+    <span id="after-shelf"></span>
   </section>
 
 </div>
@@ -118,21 +260,88 @@
   <span>© 2026 <a href="https://www.gregormilligan.com/">Gregor Milligan</a> · Texts from <a href="https://standardebooks.org/">Standard Ebooks</a></span>
   <nav aria-label="Footer"><a href="/tutor/">Ask the tutor</a><a href="/books/">Books</a><a href="/conversations/">Conversations</a><a href="/great-conversation/">The Great Conversation</a><a href="/timeline/">Timeline</a><a href="/about/">About</a></nav>
 </div></footer>
+<!-- passages:start -->
+      <script type="application/json" id="passages">[{"lines": ["daily to discourse about virtue … is the greatest good of man, and that the unexamined life is not worth living"], "who": "Plato, Dialogues", "where": "Apology", "tr": "Benjamin Jowett", "ask": "Socrates says the unexamined life is not worth living. What does he mean, and is he right?"}, {"lines": ["O Goddess! Sing the wrath of Peleus’ son,", "Achilles; sing the deadly wrath that brought", "Woes numberless upon the Greeks"], "who": "Homer, The Iliad", "where": "Book I", "tr": "William Cullen Bryant", "ask": "Why does the Iliad open with the wrath of Achilles? What is he angry about?"}, {"lines": ["Nor did I deem that thou, a mortal man,", "Could’st by a breath annul and override", "The immutable unwritten laws of Heaven."], "who": "Sophocles, Antigone", "where": "Antigone to Creon", "tr": "Francis Storr", "ask": "Antigone appeals to the “unwritten laws of Heaven” against Creon. Is she right to defy him?"}, {"lines": ["I have written my work, not as an essay which is to win the applause of the moment, but as a possession for all time."], "who": "Thucydides, History of the Peloponnesian War", "where": "Book I", "tr": "Richard Crawley", "ask": "Thucydides calls his history “a possession for all time”. What did he think history was for?"}, {"lines": ["one swallow or one fine day does not make a spring, nor does one day or any small space of time make a blessed or happy man."], "who": "Aristotle, Nicomachean Ethics", "where": "Book I", "tr": "F. H. Peters", "ask": "Why does Aristotle say one day, or a short time, cannot make a person happy?"}, {"lines": ["The universe is transformation: life is opinion."], "who": "Marcus Aurelius, Meditations", "where": "Book IV", "tr": "George Long", "ask": "What does Marcus Aurelius mean by “the universe is transformation: life is opinion”?"}, {"lines": ["Midway upon the journey of our life", "I found myself within a forest dark,", "For the straightforward pathway had been lost."], "who": "Dante Alighieri, The Divine Comedy", "where": "Inferno, Canto I", "tr": "Henry Wadsworth Longfellow", "ask": "What is the dark forest at the start of Dante’s Inferno, and how did he get lost?"}, {"lines": ["it is much safer to be feared than loved, when, of the two, either must be dispensed with."], "who": "Niccolò Machiavelli, The Prince", "where": "Chapter XVII", "tr": "W. K. Marriott", "ask": "Why does Machiavelli think it is safer for a prince to be feared than loved?"}, {"lines": ["Why, then, ’tis none to you; for there is nothing either good or bad, but thinking makes it so: to me it is a prison."], "who": "William Shakespeare, Hamlet", "where": "Act II, Scene II", "tr": "", "ask": "Hamlet says “there is nothing either good or bad, but thinking makes it so”. What does he mean about Denmark?"}, {"lines": ["Men must endure", "Their going hence, even as their coming hither;", "Ripeness is all"], "who": "William Shakespeare, King Lear", "where": "Act V, Scene II", "tr": "", "ask": "What does Edgar mean by “ripeness is all” in King Lear?"}, {"lines": ["this truth, “I think, hence I am,” was so certain and of such evidence that no ground of doubt, however extravagant, could be alleged by the sceptics capable of shaking it"], "who": "René Descartes, Philosophical Works", "where": "Discourse on the Method, Part IV", "tr": "John Veitch", "ask": "How does Descartes arrive at “I think, hence I am”, and why does he think no doubt can shake it?"}, {"lines": ["Better to reign in Hell, than serve in Heaven."], "who": "John Milton, Paradise Lost", "where": "Book I", "tr": "", "ask": "Satan says it is “better to reign in Hell, than serve in Heaven”. Is Milton on his side?"}, {"lines": ["no arts; no letters; no society; and, which is worst of all, continual fear and danger of violent death; and the life of man, solitary, poor, nasty, brutish, and short."], "who": "Thomas Hobbes, Leviathan", "where": "Chapter XIII", "tr": "", "ask": "Why does Hobbes think life without a government would be “solitary, poor, nasty, brutish, and short”?"}, {"lines": ["“I know also,” said Candide, “that we must cultivate our garden.”"], "who": "Voltaire, Candide", "where": "Chapter XXX", "tr": "The Modern Library", "ask": "What does Candide mean at the end when he says “we must cultivate our garden”?"}, {"lines": ["It is not from the benevolence of the butcher, the brewer, or the baker, that we expect our dinner, but from their regard to their own interest."], "who": "Adam Smith, The Wealth of Nations", "where": "Book I, Chapter II", "tr": "", "ask": "Adam Smith says we get our dinner from the butcher’s self-interest, not his benevolence. What follows from that?"}, {"lines": ["If men were angels, no government would be necessary. If angels were to govern men, neither external nor internal controls on government would be necessary."], "who": "Hamilton, Madison and Jay, The Federalist Papers", "where": "No. LI", "tr": "", "ask": "What does Federalist 51 mean by “if men were angels, no government would be necessary”?"}, {"lines": ["Over himself, over his own body and mind, the individual is sovereign."], "who": "John Stuart Mill, On Liberty", "where": "Chapter I", "tr": "", "ask": "Mill says the individual is sovereign over his own body and mind. Where does he draw the line?"}, {"lines": ["The history of all hitherto existing society is the history of class struggles."], "who": "Marx and Engels, The Communist Manifesto", "where": "Part I", "tr": "Samuel Moore", "ask": "What do Marx and Engels mean when they say all history is “the history of class struggles”?"}, {"lines": ["There is grandeur in this view of life … from so simple a beginning endless forms most beautiful and most wonderful have been, and are being evolved."], "who": "Charles Darwin, The Origin of Species", "where": "Chapter XV", "tr": "", "ask": "Why does Darwin find “grandeur” in evolution by natural selection?"}, {"lines": ["the growing good of the world is partly dependent on unhistoric acts; and that things are not so ill with you and me as they might have been, is half owing to the number who lived faithfully a hidden life, and rest in unvisited tombs."], "who": "George Eliot, Middlemarch", "where": "Finale", "tr": "", "ask": "What does the end of Middlemarch say about quiet lives like Dorothea’s?"}, {"lines": ["He who fights with monsters should be careful lest he thereby become a monster. And if thou gaze long into an abyss, the abyss will also gaze into thee."], "who": "Friedrich Nietzsche, Beyond Good and Evil", "where": "§146", "tr": "Helen Zimmern, L. A. Magnus", "ask": "What is Nietzsche warning about with monsters and the abyss?"}, {"lines": ["The great revelation had never come. The great revelation perhaps never did come. Instead there were little daily miracles, illuminations, matches struck unexpectedly in the dark"], "who": "Virginia Woolf, To the Lighthouse", "where": "Part III", "tr": "", "ask": "What are Lily Briscoe’s “little daily miracles” in To the Lighthouse?"}, {"lines": ["So we beat on, boats against the current, borne back ceaselessly into the past."], "who": "F. Scott Fitzgerald, The Great Gatsby", "where": "Chapter IX", "tr": "", "ask": "What does the last line of The Great Gatsby say about Gatsby’s dream?"}]</script>
+      <!-- passages:end -->
 <script>
-  // Home ask box: remember the chosen mode (the tutor page reads the same key),
-  // update the help line, and let Enter send while Shift+Enter makes a new line.
   (function () {
-    var HELP = { guide: 'The tutor asks you questions and points you to passages.', answer: 'A direct answer that cites the text.' };
-    var form = document.querySelector('.askbox'), help = document.getElementById('mode-help'), box = document.getElementById('home-q');
-    var saved = null;
-    try { saved = localStorage.getItem('gwb-mode'); } catch (e) {}
-    function show(m) { help.textContent = HELP[m]; try { localStorage.setItem('gwb-mode', m); } catch (e) {} }
-    if (saved === 'answer') form.querySelector('input[value="answer"]').checked = true;
-    help.textContent = HELP[saved === 'answer' ? 'answer' : 'guide'];
-    form.querySelectorAll('input[name="mode"]').forEach(function (r) { r.addEventListener('change', function () { show(r.value); }); });
-    box.addEventListener('keydown', function (e) {
-      if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); if (box.value.trim()) form.requestSubmit ? form.requestSubmit() : form.submit(); }
+    // 1. Ask box: remember the chosen mode (the tutor page reads the same key) and update the help line.
+    //    Enter sends; Shift+Enter makes a new line.
+    var HELP = { guide: 'The tutor asks you questions and points you to passages, so you work it out.',
+                 answer: 'The tutor answers directly and cites the passages it used.' };
+    var form = document.querySelector('.ask'), help = document.getElementById('mode-help'), box = document.getElementById('home-q');
+    var mode = 'guide';
+    try { if (localStorage.getItem('gwb-mode') === 'answer') mode = 'answer'; } catch (e) {}
+    form.querySelector('input[value="' + mode + '"]').checked = true;
+    help.textContent = HELP[mode];
+    form.querySelectorAll('input[name="mode"]').forEach(function (r) {
+      r.addEventListener('change', function () {
+        mode = r.value; help.textContent = HELP[mode];
+        try { localStorage.setItem('gwb-mode', mode); } catch (e) {}
+      });
     });
+    box.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) {
+        e.preventDefault();
+        if (box.value.trim()) { if (form.requestSubmit) form.requestSubmit(); else form.submit(); }
+      }
+    });
+
+    // On phones only the first five big questions show until asked for.
+    var bq = document.getElementById('bigq-list'), more = document.getElementById('bigq-more');
+    bq.classList.add('folded');
+    more.addEventListener('click', function () { bq.classList.remove('folded'); more.remove(); bq.querySelectorAll('a')[5].focus(); });
+
+    // 2. Passage: show a random one on each visit, and another on request.
+    var list = [];
+    try { list = JSON.parse(document.getElementById('passages').textContent); } catch (e) {}
+    var fig = document.querySelector('.passage figure'), next = document.getElementById('passage-next');
+    function show(i) {
+      var p = list[i];
+      fig.setAttribute('data-i', i);
+      var q = fig.querySelector('blockquote');
+      q.textContent = '';
+      var n = p.lines.join(' ').length;
+      q.className = (p.lines.length > 1 ? 'verse' : '') + (n > 150 ? ' long' : n < 70 ? ' short' : '');
+      p.lines.forEach(function (l, n) {
+        if (n) q.appendChild(document.createElement('br'));
+        if (!n && /^[a-z]/.test(l)) l = '…' + l;   // a fragment that starts mid-sentence
+        q.appendChild(document.createTextNode(l));
+      });
+      fig.querySelector('.p-who').textContent = p.who;
+      fig.querySelector('.p-where').textContent = p.where;
+      fig.querySelector('.p-tr').textContent = p.tr ? 'tr. ' + p.tr : '';
+      fig.querySelector('.p-ask').href = '/tutor/?send=1&q=' + encodeURIComponent(p.ask);
+    }
+    if (list.length > 1 && fig) {
+      var cur = Math.floor(Math.random() * list.length);
+      show(cur);
+      next.hidden = false;
+      next.addEventListener('click', function () {
+        var n = Math.floor(Math.random() * (list.length - 1));
+        cur = n >= cur ? n + 1 : n;
+        fig.classList.remove('fade'); void fig.offsetWidth; fig.classList.add('fade');
+        show(cur);
+      });
+    }
+
+    // 3. Shelf: name the book under the pointer or keyboard focus.
+    var cap = document.getElementById('shelf-caption'), idle = cap.innerHTML;
+    function name(a) {
+      cap.innerHTML = '';
+      var t = document.createElement('strong'); t.textContent = a.getAttribute('data-t');
+      cap.appendChild(t);
+      cap.appendChild(document.createTextNode(' · ' + a.getAttribute('data-a') + ' · ' + a.getAttribute('data-w')));
+    }
+    document.querySelectorAll('.spine').forEach(function (a) {
+      a.addEventListener('mouseenter', function () { name(a); });
+      a.addEventListener('focus', function () { name(a); });
+    });
+    var shelf = document.querySelector('.shelf');
+    if (shelf) {
+      shelf.addEventListener('mouseleave', function () { cap.innerHTML = idle; });
+      shelf.addEventListener('focusout', function (e) { if (!shelf.contains(e.relatedTarget)) cap.innerHTML = idle; });
+    }
   })();
 </script>
 </body>
