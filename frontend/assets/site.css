@@ -150,3 +150,58 @@ h3 { font-weight: 500; font-size: 19px; line-height: 1.3; margin: 0; }
 .support-band { border-top: 1px solid var(--line); margin-top: 56px; padding: 22px 0 4px; }
 .support-band p:not(.label) { color: var(--muted); font-size: 15px; max-width: 46em; margin: 8px 0 0; }
 .support-band + .site-footer { margin-top: 22px; }
+
+/* Home page: hero with an ask box above the fold */
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.hero-home { padding: 48px 0 32px; max-width: 760px; }
+.hero-home h1 { margin-top: 0; }
+.hero-home h1 { max-width: 22ch; margin-bottom: 16px; }
+.hero-home .lede { margin-bottom: 24px; }
+.hero-compact { padding: 56px 0 8px; }
+.askbox { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 14px; box-shadow: 0 1px 0 var(--line); }
+.askbox:focus-within { border-color: var(--navy); }
+.askbox-modes { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 12px; margin-bottom: 10px; }
+.askbox .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; padding: 2px; background: var(--bg); }
+.askbox .seg label { cursor: pointer; }
+.askbox .seg input { position: absolute; opacity: 0; pointer-events: none; }
+.askbox .seg span { display: block; border-radius: 999px; padding: 4px 12px; font-size: 14px; color: var(--muted); }
+.askbox .seg input:checked + span { background: var(--navy); color: var(--on-navy); }
+.askbox .seg input:focus-visible + span { outline: 2px solid var(--navy); outline-offset: 2px; }
+.askbox .mode-help { color: var(--muted); font-size: 14px; }
+.askbox-bar { display: flex; align-items: flex-end; gap: 10px; }
+.askbox textarea { flex: 1; min-width: 0; resize: vertical; min-height: 56px; max-height: 220px; padding: 10px 12px; border-radius: 8px;
+  border: 1px solid var(--line); background: var(--bg); color: var(--ink); font: 400 17px/1.5 var(--serif); }
+.askbox textarea::placeholder { color: var(--faint); }
+.askbox textarea:focus { outline: none; border-color: var(--navy); }
+.askbox .button { height: 48px; padding: 0 26px; cursor: pointer; }
+.starters { margin-top: 28px; }
+.starters > .label { margin-bottom: 10px; }
+.questions-compact .question { font-size: 16px; padding: 12px 14px; line-height: 1.4; }
+.questions-compact .question .src { font-size: 12.5px; }
+.more-questions { margin-top: 12px; }
+.more-questions summary { cursor: pointer; color: var(--navy); font-size: 15px; list-style: none; display: inline-block; }
+.more-questions summary::-webkit-details-marker { display: none; }
+.more-questions summary::before { content: "+ "; font-family: var(--mono); }
+.more-questions[open] summary::before { content: "– "; }
+.more-questions .questions { margin-top: 12px; }
+
+/* Home page: routes into Conversations, Timeline and the library */
+.routes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.route { display: block; background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 20px 22px; color: var(--ink); }
+.route:hover { border-color: var(--navy); }
+.route h3 { margin-top: 6px; }
+.route p { color: var(--body); font-size: 16px; margin: 6px 0 0; }
+.how { padding-top: 8px; }
+.how-list { margin: 10px 0 0; padding-left: 20px; color: var(--body); font-size: 16px; max-width: 46em; }
+.how-list li { margin: 4px 0; }
+.library { padding-top: 0; }
+
+@media (max-width: 760px) {
+  .hero-home { padding: 28px 0 20px; }
+  .hero-home h1 { font-size: 34px; }
+  .hero-home .lede { font-size: 17px; margin-bottom: 18px; }
+  .routes { grid-template-columns: 1fr; }
+  .askbox { padding: 12px; }
+  .askbox .button { padding: 0 18px; }
+  .hero-compact { padding: 32px 0 0; }
+}

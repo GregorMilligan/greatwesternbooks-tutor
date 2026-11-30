@@ -49,7 +49,7 @@ def tutor_link(q):
 def page(slug, title, desc, current, body):
     url = f"https://greatwesternbooks.ai/{slug}/"
     nav = []
-    for href, label in [("/tutor/", "Tutor"), ("/#books", "Books"), ("/conversations/", "Conversations"), ("/timeline/", "Timeline"), ("/about/", "About")]:
+    for href, label in [("/tutor/", "Tutor"), ("/books/", "Books"), ("/conversations/", "Conversations"), ("/timeline/", "Timeline"), ("/about/", "About")]:
         cur = ' aria-current="page"' if label == current else ""
         nav.append(f'<a href="{href}"{cur}>{label}</a>')
     return f"""<!doctype html>
@@ -87,9 +87,13 @@ def page(slug, title, desc, current, body):
 <main>
 {body}
 </main>
+<aside class="support-band" aria-labelledby="support-h"><div class="container">
+  <p class="label" id="support-h">Support this project</p>
+  <p>Great Western Books is free, with no adverts and no sign-up. If it helps your reading, a small donation covers the hosting and AI running costs. <a href="https://buymeacoffee.com/gregormilligan" rel="noopener">Buy me a coffee ☕</a></p>
+</div></aside>
 <footer class="site-footer"><div class="container">
   <span>© 2026 <a href="https://www.gregormilligan.com/">Gregor Milligan</a> · Texts from <a href="https://standardebooks.org/">Standard Ebooks</a></span>
-  <nav aria-label="Footer"><a href="/tutor/">Ask the tutor</a><a href="/conversations/">Conversations</a><a href="/great-conversation/">The Great Conversation</a><a href="/timeline/">Timeline</a><a href="/about/">About</a></nav>
+  <nav aria-label="Footer"><a href="/tutor/">Ask the tutor</a><a href="/books/">Books</a><a href="/conversations/">Conversations</a><a href="/great-conversation/">The Great Conversation</a><a href="/timeline/">Timeline</a><a href="/about/">About</a></nav>
 </div></footer>
 </body>
 </html>

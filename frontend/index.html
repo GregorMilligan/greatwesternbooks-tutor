@@ -23,15 +23,17 @@
 <script>
   // tutor.greatwesternbooks.ai shows the tutor itself
   if (location.hostname.indexOf("tutor.") === 0) location.replace("/tutor/" + location.search);
+  // Old links to the book list on the home page now go to the Books page
+  else if (location.hash === "#books") location.replace("/books/");
 </script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "Great Western Books", "url": "https://greatwesternbooks.ai/", "description": "A free AI tutor for the Great Books of the Western World. Ask about Plato, Aristotle, Shakespeare, Darwin and 98 public-domain works, with answers that cite the text.", "author": {"@type": "Person", "name": "Gregor Milligan", "url": "https://www.gregormilligan.com/"}}</script>
 </head>
-<body>
+<body class="home">
 <header class="site-header"><div class="container">
   <a class="brand" href="/">Great Western Books</a>
   <nav class="nav" aria-label="Main">
     <a href="/tutor/">Tutor</a>
-    <a href="/#books">Books</a>
+    <a href="/books/">Books</a>
     <a href="/conversations/">Conversations</a>
     <a href="/timeline/">Timeline</a>
     <a href="/about/">About</a>
@@ -39,112 +41,74 @@
   </nav>
 </div></header>
 <main>
-
 <div class="container">
-  <div class="hero">
-    <p class="kicker">Free AI tutor · 98 public-domain works</p>
-    <h1>The Great Books of the Western World</h1>
-    <p class="lede">Ask questions about Homer, Plato, Shakespeare, Darwin and the rest of the canon, and get answers that <span class="mark">point you to the passages they come from</span>. Free to use, no sign-up.</p>
-    <div class="actions">
-      <a class="button" href="/tutor/">Ask the tutor</a>
-      <a class="textlink" href="#books">See the 98 books</a>
+
+  <!-- 1. Hero: who it is for, what it does, and a box to ask straight away.
+       Gregor: the headline and one-line pitch are the two lines to rewrite in your voice. -->
+  <div class="hero hero-home">
+    <h1>Think through the Great Books with a tutor</h1>
+    <p class="lede">Ask about Homer, Plato, Shakespeare or Darwin. The tutor reads the texts and <span class="mark">shows you the passages</span>. Free, no sign-up.</p>
+
+    <!-- Works without JavaScript: it opens /tutor/ with the question and sends it. -->
+    <form class="askbox" action="/tutor/" method="get">
+      <input type="hidden" name="send" value="1">
+      <div class="askbox-modes">
+        <div class="seg" role="radiogroup" aria-label="Tutor mode">
+          <label><input type="radio" name="mode" value="guide" checked><span>Guide me</span></label>
+          <label><input type="radio" name="mode" value="answer"><span>Answer</span></label>
+        </div>
+        <span class="mode-help" id="mode-help">The tutor asks you questions and points you to passages.</span>
+      </div>
+      <div class="askbox-bar">
+        <label class="sr-only" for="home-q">Your question</label>
+        <textarea id="home-q" name="q" rows="2" maxlength="1500" required placeholder="Ask anything, e.g. Is Hamlet really mad?"></textarea>
+        <button class="button" type="submit">Ask</button>
+      </div>
+    </form>
+
+    <div class="starters">
+      <p class="label">Or start with a big question</p>
+      <div class="questions questions-compact">
+<a class="question" href="/tutor/?send=1&amp;q=Thrasymachus%20says%20justice%20is%20the%20interest%20of%20the%20stronger.%20How%20does%20Socrates%20answer%20him%3F"><span class="tag">Justice</span>Thrasymachus says justice is the interest of the stronger. How does Socrates answer him?<span class="src">Plato, Republic</span></a>
+<a class="question" href="/tutor/?send=1&amp;q=What%20drives%20Macbeth%20to%20murder%3A%20the%20witches%2C%20his%20wife%20or%20himself%3F"><span class="tag">Ambition</span>What drives Macbeth to murder: the witches, his wife or himself?<span class="src">Shakespeare, Macbeth</span></a>
+<a class="question" href="/tutor/?send=1&amp;q=When%20does%20Mill%20think%20society%20may%20limit%20what%20a%20person%20does%3F"><span class="tag">Liberty</span>When does Mill think society may limit what a person does?<span class="src">Mill, On Liberty</span></a>
+<a class="question" href="/tutor/?send=1&amp;q=What%20evidence%20does%20Darwin%20give%20for%20natural%20selection%3F"><span class="tag">Nature</span>What evidence does Darwin give for natural selection?<span class="src">Darwin, The Origin of Species</span></a>
+      </div>
+      <details class="more-questions">
+        <summary>Six more big questions</summary>
+        <div class="questions questions-compact">
+<a class="question" href="/tutor/?send=1&amp;q=Why%20does%20Aristotle%20say%20happiness%20is%20an%20activity%20rather%20than%20a%20feeling%3F"><span class="tag">Happiness</span>Why does Aristotle say happiness is an activity rather than a feeling?<span class="src">Aristotle, Nicomachean Ethics</span></a>
+<a class="question" href="/tutor/?send=1&amp;q=Why%20does%20Hobbes%20think%20we%20need%20an%20absolute%20sovereign%2C%20and%20where%20does%20Locke%20disagree%3F"><span class="tag">Power</span>Why does Hobbes think we need an absolute sovereign, and where does Locke disagree?<span class="src">Hobbes, Leviathan · Locke, Two Treatises</span></a>
+<a class="question" href="/tutor/?send=1&amp;q=How%20does%20Descartes%20rebuild%20knowledge%20after%20doubting%20everything%2C%20and%20why%20would%20Hume%20be%20sceptical%3F"><span class="tag">Knowledge</span>How does Descartes rebuild knowledge after doubting everything, and why would Hume be sceptical?<span class="src">Descartes, Meditations · Hume, Enquiry</span></a>
+<a class="question" href="/tutor/?send=1&amp;q=Is%20Oedipus%20to%20blame%20for%20what%20happens%20to%20him%3F"><span class="tag">Fate</span>Is Oedipus to blame for what happens to him?<span class="src">Sophocles, Oedipus Rex</span></a>
+<a class="question" href="/tutor/?send=1&amp;q=What%20is%20Ivan%27s%20case%20against%20God%20in%20%E2%80%9CRebellion%E2%80%9D%2C%20and%20how%20does%20the%20novel%20answer%20it%3F"><span class="tag">Faith and evil</span>What is Ivan&#x27;s case against God in “Rebellion”, and how does the novel answer it?<span class="src">Dostoevsky, The Brothers Karamazov</span></a>
+<a class="question" href="/tutor/?send=1&amp;q=How%20do%20Smith%20and%20Marx%20see%20the%20division%20of%20labour%20differently%3F"><span class="tag">Work</span>How do Smith and Marx see the division of labour differently?<span class="src">Smith, Wealth of Nations · Marx and Engels, Manifesto</span></a>
+        </div>
+      </details>
     </div>
   </div>
 
-  <section aria-labelledby="how">
-    <div class="section-head"><div><p class="label">How it works</p><h2 id="how">Read with a tutor beside you</h2></div></div>
-    <div class="steps">
-      <div class="card"><span class="tag">01</span><h3>Ask a question</h3><p>About an idea, an argument, a character or a comparison between authors. Or try your own answer and ask the tutor to test it.</p></div>
-      <div class="card"><span class="tag">02</span><h3>The tutor reads the books</h3><p>It searches the full texts for the passages that bear on your question.</p></div>
-      <div class="card"><span class="tag">03</span><h3>Think it through, or get an answer</h3><p>In <strong>Guide me</strong> mode the tutor replies with questions and passages to read, so you work it out yourself. Switch to <strong>Answer</strong> mode for a direct answer that cites the text.</p></div>
+  <!-- 2. Short routes into the rest of the site -->
+  <section aria-labelledby="explore">
+    <div class="section-head"><div><p class="label">Explore</p><h2 id="explore">Other ways in</h2></div></div>
+    <div class="routes">
+      <a class="route" href="/conversations/"><span class="tag">Conversations</span><h3>Ten arguments across the centuries</h3><p>Justice, God, love, power: who said what, and who answered whom.</p></a>
+      <a class="route" href="/timeline/"><span class="tag">Timeline</span><h3>2,700 years on one page</h3><p>See when each book was written and what came before it.</p></a>
+      <a class="route" href="/books/"><span class="tag">Library</span><h3>All 98 works</h3><p>Homer to Woolf, with translators and free ebooks.</p></a>
     </div>
   </section>
 
-  <section aria-labelledby="try">
-    <div class="section-head"><div><p class="label">Start here</p><h2 id="try">Ten big questions</h2></div><a class="textlink" href="/tutor/">Open the tutor →</a></div>
-    <div class="questions">
-<a class="question" href="/tutor/?q=Thrasymachus%20says%20justice%20is%20the%20interest%20of%20the%20stronger.%20How%20does%20Socrates%20answer%20him%3F"><span class="tag">Justice</span>Thrasymachus says justice is the interest of the stronger. How does Socrates answer him?<span class="src">Plato, Republic</span></a>
-<a class="question" href="/tutor/?q=Why%20does%20Aristotle%20say%20happiness%20is%20an%20activity%20rather%20than%20a%20feeling%3F"><span class="tag">Happiness</span>Why does Aristotle say happiness is an activity rather than a feeling?<span class="src">Aristotle, Nicomachean Ethics</span></a>
-<a class="question" href="/tutor/?q=Why%20does%20Hobbes%20think%20we%20need%20an%20absolute%20sovereign%2C%20and%20where%20does%20Locke%20disagree%3F"><span class="tag">Power</span>Why does Hobbes think we need an absolute sovereign, and where does Locke disagree?<span class="src">Hobbes, Leviathan · Locke, Two Treatises</span></a>
-<a class="question" href="/tutor/?q=When%20does%20Mill%20think%20society%20may%20limit%20what%20a%20person%20does%3F"><span class="tag">Liberty</span>When does Mill think society may limit what a person does?<span class="src">Mill, On Liberty</span></a>
-<a class="question" href="/tutor/?q=How%20does%20Descartes%20rebuild%20knowledge%20after%20doubting%20everything%2C%20and%20why%20would%20Hume%20be%20sceptical%3F"><span class="tag">Knowledge</span>How does Descartes rebuild knowledge after doubting everything, and why would Hume be sceptical?<span class="src">Descartes, Meditations · Hume, Enquiry</span></a>
-<a class="question" href="/tutor/?q=Is%20Oedipus%20to%20blame%20for%20what%20happens%20to%20him%3F"><span class="tag">Fate</span>Is Oedipus to blame for what happens to him?<span class="src">Sophocles, Oedipus Rex</span></a>
-<a class="question" href="/tutor/?q=What%20drives%20Macbeth%20to%20murder%3A%20the%20witches%2C%20his%20wife%20or%20himself%3F"><span class="tag">Ambition</span>What drives Macbeth to murder: the witches, his wife or himself?<span class="src">Shakespeare, Macbeth</span></a>
-<a class="question" href="/tutor/?q=What%20is%20Ivan%27s%20case%20against%20God%20in%20%E2%80%9CRebellion%E2%80%9D%2C%20and%20how%20does%20the%20novel%20answer%20it%3F"><span class="tag">Faith and evil</span>What is Ivan&#x27;s case against God in “Rebellion”, and how does the novel answer it?<span class="src">Dostoevsky, The Brothers Karamazov</span></a>
-<a class="question" href="/tutor/?q=How%20do%20Smith%20and%20Marx%20see%20the%20division%20of%20labour%20differently%3F"><span class="tag">Work</span>How do Smith and Marx see the division of labour differently?<span class="src">Smith, Wealth of Nations · Marx and Engels, Manifesto</span></a>
-<a class="question" href="/tutor/?q=What%20evidence%20does%20Darwin%20give%20for%20natural%20selection%3F"><span class="tag">Nature</span>What evidence does Darwin give for natural selection?<span class="src">Darwin, The Origin of Species</span></a>
-    </div>
+  <!-- 3. How it works, in three short lines -->
+  <section aria-labelledby="how" class="how">
+    <p class="label" id="how">How it works</p>
+    <ol class="how-list">
+      <li><strong>Guide me</strong> asks you questions and points you to passages, so you work it out yourself.</li>
+      <li><strong>Answer</strong> gives a direct answer that cites the text.</li>
+      <li>Answers come only from the books. Check the cited passage. <a href="/about/">More about the tutor</a></li>
+    </ol>
   </section>
 
-  <section id="books" aria-labelledby="books-h">
-    <div class="section-head"><div><p class="label">The library</p><h2 id="books-h">98 works, from Homer to Woolf</h2></div><a class="textlink" href="/about/#texts">About the texts →</a></div>
-    <p style="color:var(--body);max-width:40em;margin:0">The tutor reads public-domain editions from Standard Ebooks. Each title links to its free ebook.</p>
-<div class="era"><p class="label">Antiquity · 20 works</p><div class="authors">
-<div class="author"><h3>Homer <span class="dates">c. 8th century BC</span></h3><ul><li><a href="https://standardebooks.org/ebooks/homer/the-iliad/william-cullen-bryant" rel="noopener">The Iliad</a><span class="tr">tr. William Cullen Bryant</span></li><li><a href="https://standardebooks.org/ebooks/homer/the-odyssey/william-cullen-bryant" rel="noopener">The Odyssey</a><span class="tr">tr. William Cullen Bryant</span></li></ul></div>
-<div class="author"><h3>Herodotus <span class="dates">c. 484–425 BC</span></h3><ul><li><a href="https://standardebooks.org/ebooks/herodotus/histories/g-c-macaulay" rel="noopener">Histories</a><span class="tr">tr. G. C. Macaulay</span></li></ul></div>
-<div class="author"><h3>Sophocles <span class="dates">c. 497–406 BC</span></h3><ul><li><a href="https://standardebooks.org/ebooks/sophocles/ajax/francis-storr" rel="noopener">Ajax</a><span class="tr">tr. Francis Storr</span></li><li><a href="https://standardebooks.org/ebooks/sophocles/antigone/francis-storr" rel="noopener">Antigone</a><span class="tr">tr. Francis Storr</span></li><li><a href="https://standardebooks.org/ebooks/sophocles/electra/francis-storr" rel="noopener">Electra</a><span class="tr">tr. Francis Storr</span></li><li><a href="https://standardebooks.org/ebooks/sophocles/oedipus-rex/francis-storr" rel="noopener">Oedipus Rex</a><span class="tr">tr. Francis Storr</span></li><li><a href="https://standardebooks.org/ebooks/sophocles/oedipus-at-colonus/francis-storr" rel="noopener">Oedipus at Colonus</a><span class="tr">tr. Francis Storr</span></li><li><a href="https://standardebooks.org/ebooks/sophocles/philoctetes/francis-storr" rel="noopener">Philoctetes</a><span class="tr">tr. Francis Storr</span></li><li><a href="https://standardebooks.org/ebooks/sophocles/the-trachiniae/francis-storr" rel="noopener">The Trachiniae</a><span class="tr">tr. Francis Storr</span></li></ul></div>
-<div class="author"><h3>Thucydides <span class="dates">c. 460–400 BC</span></h3><ul><li><a href="https://standardebooks.org/ebooks/thucydides/history-of-the-peloponnesian-war/richard-crawley" rel="noopener">History of the Peloponnesian War</a><span class="tr">tr. Richard Crawley</span></li></ul></div>
-<div class="author"><h3>Aristophanes <span class="dates">c. 446–386 BC</span></h3><ul><li><a href="https://standardebooks.org/ebooks/aristophanes/the-birds/the-athenian-society" rel="noopener">The Birds</a><span class="tr">tr. The Athenian Society</span></li></ul></div>
-<div class="author"><h3>Plato <span class="dates">c. 428–348 BC</span></h3><ul><li><a href="https://standardebooks.org/ebooks/plato/dialogues/benjamin-jowett" rel="noopener">Dialogues</a><span class="tr">tr. Benjamin Jowett</span></li></ul></div>
-<div class="author"><h3>Aristotle <span class="dates">384–322 BC</span></h3><ul><li><a href="https://standardebooks.org/ebooks/aristotle/nicomachean-ethics/f-h-peters" rel="noopener">Nicomachean Ethics</a><span class="tr">tr. F. H. Peters</span></li></ul></div>
-<div class="author"><h3>Virgil <span class="dates">70–19 BC</span></h3><ul><li><a href="https://standardebooks.org/ebooks/virgil/the-aeneid/john-dryden" rel="noopener">The Aeneid</a><span class="tr">tr. John Dryden</span></li><li><a href="https://standardebooks.org/ebooks/virgil/the-eclogues/john-dryden" rel="noopener">The Eclogues</a><span class="tr">tr. John Dryden</span></li><li><a href="https://standardebooks.org/ebooks/virgil/the-georgics/john-dryden" rel="noopener">The Georgics</a><span class="tr">tr. John Dryden</span></li></ul></div>
-<div class="author"><h3>Epictetus <span class="dates">c. 50–135</span></h3><ul><li><a href="https://standardebooks.org/ebooks/epictetus/discourses/george-long" rel="noopener">Discourses</a><span class="tr">tr. George Long</span></li></ul></div>
-<div class="author"><h3>Marcus Aurelius <span class="dates">121–180</span></h3><ul><li><a href="https://standardebooks.org/ebooks/marcus-aurelius/meditations/george-long" rel="noopener">Meditations</a><span class="tr">tr. George Long</span></li></ul></div>
-<div class="author"><h3>Augustine of Hippo</h3><ul><li><a href="https://standardebooks.org/ebooks/augustine-of-hippo/the-city-of-god/marcus-dods_george-wilson_j-j-smith" rel="noopener">The City of God</a><span class="tr">tr. Marcus Dods, George Wilson and J. J. Smith</span></li></ul></div>
-</div></div>
-<div class="era"><p class="label">Middle Ages · 2 works</p><div class="authors">
-<div class="author"><h3>Dante Alighieri</h3><ul><li><a href="https://standardebooks.org/ebooks/dante-alighieri/the-divine-comedy/henry-wadsworth-longfellow" rel="noopener">The Divine Comedy</a><span class="tr">tr. Henry Wadsworth Longfellow</span></li></ul></div>
-<div class="author"><h3>Geoffrey Chaucer</h3><ul><li><a href="https://standardebooks.org/ebooks/geoffrey-chaucer/the-canterbury-tales" rel="noopener">The Canterbury Tales</a></li></ul></div>
-</div></div>
-<div class="era"><p class="label">Renaissance and early modern · 44 works</p><div class="authors">
-<div class="author"><h3>Niccolò Machiavelli</h3><ul><li><a href="https://standardebooks.org/ebooks/niccolo-machiavelli/the-prince/w-k-marriott" rel="noopener">The Prince</a><span class="tr">tr. W. K. Marriott</span></li></ul></div>
-<div class="author"><h3>Miguel de Cervantes Saavedra</h3><ul><li><a href="https://standardebooks.org/ebooks/miguel-de-cervantes-saavedra/don-quixote/john-ormsby" rel="noopener">Don Quixote</a><span class="tr">tr. John Ormsby</span></li></ul></div>
-<div class="author"><h3>William Shakespeare</h3><details><summary>38 plays and poems</summary><ul><li><a href="https://standardebooks.org/ebooks/william-shakespeare/a-midsummer-nights-dream" rel="noopener">A Midsummer Night’s Dream</a></li><li><a href="https://standardebooks.org/ebooks/william-shakespeare/alls-well-that-ends-well" rel="noopener">All’s Well That Ends Well</a></li><li><a href="https://standardebooks.org/ebooks/william-shakespeare/antony-and-cleopatra" rel="noopener">Antony and Cleopatra</a></li><li><a href="https://standardebooks.org/ebooks/william-shakespeare/as-you-like-it" rel="noopener">As You Like It</a></li><li><a href="https://standardebooks.org/ebooks/william-shakespeare/coriolanus" rel="noopener">Coriolanus</a></li><li><a href="https://standardebooks.org/ebooks/william-shakespeare/cymbeline" rel="noopener">Cymbeline</a></li><li><a href="https://standardebooks.org/ebooks/william-shakespeare/hamlet" rel="noopener">Hamlet</a></li><li><a href="https://standardebooks.org/ebooks/william-shakespeare/henry-iv-part-i" rel="noopener">Henry IV, Part I</a></li><li><a href="https://standardebooks.org/ebooks/william-shakespeare/henry-iv-part-ii" rel="noopener">Henry IV, Part II</a></li><li><a href="https://standardebooks.org/ebooks/william-shakespeare/henry-v" rel="noopener">Henry V</a></li><li><a href="https://standardebooks.org/ebooks/william-shakespeare/henry-vi-part-i" rel="noopener">Henry VI, Part I</a></li><li><a href="https://standardebooks.org/ebooks/william-shakespeare/henry-vi-part-ii" rel="noopener">Henry VI, Part II</a></li><li><a href="https://standardebooks.org/ebooks/william-shakespeare/henry-vi-part-iii" rel="noopener">Henry VI, Part III</a></li><li><a href="https://standardebooks.org/ebooks/william-shakespeare/henry-viii" rel="noopener">Henry VIII</a></li><li><a href="https://standardebooks.org/ebooks/william-shakespeare/julius-caesar" rel="noopener">Julius Caesar</a></li><li><a href="https://standardebooks.org/ebooks/william-shakespeare/king-john" rel="noopener">King John</a></li><li><a href="https://standardebooks.org/ebooks/william-shakespeare/king-lear" rel="noopener">King Lear</a></li><li><a href="https://standardebooks.org/ebooks/william-shakespeare/loves-labours-lost" rel="noopener">Love’s Labour’s Lost</a></li><li><a href="https://standardebooks.org/ebooks/william-shakespeare/macbeth" rel="noopener">Macbeth</a></li><li><a href="https://standardebooks.org/ebooks/william-shakespeare/measure-for-measure" rel="noopener">Measure for Measure</a></li><li><a href="https://standardebooks.org/ebooks/william-shakespeare/much-ado-about-nothing" rel="noopener">Much Ado About Nothing</a></li><li><a href="https://standardebooks.org/ebooks/william-shakespeare/othello" rel="noopener">Othello</a></li><li><a href="https://standardebooks.org/ebooks/william-shakespeare/pericles" rel="noopener">Pericles</a></li><li><a href="https://standardebooks.org/ebooks/william-shakespeare/poetry" rel="noopener">Poetry</a></li><li><a href="https://standardebooks.org/ebooks/william-shakespeare/richard-ii" rel="noopener">Richard II</a></li><li><a href="https://standardebooks.org/ebooks/william-shakespeare/richard-iii" rel="noopener">Richard III</a></li><li><a href="https://standardebooks.org/ebooks/william-shakespeare/romeo-and-juliet" rel="noopener">Romeo and Juliet</a></li><li><a href="https://standardebooks.org/ebooks/william-shakespeare/the-comedy-of-errors" rel="noopener">The Comedy of Errors</a></li><li><a href="https://standardebooks.org/ebooks/william-shakespeare/the-merchant-of-venice" rel="noopener">The Merchant of Venice</a></li><li><a href="https://standardebooks.org/ebooks/william-shakespeare/the-merry-wives-of-windsor" rel="noopener">The Merry Wives of Windsor</a></li><li><a href="https://standardebooks.org/ebooks/william-shakespeare/the-taming-of-the-shrew" rel="noopener">The Taming of the Shrew</a></li><li><a href="https://standardebooks.org/ebooks/william-shakespeare/the-tempest" rel="noopener">The Tempest</a></li><li><a href="https://standardebooks.org/ebooks/william-shakespeare/the-two-gentlemen-of-verona" rel="noopener">The Two Gentlemen of Verona</a></li><li><a href="https://standardebooks.org/ebooks/william-shakespeare/the-winters-tale" rel="noopener">The Winter’s Tale</a></li><li><a href="https://standardebooks.org/ebooks/william-shakespeare/timon-of-athens" rel="noopener">Timon of Athens</a></li><li><a href="https://standardebooks.org/ebooks/william-shakespeare/titus-andronicus" rel="noopener">Titus Andronicus</a></li><li><a href="https://standardebooks.org/ebooks/william-shakespeare/troilus-and-cressida" rel="noopener">Troilus and Cressida</a></li><li><a href="https://standardebooks.org/ebooks/william-shakespeare/twelfth-night" rel="noopener">Twelfth Night</a></li></ul></details></div>
-<div class="author"><h3>René Descartes</h3><ul><li><a href="https://standardebooks.org/ebooks/rene-descartes/philosophical-works/john-veitch" rel="noopener">Philosophical Works</a><span class="tr">tr. John Veitch</span></li></ul></div>
-<div class="author"><h3>Molière</h3><ul><li><a href="https://standardebooks.org/ebooks/moliere/tartuffe/curtis-hidden-page" rel="noopener">Tartuffe</a><span class="tr">tr. Curtis Hidden Page</span></li></ul></div>
-<div class="author"><h3>John Milton</h3><ul><li><a href="https://standardebooks.org/ebooks/john-milton/paradise-lost" rel="noopener">Paradise Lost</a></li></ul></div>
-<div class="author"><h3>Thomas Hobbes</h3><ul><li><a href="https://standardebooks.org/ebooks/thomas-hobbes/leviathan" rel="noopener">Leviathan</a></li></ul></div>
-</div></div>
-<div class="era"><p class="label">Enlightenment · 8 works</p><div class="authors">
-<div class="author"><h3>John Locke</h3><ul><li><a href="https://standardebooks.org/ebooks/john-locke/two-treatises-of-government" rel="noopener">Two Treatises of Government</a></li></ul></div>
-<div class="author"><h3>Jonathan Swift</h3><ul><li><a href="https://standardebooks.org/ebooks/jonathan-swift/gullivers-travels" rel="noopener">Gulliver’s Travels</a></li></ul></div>
-<div class="author"><h3>Henry Fielding</h3><ul><li><a href="https://standardebooks.org/ebooks/henry-fielding/the-history-of-tom-jones-a-foundling" rel="noopener">The History of Tom Jones, a Foundling</a></li></ul></div>
-<div class="author"><h3>Laurence Sterne</h3><ul><li><a href="https://standardebooks.org/ebooks/laurence-sterne/the-life-and-opinions-of-tristram-shandy-gentleman" rel="noopener">The Life and Opinions of Tristram Shandy, Gentleman</a></li></ul></div>
-<div class="author"><h3>David Hume</h3><ul><li><a href="https://standardebooks.org/ebooks/david-hume/an-enquiry-concerning-human-understanding" rel="noopener">An Enquiry Concerning Human Understanding</a></li></ul></div>
-<div class="author"><h3>Voltaire</h3><ul><li><a href="https://standardebooks.org/ebooks/voltaire/candide/the-modern-library" rel="noopener">Candide</a><span class="tr">tr. The Modern Library</span></li></ul></div>
-<div class="author"><h3>Adam Smith</h3><ul><li><a href="https://standardebooks.org/ebooks/adam-smith/the-wealth-of-nations" rel="noopener">The Wealth of Nations</a></li></ul></div>
-<div class="author"><h3>Edward Gibbon</h3><ul><li><a href="https://standardebooks.org/ebooks/edward-gibbon/the-history-of-the-decline-and-fall-of-the-roman-empire" rel="noopener">The History of the Decline and Fall of the Roman Empire</a></li></ul></div>
-</div></div>
-<div class="era"><p class="label">Nineteenth century · 9 works</p><div class="authors">
-<div class="author"><h3>Alexander Hamilton, John Jay and James Madison</h3><ul><li><a href="https://standardebooks.org/ebooks/alexander-hamilton_john-jay_james-madison/the-federalist-papers" rel="noopener">The Federalist Papers</a></li></ul></div>
-<div class="author"><h3>Jane Austen</h3><ul><li><a href="https://standardebooks.org/ebooks/jane-austen/emma" rel="noopener">Emma</a></li></ul></div>
-<div class="author"><h3>Charles Dickens</h3><ul><li><a href="https://standardebooks.org/ebooks/charles-dickens/little-dorrit" rel="noopener">Little Dorrit</a></li></ul></div>
-<div class="author"><h3>John Stuart Mill</h3><ul><li><a href="https://standardebooks.org/ebooks/john-stuart-mill/on-liberty" rel="noopener">On Liberty</a></li></ul></div>
-<div class="author"><h3>George Eliot</h3><ul><li><a href="https://standardebooks.org/ebooks/george-eliot/middlemarch" rel="noopener">Middlemarch</a></li></ul></div>
-<div class="author"><h3>Fyodor Dostoevsky</h3><ul><li><a href="https://standardebooks.org/ebooks/fyodor-dostoevsky/the-brothers-karamazov/constance-garnett" rel="noopener">The Brothers Karamazov</a><span class="tr">tr. Constance Garnett</span></li></ul></div>
-<div class="author"><h3>Charles Darwin</h3><ul><li><a href="https://standardebooks.org/ebooks/charles-darwin/the-origin-of-species" rel="noopener">The Origin of Species</a></li></ul></div>
-<div class="author"><h3>Karl Marx and Friedrich Engels</h3><ul><li><a href="https://standardebooks.org/ebooks/karl-marx_friedrich-engels/the-communist-manifesto/samuel-moore" rel="noopener">The Communist Manifesto</a><span class="tr">tr. Samuel Moore</span></li></ul></div>
-<div class="author"><h3>Herman Melville</h3><ul><li><a href="https://standardebooks.org/ebooks/herman-melville/moby-dick" rel="noopener">Moby Dick</a></li></ul></div>
-</div></div>
-<div class="era"><p class="label">Twentieth century · 15 works</p><div class="authors">
-<div class="author"><h3>Friedrich Nietzsche</h3><ul><li><a href="https://standardebooks.org/ebooks/friedrich-nietzsche/beyond-good-and-evil/helen-zimmern" rel="noopener">Beyond Good and Evil</a><span class="tr">tr. Helen Zimmern and L. A. Magnus</span></li></ul></div>
-<div class="author"><h3>Anton Chekhov</h3><ul><li><a href="https://standardebooks.org/ebooks/anton-chekhov/uncle-vanya/constance-garnett" rel="noopener">Uncle Vanya</a><span class="tr">tr. Constance Garnett</span></li></ul></div>
-<div class="author"><h3>Henrik Ibsen</h3><ul><li><a href="https://standardebooks.org/ebooks/henrik-ibsen/a-dolls-house/r-farquharson-sharp" rel="noopener">A Doll’s House</a><span class="tr">tr. R. Farquharson Sharp</span></li><li><a href="https://standardebooks.org/ebooks/henrik-ibsen/hedda-gabler/edmund-gosse_william-archer" rel="noopener">Hedda Gabler</a><span class="tr">tr. Edmund Gosse and William Archer</span></li></ul></div>
-<div class="author"><h3>Leo Tolstoy</h3><ul><li><a href="https://standardebooks.org/ebooks/leo-tolstoy/war-and-peace/louise-maude_aylmer-maude" rel="noopener">War and Peace</a><span class="tr">tr. Louise Maude and Aylmer Maude</span></li></ul></div>
-<div class="author"><h3>Mark Twain</h3><ul><li><a href="https://standardebooks.org/ebooks/mark-twain/the-adventures-of-huckleberry-finn" rel="noopener">The Adventures of Huckleberry Finn</a></li></ul></div>
-<div class="author"><h3>William James</h3><ul><li><a href="https://standardebooks.org/ebooks/william-james/pragmatism" rel="noopener">Pragmatism</a></li></ul></div>
-<div class="author"><h3>Marcel Proust</h3><ul><li><a href="https://standardebooks.org/ebooks/marcel-proust/in-search-of-lost-time/c-k-scott-moncrieff" rel="noopener">In Search of Lost Time</a><span class="tr">tr. C. K. Scott Moncrieff</span></li></ul></div>
-<div class="author"><h3>Joseph Conrad</h3><ul><li><a href="https://standardebooks.org/ebooks/joseph-conrad/short-fiction" rel="noopener">Short Fiction</a></li></ul></div>
-<div class="author"><h3>Thorstein Veblen</h3><ul><li><a href="https://standardebooks.org/ebooks/thorstein-veblen/the-theory-of-the-leisure-class" rel="noopener">The Theory of the Leisure Class</a></li></ul></div>
-<div class="author"><h3>Luigi Pirandello</h3><ul><li><a href="https://standardebooks.org/ebooks/luigi-pirandello/six-characters-in-search-of-an-author/edward-storer" rel="noopener">Six Characters in Search of an Author</a><span class="tr">tr. Edward Storer</span></li></ul></div>
-<div class="author"><h3>F. Scott Fitzgerald</h3><ul><li><a href="https://standardebooks.org/ebooks/f-scott-fitzgerald/the-great-gatsby" rel="noopener">The Great Gatsby</a></li></ul></div>
-<div class="author"><h3>James Joyce</h3><ul><li><a href="https://standardebooks.org/ebooks/james-joyce/a-portrait-of-the-artist-as-a-young-man" rel="noopener">A Portrait of the Artist as a Young Man</a></li></ul></div>
-<div class="author"><h3>Virginia Woolf</h3><ul><li><a href="https://standardebooks.org/ebooks/virginia-woolf/to-the-lighthouse" rel="noopener">To the Lighthouse</a></li></ul></div>
-<div class="author"><h3>George Bernard Shaw</h3><ul><li><a href="https://standardebooks.org/ebooks/george-bernard-shaw/saint-joan" rel="noopener">Saint Joan</a></li></ul></div>
-</div></div>
-  </section>
 </div>
-
 </main>
 <aside class="support-band" aria-labelledby="support-h"><div class="container">
   <p class="label" id="support-h">Support this project</p>
@@ -152,7 +116,24 @@
 </div></aside>
 <footer class="site-footer"><div class="container">
   <span>© 2026 <a href="https://www.gregormilligan.com/">Gregor Milligan</a> · Texts from <a href="https://standardebooks.org/">Standard Ebooks</a></span>
-  <nav aria-label="Footer"><a href="/tutor/">Ask the tutor</a><a href="/conversations/">Conversations</a><a href="/great-conversation/">The Great Conversation</a><a href="/timeline/">Timeline</a><a href="/about/">About</a></nav>
+  <nav aria-label="Footer"><a href="/tutor/">Ask the tutor</a><a href="/books/">Books</a><a href="/conversations/">Conversations</a><a href="/great-conversation/">The Great Conversation</a><a href="/timeline/">Timeline</a><a href="/about/">About</a></nav>
 </div></footer>
+<script>
+  // Home ask box: remember the chosen mode (the tutor page reads the same key),
+  // update the help line, and let Enter send while Shift+Enter makes a new line.
+  (function () {
+    var HELP = { guide: 'The tutor asks you questions and points you to passages.', answer: 'A direct answer that cites the text.' };
+    var form = document.querySelector('.askbox'), help = document.getElementById('mode-help'), box = document.getElementById('home-q');
+    var saved = null;
+    try { saved = localStorage.getItem('gwb-mode'); } catch (e) {}
+    function show(m) { help.textContent = HELP[m]; try { localStorage.setItem('gwb-mode', m); } catch (e) {} }
+    if (saved === 'answer') form.querySelector('input[value="answer"]').checked = true;
+    help.textContent = HELP[saved === 'answer' ? 'answer' : 'guide'];
+    form.querySelectorAll('input[name="mode"]').forEach(function (r) { r.addEventListener('change', function () { show(r.value); }); });
+    box.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); if (box.value.trim()) form.requestSubmit ? form.requestSubmit() : form.submit(); }
+    });
+  })();
+</script>
 </body>
 </html>

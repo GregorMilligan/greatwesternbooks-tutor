@@ -3,6 +3,7 @@
   "routes": [
     { "route": "/tutor", "redirect": "/tutor/", "statusCode": 301 },
     { "route": "/about", "redirect": "/about/", "statusCode": 301 },
+    { "route": "/books", "redirect": "/books/", "statusCode": 301 },
     { "route": "/conversation", "redirect": "/conversations/", "statusCode": 301 },
     { "route": "/conversations", "redirect": "/conversations/", "statusCode": 301 },
     { "route": "/great-conversation", "redirect": "/great-conversation/", "statusCode": 301 },
