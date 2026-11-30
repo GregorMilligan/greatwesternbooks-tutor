@@ -1,7 +1,7 @@
 """Build the Timeline and Great Conversation pages from tools/books.json and tools/conversation.py.
 
 Run from the repository root:  python3 tools/build_explore.py
-It writes frontend/timeline/, frontend/conversations/ and frontend/great-conversation/.
+It writes frontend/books/, frontend/timeline/, frontend/conversations/ and frontend/great-conversation/.
 books.json holds one entry per UK-cleared work: dates are approximate dates of
 writing or first publication, and "form" is the type used for grouping.
 """
@@ -439,11 +439,100 @@ def great_conversation_body():
 </div>"""
 
 
+# ---------- Books page ----------
+SHELVES = [("Greece and Rome", -9999, 499), ("1300–1700", 500, 1699), ("1700s", 1700, 1799), ("1800s", 1800, 1899), ("1900s", 1900, 9999)]
+LIVED = {"Homer": "c. 8th century BC", "Herodotus": "c. 484–425 BC", "Sophocles": "c. 497–406 BC", "Thucydides": "c. 460–400 BC",
+         "Aristophanes": "c. 446–386 BC", "Plato": "c. 428–348 BC", "Aristotle": "384–322 BC", "Virgil": "70–19 BC",
+         "Epictetus": "c. 50–135", "Marcus Aurelius": "121–180"}
+BOOKS_LEDE = ("These are the books the tutor reads. All are public-domain editions from Standard Ebooks, "
+              "and each title links to its free ebook. <a href=\"/about/#texts\">About the texts</a>")
+
+
+def full_authors(b):
+    names = [a.strip() for a in b["authors"].split(",")]
+    return names[0] if len(names) == 1 else ", ".join(names[:-1]) + " and " + names[-1]
+
+
+def ask_start(b):
+    return "/tutor/?send=1&amp;q=" + quote(f'I’d like to read {b["title"]} by {short_author(b)}. Where should I start, and what should I look out for?', safe="")
+
+
+def year_label(y):
+    return f"{-y} BC" if y < 0 else str(y)
+
+
+FIND_JS = """
+  var find = document.getElementById("find"), count = document.getElementById("find-count");
+  var norm = function (t) { return (t || "").normalize("NFD").replace(/[\\u0300-\\u036f]/g, "").toLowerCase(); };
+  find.addEventListener("input", function () {
+    var q = norm(find.value.trim()), n = 0;
+    document.querySelectorAll("[data-find]").forEach(function (el) {
+      var hit = !q || norm(el.getAttribute("data-find")).indexOf(q) >= 0;
+      el.hidden = !hit; if (hit && el.hasAttribute("data-book")) n++;
+    });
+    document.querySelectorAll("[data-group]").forEach(function (g) { g.hidden = !!q && !g.querySelector("[data-book]:not([hidden])"); });
+    document.querySelectorAll("details[data-fold]").forEach(function (d) { d.open = !!q && !!d.querySelector("[data-book]:not([hidden])"); });
+    count.textContent = !q ? "" : n === 0 ? "No books match “" + find.value.trim() + "”." : n === 1 ? "1 book matches." : n + " books match.";
+  });
+"""
+
+
+def books_body():
+    """Option A: the library set out like the contents page of an old edition."""
+    order = sorted(BOOKS, key=lambda b: (b["year"], b["title"]))
+    jump, eras = [], []
+    for label, lo, hi in SHELVES:
+        bs = [b for b in order if lo <= b["year"] <= hi]
+        slug = "era-" + "".join(ch for ch in label.lower() if ch.isalnum())
+        jump.append(f'<a href="#{slug}">{e(label)}</a>')
+        authors = {}
+        for b in bs:
+            authors.setdefault(full_authors(b), []).append(b)
+        groups = []
+        for name, works in authors.items():
+            rows = []
+            for b in works:
+                tr = f'<span class="toc-tr">tr. {e(b["translators"])}</span>' if b["translators"] else ""
+                rows.append(f'<li class="toc-row" data-book data-find="{e(b["title"] + " " + name + " " + b["translators"])}">'
+                            f'<span class="mini" data-k="{KIND[b["form"]]}" aria-hidden="true"></span>'
+                            f'<a class="toc-title" href="{e(b["url"])}" rel="noopener">{e(b["title"])}</a>{tr}'
+                            f'<span class="toc-lead" aria-hidden="true"></span><span class="toc-when">{e(b["when"])}</span>'
+                            f'<a class="toc-ask" href="{ask_start(b)}" aria-label="Ask the tutor about {e(b["title"])}">Ask</a></li>')
+            lived = f' <span class="toc-lived">{e(LIVED[name])}</span>' if name in LIVED else ""
+            inner = (f'<details data-fold><summary>{len(works)} plays and poems</summary><ul class="toc-works">{"".join(rows)}</ul></details>'
+                     if len(works) > 10 else f'<ul class="toc-works">{"".join(rows)}</ul>')
+            groups.append(f'<li class="toc-author" data-group><p class="toc-name">{e(name)}{lived}</p>{inner}</li>')
+        span = f'{year_label(bs[0]["year"])} to {year_label(bs[-1]["year"])}'
+        eras.append(f'<section class="toc-era" id="{slug}" data-group aria-labelledby="{slug}-h">'
+                    f'<header class="toc-side"><h2 id="{slug}-h">{e(label)}</h2><p><span>{span}</span> <span>{len(bs)} works</span></p></header>'
+                    f'<ol class="toc-authors">{"".join(groups)}</ol></section>')
+    return f"""<div class="container toc">
+  <div class="hero hero-tight lib-hero">
+    <h1>98 works, from Homer to Woolf</h1>
+    <p class="lede">{BOOKS_LEDE}</p>
+  </div>
+  <div class="toc-bar">
+    <input type="search" id="find" class="lib-find" placeholder="Find a book or author" autocomplete="off" aria-label="Find a book or author" aria-describedby="find-count">
+    <nav class="toc-jump" aria-label="Jump to a period">{''.join(jump)}</nav>
+  </div>
+  <p class="find-count" id="find-count" aria-live="polite"></p>
+  {''.join(eras)}
+</div>
+<script>
+(function () {{{FIND_JS}}})();
+</script>"""
+
+
 def main():
     out = ROOT / "frontend"
     (out / "timeline").mkdir(exist_ok=True)
     (out / "conversations").mkdir(exist_ok=True)
     (out / "great-conversation").mkdir(exist_ok=True)
+    (out / "books").mkdir(exist_ok=True)
+    (out / "books" / "index.html").write_text(page(
+        "books", "The library: 98 works · Great Western Books",
+        "All 98 public-domain works the Great Western Books tutor reads, from Homer to Woolf, with the translator of each and a link to its free ebook.",
+        "Books", books_body()), encoding="utf-8")
     (out / "timeline" / "index.html").write_text(page(
         "timeline", "Timeline of the Great Books | Great Western Books",
         "When each of the Great Books of the Western World was written, from Homer to Virginia Woolf, with the books grouped by type: plays, poetry, novels, history, philosophy, politics and science.",
@@ -456,7 +545,7 @@ def main():
         "great-conversation", "The Great Conversation | Great Western Books",
         "What the Great Conversation is: Hutchins and Adler's idea of the Great Books as one long argument, its critics, and how this site uses it.",
         "", great_conversation_body()), encoding="utf-8")
-    print("wrote timeline and conversation pages for", len(BOOKS), "books")
+    print("wrote books, timeline and conversation pages for", len(BOOKS), "books")
 
 
 if __name__ == "__main__":
