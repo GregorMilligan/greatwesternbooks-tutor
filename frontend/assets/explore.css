@@ -1,18 +1,9 @@
 /* Timeline and Great Conversation pages. Colours come only from the tokens in site.css so dark mode works. */
-.hero-tight { padding-bottom: 24px; }
+.hero-tight { padding-top: 52px; padding-bottom: 24px; }
+.hero-tight h1 { max-width: 22ch; }
 .note { color: var(--muted); font-size: 15px; margin: 10px 0 0; }
 .prose-flush { padding: 8px 0 8px; }
 .prose-flush h2:first-child { margin-top: 8px; }
-
-/* Span strip: one dot per book on a linear scale */
-.strip { position: relative; height: 64px; margin-top: 14px; border-bottom: 1px solid var(--line); }
-.strip-dot { position: absolute; top: 14px; width: 9px; height: 9px; margin-left: -4.5px; border-radius: 50%;
-  background: var(--navy); border: 1px solid var(--bg); opacity: 0.8; transition: opacity .2s; }
-.strip-dot:hover, .strip-dot:focus-visible { opacity: 1; transform: scale(1.5); }
-.strip-dot.dim { opacity: 0.12; }
-.strip-tick { position: absolute; bottom: -22px; transform: translateX(-50%); font: 400 10px/1 var(--mono); color: var(--faint); white-space: nowrap; }
-.strip-tick::before { content: ""; position: absolute; left: 50%; top: -12px; height: 8px; border-left: 1px solid var(--line); }
-.strip + .note { margin-top: 34px; }
 
 /* Filter chips */
 .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 8px; }
@@ -24,36 +15,71 @@ a.chip { display: inline-block; }
 .chip[aria-pressed="true"] { background: var(--navy); border-color: var(--navy); color: var(--on-navy); }
 .chip[aria-pressed="true"] span { color: var(--on-navy); opacity: .75; }
 
+/* Timeline: every book as a block, piled on the 25-year period it was written in */
+.mini { display: inline-block; width: 7px; height: 16px; border-radius: 1.5px 1.5px 0 0; background-color: var(--faint); flex: none; }
+.mini[data-k="plays"], .brick[data-k="plays"] { background-color: var(--sp-plays); }
+.mini[data-k="poetry"], .brick[data-k="poetry"] { background-color: var(--sp-poetry); }
+.mini[data-k="novels"], .brick[data-k="novels"] { background-color: var(--sp-novels); }
+.mini[data-k="ideas"], .brick[data-k="ideas"] { background-color: var(--sp-ideas); }
+.piles-section { padding-top: 8px; }
+.piles-scroll { overflow-x: auto; overflow-y: hidden; padding-top: 8px; scrollbar-width: thin; }
+.piles { position: relative; min-width: 880px; height: 236px; margin-bottom: 30px; border-bottom: 4px solid var(--ink); }
+.pile { position: absolute; bottom: 0; display: flex; flex-direction: column-reverse; gap: 1.5px; padding: 0 1px; }
+.brick { display: block; height: 7px; border: 0; border-radius: 1px; transition: transform .12s ease-out, opacity .2s; }
+.brick[data-k="plays"] { background-image: linear-gradient(to right, transparent 20%, rgba(255,255,255,.5) 20%, rgba(255,255,255,.5) 30%, transparent 30%); }
+.brick:hover, .brick:focus-visible { transform: translateX(3px); }
+.brick:focus-visible { outline: 2px solid var(--ink); outline-offset: 1px; }
+.brick.dim { opacity: .14; }
+.pile-tick { position: absolute; bottom: -26px; transform: translateX(-50%); font-size: 13px; font-style: italic; color: var(--muted); white-space: nowrap; }
+.pile-tick:first-of-type { transform: translateX(-12%); }
+.pile-tick::before { content: ""; position: absolute; left: 50%; top: -6px; height: 5px; border-left: 1px solid var(--ink); }
+.pile-note { position: absolute; bottom: 14px; margin: 0; font-size: 14px; font-style: italic; color: var(--muted); text-align: center; line-height: 1.35; }
+.pile-note-right { bottom: 176px; width: auto; text-align: right; white-space: nowrap; }
+.pile-note-right::after { content: " →"; }
+
 /* Timeline list */
-.tl-era { padding: 24px 0 0; }
-.tl-era > .label { padding-bottom: 10px; border-bottom: 1px solid var(--line); }
-.tl { list-style: none; margin: 0; padding: 0; }
-.tl-item { display: grid; grid-template-columns: 170px 1fr; gap: 18px; padding: 10px 0; border-bottom: 1px solid var(--line);
-  scroll-margin-top: 80px; transition: background .4s; }
-.tl-item.flash { background: var(--card-2); }
-.tl-when { font: 400 12px/1.6 var(--mono); color: var(--navy); padding-top: 3px; }
-.tl-body h3 { font-size: 19px; margin-top: 2px; }
-.tl-body h3 a { color: var(--ink); border-bottom-color: var(--line); }
-.tl-body h3 a:hover { color: var(--navy); border-bottom-color: var(--navy); }
-.tl-author { margin: 0; color: var(--body); font-size: 16px; }
-.tl-body .tr { display: block; color: var(--faint); font-size: 13px; }
-.tl-body .tag { color: var(--muted); }
-.tl-group details { margin-top: 8px; }
+.tl-row[hidden], .tl-era[hidden] { display: none; }
+.tl-section { padding-top: 48px; }
+.tl-tabs { display: flex; flex-wrap: wrap; gap: 4px 22px; border-bottom: 1px solid var(--line); }
+.tl-tabs button { background: none; border: 0; padding: 4px 0 8px; display: inline-flex; align-items: flex-end; gap: 7px; font: 400 15.5px/1.2 var(--serif); color: var(--muted); cursor: pointer; }
+.tl-tabs button > span:not(.mini) { color: var(--faint); font-size: 13px; }
+.tl-tabs button .mini { height: 13px; width: 6px; }
+.tl-tabs button:hover { color: var(--ink); }
+.tl-tabs button[aria-pressed="true"] { color: var(--ink); box-shadow: inset 0 -2px 0 var(--navy); }
+.tl-era { padding: 26px 0 0; }
+.tl-era h3 { font-weight: 400; font-style: italic; font-size: 21px; margin: 0 0 6px; }
+.tl-era h3 span { font-style: normal; font-size: 14px; color: var(--faint); margin-left: 4px; }
+.tl-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.tl-row { display: grid; grid-template-columns: 9.5em 7px minmax(0, 1fr) auto; align-items: baseline; column-gap: 14px; padding: 9px 0; border-bottom: 1px solid var(--line);
+  scroll-margin-top: 90px; transition: background .4s; }
+.tl-row > .mini { align-self: center; }
+.tl-row.flash { background: var(--card-2); }
+.tl-when { color: var(--muted); font-size: 14.5px; font-style: italic; }
+.tl-what { min-width: 0; }
+.tl-title { font-size: 17.5px; color: var(--ink); border-bottom-color: var(--line); }
+a.tl-title:hover { color: var(--navy); border-bottom-color: var(--navy); }
+.tl-author { color: var(--body); font-size: 16px; margin-left: 6px; }
+.tr-by { display: block; color: var(--faint); font-size: 13px; }
+.tl-ask { font-size: 14.5px; }
+.tl-group .tl-title { font-weight: 500; }
+.tl-group .tl-author { display: block; margin: 0; color: var(--muted); font-size: 15px; }
+.tl-group details { margin-top: 6px; }
 .tl-group summary { cursor: pointer; color: var(--navy); font-size: 15px; }
-.tl-inner { margin-top: 6px; }
-.tl-inner .tl-item { grid-template-columns: 90px 1fr; padding: 8px 0; }
-.tl-inner .tl-item:last-child { border-bottom: 0; }
-.tl-inner .tl-body h3 { font-size: 16px; }
+.tl-inner { margin-top: 8px; }
+.tl-inner .tl-row { grid-template-columns: 7em 7px minmax(0, 1fr) auto; padding: 7px 0; }
+.tl-inner .tl-row:last-child { border-bottom: 0; }
+.tl-inner .tl-title { font-size: 16px; }
 .tl-inner .tl-author { display: none; }
 
-/* By type */
-.types { columns: 3 300px; column-gap: 16px; }
-.type-card { break-inside: avoid; margin: 0 0 16px; }
-.type-card h3 { margin-top: 4px; }
-.type-list { list-style: none; margin: 10px 0 0; padding: 0; max-height: 320px; overflow-y: auto; }
-.type-list li { font-size: 15px; padding: 3px 0; color: var(--body); }
-.type-list a { color: var(--ink); border-bottom-color: var(--line); }
-.type-list .by { display: block; color: var(--faint); font-size: 13px; }
+@media (max-width: 640px) {
+  .tl-row { grid-template-columns: 7px minmax(0, 1fr) auto; row-gap: 2px; }
+  .tl-row > .tl-when { grid-column: 2 / 4; grid-row: 1; font-size: 13.5px; }
+  .tl-row > .mini { grid-row: 1 / 3; align-self: start; margin-top: 4px; }
+  .tl-row > .tl-what { grid-column: 2; }
+  .tl-row > .tl-ask { grid-column: 3; grid-row: 2; }
+  .tl-author { display: block; margin: 0; font-size: 15px; }
+  .tl-inner .tl-row { grid-template-columns: 7px minmax(0, 1fr) auto; }
+}
 
 /* Great Conversation ideas */
 .ideas { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-top: 16px; }
@@ -78,10 +104,7 @@ a.chip { display: inline-block; }
 .sources li { font-size: 16px; margin-bottom: 6px; }
 
 @media (max-width: 760px) {
-  .tl-item { grid-template-columns: 1fr; gap: 2px; }
-  .tl-inner .tl-item { grid-template-columns: 1fr; }
   .ideas, .exchanges { grid-template-columns: 1fr; }
-  .strip-tick:nth-of-type(odd) { display: none; }
 }
 
 /* Conversations: dropdowns under each description */

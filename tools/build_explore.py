@@ -5,7 +5,7 @@ It writes frontend/timeline/, frontend/conversations/ and frontend/great-convers
 books.json holds one entry per UK-cleared work: dates are approximate dates of
 writing or first publication, and "form" is the type used for grouping.
 """
-import html, json, pathlib, sys
+import hashlib, html, json, pathlib, sys
 from urllib.parse import quote
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -101,112 +101,141 @@ def page(slug, title, desc, current, body):
 
 
 # ---------- Timeline ----------
-def book_li(b, show_form=True):
-    tr = f'<span class="tr">tr. {e(b["translators"])}</span>' if b["translators"] else ""
-    form = f'<span class="tag">{e(FORM_LABEL[b["form"]])}</span>' if show_form else ""
-    return (f'<li class="tl-item" id="{e(b["id"])}" data-form="{b["form"]}">'
+# The four kinds of book and their colours are shared with the home page shelf (tools/build_home.py).
+KIND = {"drama": "plays", "poetry": "poetry", "novels": "novels",
+        "philosophy": "ideas", "history": "ideas", "politics": "ideas", "economics-science": "ideas"}
+KINDS = [("plays", "Plays"), ("poetry", "Poetry"), ("novels", "Novels and stories"), ("ideas", "Philosophy, history and science")]
+LO, HI, BIN = -800, 1950, 25   # the time scale, and the width of each pile in years
+
+
+def jitter(key, n):
+    return int(hashlib.md5(key.encode()).hexdigest(), 16) % n
+
+
+def ask_link(b):
+    return tutor_link(f'I’d like to read {b["title"]} by {short_author(b)}. Where should I start, and what should I look out for?')
+
+
+def row(b):
+    tr = f'<span class="tr-by">tr. {e(b["translators"])}</span>' if b["translators"] else ""
+    return (f'<li class="tl-row" id="{e(b["id"])}" data-k="{KIND[b["form"]]}">'
             f'<span class="tl-when">{e(b["when"])}</span>'
-            f'<div class="tl-body">{form}<h3><a href="{e(b["url"])}" rel="noopener">{e(b["title"])}</a></h3>'
-            f'<p class="tl-author">{e(short_author(b))}</p>{tr}</div></li>')
+            f'<span class="mini" data-k="{KIND[b["form"]]}" aria-hidden="true"></span>'
+            f'<span class="tl-what"><a class="tl-title" href="{e(b["url"])}" rel="noopener">{e(b["title"])}</a> '
+            f'<span class="tl-author">{e(short_author(b))}</span>{tr}</span>'
+            f'<a class="tl-ask" href="{ask_link(b)}" aria-label="Ask the tutor about {e(b["title"])}">Ask</a></li>')
+
+
+def piles():
+    """Each book is a small block, stacked on the 25-year period it was written in."""
+    span = HI - LO
+    bins = {}
+    for b in sorted(BOOKS, key=lambda b: (b["year"], b["title"])):
+        bins.setdefault((b["year"] - LO) // BIN, []).append(b)
+    cols = []
+    for i, bs in sorted(bins.items()):
+        left = i * BIN / span * 100
+        blocks = []
+        for b in bs:
+            w = 82 + jitter(b["id"], 19)            # % of the pile's width, so the stack looks hand-made
+            off = jitter(b["id"][::-1], 101 - w)
+            blocks.append(f'<a class="brick" data-k="{KIND[b["form"]]}" href="#{e(b["id"])}" style="width:{w}%;margin-left:{off}%" '
+                          f'data-t="{e(b["title"])}" data-a="{e(short_author(b))}" data-w="{e(b["when"])}" '
+                          f'aria-label="{e(b["title"])}, {e(short_author(b))}, {e(b["when"])}"></a>')
+        cols.append(f'<div class="pile" style="left:{left:.3f}%;width:{BIN / span * 100:.3f}%">{"".join(blocks)}</div>')
+    ticks = "".join(f'<span class="pile-tick" style="left:{(y - LO) / span * 100:.2f}%">{lab}</span>'
+                    for y, lab in [(-750, "750 BC"), (-500, "500 BC"), (-250, "250 BC"), (0, "AD 1"), (250, "250"), (500, "500"),
+                                   (750, "750"), (1000, "1000"), (1250, "1250"), (1500, "1500"), (1750, "1750"), (1900, "1900")])
+    gap_l, gap_r = (480 - LO) / span * 100, (1290 - LO) / span * 100
+    shake = (1595 - LO) / span * 100
+    notes = (f'<p class="pile-note" style="left:{gap_l:.2f}%;width:{gap_r - gap_l:.2f}%">Nothing in the library between Augustine (426) and Dante (around 1320)</p>'
+             f'<p class="pile-note pile-note-right" style="right:{100 - shake + 1.2:.2f}%">Shakespeare’s 38 plays and poems</p>')
+    return f'<div class="piles" role="group" aria-label="The 98 books stacked by the 25-year period they were written in">{"".join(cols)}{notes}{ticks}</div>'
 
 
 def timeline_body():
-    lo, hi = -800, 1950
-    dots = []
-    for b in BOOKS:
-        pct = (b["year"] - lo) / (hi - lo) * 100
-        dots.append(f'<a class="strip-dot" data-form="{b["form"]}" href="#{e(b["id"])}" style="left:{pct:.2f}%" '
-                    f'title="{e(b["title"])}, {e(b["when"])}" aria-label="{e(b["title"])}, {e(b["when"])}"></a>')
-    ticks = "".join(f'<span class="strip-tick" style="left:{(y - lo) / (hi - lo) * 100:.2f}%">{lab}</span>'
-                    for y, lab in [(-750, "750 BC"), (-400, "400 BC"), (0, "AD 1"), (500, "500"), (1000, "1000"), (1500, "1500"), (1900, "1900")])
-
-    chips = ['<button type="button" class="chip" data-filter="all" aria-pressed="true">All types</button>']
-    for f, l, _ in FORMS:
-        n = sum(b["form"] == f for b in BOOKS)
-        chips.append(f'<button type="button" class="chip" data-filter="{f}" aria-pressed="false">{e(l)} <span>{n}</span></button>')
+    counts = {k: sum(KIND[b["form"]] == k for b in BOOKS) for k, _ in KINDS}
+    tabs = [f'<button type="button" data-filter="all" aria-pressed="true">All <span>{len(BOOKS)}</span></button>']
+    tabs += [f'<button type="button" data-filter="{k}" aria-pressed="false"><span class="mini" data-k="{k}" aria-hidden="true"></span>{e(l)} <span>{counts[k]}</span></button>'
+             for k, l in KINDS]
 
     eras = []
     for label, a, z in ERAS:
-        books = [b for b in BOOKS if a <= b["year"] <= z]
+        books = sorted([b for b in BOOKS if a <= b["year"] <= z], key=lambda b: (b["year"], b["title"]))
         if not books:
             continue
-        items, shakes = [], [b for b in books if b["id"].startswith("william-shakespeare")]
-        placed = False
+        items, shakes, placed = [], [b for b in books if b["id"].startswith("william-shakespeare")], False
         for b in books:
             if b["id"].startswith("william-shakespeare"):
                 if not placed:  # one grouped entry for Shakespeare's 38 works
                     placed = True
-                    inner = "".join(book_li(s) for s in shakes)
-                    items.append(f'<li class="tl-item tl-group" data-form="drama poetry"><span class="tl-when">c. 1590–1613</span>'
-                                 f'<div class="tl-body"><span class="tag">Plays and poetry</span><h3>William Shakespeare</h3>'
-                                 f'<p class="tl-author">37 plays and the Sonnets, in the approximate order he wrote them</p>'
-                                 f'<details><summary>Show all 38</summary><ol class="tl tl-inner">{inner}</ol></details></div></li>')
+                    inner = "".join(row(s) for s in shakes)
+                    items.append(f'<li class="tl-row tl-group" data-k="plays poetry"><span class="tl-when">c. 1590–1613</span>'
+                                 f'<span class="mini" data-k="plays" aria-hidden="true"></span>'
+                                 f'<span class="tl-what"><span class="tl-title">William Shakespeare</span> '
+                                 f'<span class="tl-author">37 plays and the Sonnets, in the rough order he wrote them</span>'
+                                 f'<details><summary>Show all 38</summary><ol class="tl-list tl-inner">{inner}</ol></details></span></li>')
                 continue
-            items.append(book_li(b))
-        eras.append(f'<section class="tl-era" aria-labelledby="era-{a}"><p class="label" id="era-{a}">{e(label)}</p>'
-                    f'<ol class="tl">{"".join(items)}</ol></section>')
-
-    groups = []
-    for f, l, d in FORMS:
-        bs = [b for b in BOOKS if b["form"] == f]
-        lis = "".join(f'<li><a href="#{e(b["id"])}" data-jump>{e(b["title"])}</a> <span class="by">{e(short_author(b))}, {e(b["when"])}</span></li>' for b in bs)
-        groups.append(f'<div class="card type-card" id="type-{f}"><p class="tag">{len(bs)} works</p><h3>{e(l)}</h3>'
-                      f'<p>{e(d)}.</p><ul class="type-list">{lis}</ul></div>')
+            items.append(row(b))
+        eras.append(f'<section class="tl-era" aria-labelledby="era-{a}"><h3 id="era-{a}">{e(label)} <span>{len(books)}</span></h3>'
+                    f'<ol class="tl-list">{"".join(items)}</ol></section>')
 
     return f"""<div class="container">
   <div class="hero hero-tight">
-    <p class="kicker">Timeline</p>
     <h1>Two and a half thousand years of books</h1>
     <p class="lede">Every work in the library, placed by when it was written or first published. Ancient dates are scholars' estimates, and some books came out over many years.</p>
   </div>
 
-  <section aria-labelledby="span-h">
-    <p class="label" id="span-h">The whole span at a glance</p>
-    <div class="strip" role="group" aria-label="Each dot is one book, placed on a scale from 800 BC to 1950">{''.join(dots)}{ticks}</div>
-    <p class="note">Notice the gap: almost nothing survives in this collection between Augustine (AD 426) and Dante (around 1320), then the books crowd together after the printing press.</p>
+  <section class="piles-section" aria-labelledby="span-h">
+    <h2 class="sr-only" id="span-h">The whole span at a glance</h2>
+    <ul class="shelf-key" aria-label="Colour key">{''.join(f'<li><span class="sw" data-k="{k}"></span>{e(l)}</li>' for k, l in KINDS)}</ul>
+    <a class="skip-shelf sr-only" href="#tl-h">Skip to the list</a>
+    <div class="piles-scroll">{piles()}</div>
+    <p class="shelf-caption" id="pile-caption" aria-live="polite"><span class="hint-hover">Each block is a book. Point at one to see what it is, or click to find it in the list.</span><span class="hint-touch">Each block is a book. Swipe along, and tap one to find it in the list.</span></p>
   </section>
 
-  <section aria-labelledby="tl-h">
-    <div class="section-head"><div><p class="label">Filter by type</p><h2 id="tl-h">In order of writing</h2></div><a class="textlink" href="#by-type">Group by type ↓</a></div>
-    <div class="chips" role="group" aria-label="Filter the timeline by type">{''.join(chips)}</div>
+  <section aria-labelledby="tl-h" class="tl-section">
+    <div class="home-section-head"><h2 id="tl-h">In order of writing</h2><a class="textlink" href="/books/">The shelf and full list →</a></div>
+    <div class="tl-tabs" role="group" aria-label="Show only one kind of book">{''.join(tabs)}</div>
     <p class="note" id="tl-count" aria-live="polite"></p>
     {''.join(eras)}
-  </section>
-
-  <section id="by-type" aria-labelledby="type-h">
-    <div class="section-head"><div><p class="label">By type</p><h2 id="type-h">Plays, poems, philosophy and more</h2></div><a class="textlink" href="/conversations/">Group by question →</a></div>
-    <div class="types">{''.join(groups)}</div>
   </section>
 </div>
 <script>
 (function () {{
-  var chips = document.querySelectorAll(".chip"), items = document.querySelectorAll(".tl-era > .tl > .tl-item"),
-      dots = document.querySelectorAll(".strip-dot"), count = document.getElementById("tl-count");
+  var tabs = document.querySelectorAll(".tl-tabs button"), bricks = document.querySelectorAll(".brick"), count = document.getElementById("tl-count");
   function apply(f) {{
     var shown = 0;
-    items.forEach(function (li) {{
-      var on = f === "all" || (" " + li.getAttribute("data-form") + " ").indexOf(" " + f + " ") >= 0;
+    document.querySelectorAll(".tl-row").forEach(function (li) {{
+      var on = f === "all" || (" " + li.getAttribute("data-k") + " ").indexOf(" " + f + " ") >= 0;
       li.hidden = !on;
-      if (on) shown += li.classList.contains("tl-group") ? 0 : 1;
+      if (on && !li.classList.contains("tl-group")) shown++;
     }});
-    document.querySelectorAll(".tl-inner > .tl-item").forEach(function (li) {{
-      var on = f === "all" || li.getAttribute("data-form") === f;
-      li.hidden = !on; if (on) shown++;
-    }});
-    document.querySelectorAll(".tl-era").forEach(function (s) {{
-      s.hidden = !s.querySelector(".tl-era > .tl > .tl-item:not([hidden])");
-    }});
-    dots.forEach(function (d) {{ d.classList.toggle("dim", f !== "all" && d.getAttribute("data-form") !== f); }});
-    chips.forEach(function (c) {{ c.setAttribute("aria-pressed", c.getAttribute("data-filter") === f ? "true" : "false"); }});
-    count.textContent = f === "all" ? "" : "Showing " + shown + " works.";
+    document.querySelectorAll(".tl-era").forEach(function (s) {{ s.hidden = !s.querySelector(".tl-era > .tl-list > .tl-row:not([hidden])"); }});
+    bricks.forEach(function (b) {{ b.classList.toggle("dim", f !== "all" && b.getAttribute("data-k") !== f); }});
+    tabs.forEach(function (t) {{ t.setAttribute("aria-pressed", t.getAttribute("data-filter") === f ? "true" : "false"); }});
+    count.textContent = f === "all" ? "" : "Showing " + shown + " of {len(BOOKS)} books.";
   }}
-  chips.forEach(function (c) {{ c.addEventListener("click", function () {{ apply(c.getAttribute("data-filter")); }}); }});
+  tabs.forEach(function (t) {{ t.addEventListener("click", function () {{ apply(t.getAttribute("data-filter")); }}); }});
+
+  // Name the block under the pointer or keyboard focus.
+  var cap = document.getElementById("pile-caption"), idle = cap.innerHTML, box = document.querySelector(".piles");
+  function name(a) {{
+    cap.innerHTML = "";
+    var t = document.createElement("strong"); t.textContent = a.getAttribute("data-t"); cap.appendChild(t);
+    cap.appendChild(document.createTextNode(" · " + a.getAttribute("data-a") + " · " + a.getAttribute("data-w")));
+  }}
+  bricks.forEach(function (a) {{ a.addEventListener("mouseenter", function () {{ name(a); }}); a.addEventListener("focus", function () {{ name(a); }}); }});
+  box.addEventListener("mouseleave", function () {{ cap.innerHTML = idle; }});
+  box.addEventListener("focusout", function (ev) {{ if (!box.contains(ev.relatedTarget)) cap.innerHTML = idle; }});
+
   // Jumping to a book clears the filter and opens Shakespeare's list if needed.
   function reveal(id) {{
-    var el = document.getElementById(id); if (!el) return;
+    var el = document.getElementById(id); if (!el || !el.classList.contains("tl-row")) return;
     if (el.hidden) apply("all");
     var d = el.closest("details"); if (d) d.open = true;
-    el.classList.add("flash"); setTimeout(function () {{ el.classList.remove("flash"); }}, 1600);
+    el.scrollIntoView({{ block: "center" }});
+    el.classList.add("flash"); setTimeout(function () {{ el.classList.remove("flash"); }}, 1800);
   }}
   window.addEventListener("hashchange", function () {{ reveal(location.hash.slice(1)); }});
   if (location.hash) reveal(location.hash.slice(1));
