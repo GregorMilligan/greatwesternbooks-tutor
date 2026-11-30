@@ -83,3 +83,21 @@ a.chip { display: inline-block; }
   .ideas, .exchanges { grid-template-columns: 1fr; }
   .strip-tick:nth-of-type(odd) { display: none; }
 }
+
+/* Conversations: dropdowns under each description */
+.ideas { align-items: start; }
+.idea .question { margin-top: 14px; }
+.drop { margin-top: 12px; border-top: 1px solid var(--line); padding-top: 10px; }
+.drop summary { cursor: pointer; color: var(--navy); font-size: 16px; list-style-position: outside; }
+.drop summary span { font: 400 11px/1 var(--mono); color: var(--faint); margin-left: 4px; }
+.drop[open] summary { margin-bottom: 4px; }
+.drop .voices { margin-bottom: 0; }
+.drop-more .voices li { color: var(--ink); }
+.drop-more .note { font-size: 14px; margin: 4px 0 6px; }
+.how { padding-top: 8px; }
+.how-steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; list-style: none; counter-reset: step; padding: 0; margin: 14px 0 0; }
+.how-steps li { counter-increment: step; background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; color: var(--body); font-size: 15px; }
+.how-steps li::before { content: "0" counter(step); display: block; font: 400 11px/1.4 var(--mono); letter-spacing: .1em; color: var(--navy); margin-bottom: 6px; }
+.how-steps strong { color: var(--ink); font-weight: 500; }
+@media (max-width: 900px) { .how-steps { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 560px) { .how-steps { grid-template-columns: 1fr; } }
