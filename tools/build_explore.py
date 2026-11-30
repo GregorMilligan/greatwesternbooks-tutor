@@ -408,7 +408,6 @@ def conversations_body():
 def great_conversation_body():
     return """<div class="container">
   <div class="hero hero-tight">
-    <p class="kicker">About the idea</p>
     <h1>The Great Conversation</h1>
     <p class="lede">Where the idea of the Great Books as one long conversation came from, what its critics said, and how this site uses it.</p>
   </div>
