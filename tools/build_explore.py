@@ -1,7 +1,7 @@
 """Build the Timeline and Great Conversation pages from tools/books.json and tools/conversation.py.
 
 Run from the repository root:  python3 tools/build_explore.py
-It writes frontend/timeline/index.html and frontend/conversation/index.html.
+It writes frontend/timeline/, frontend/conversations/ and frontend/great-conversation/.
 books.json holds one entry per UK-cleared work: dates are approximate dates of
 writing or first publication, and "form" is the type used for grouping.
 """
@@ -10,7 +10,7 @@ from urllib.parse import quote
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
-from conversation import CONVERSATIONS, EXCHANGES  # noqa: E402
+from conversation import CONVERSATIONS, EXCHANGES, FURTHER  # noqa: E402
 
 BOOKS = json.loads((ROOT / "tools" / "books.json").read_text(encoding="utf-8"))
 FORMS = [  # id, label, one-line description
@@ -49,7 +49,7 @@ def tutor_link(q):
 def page(slug, title, desc, current, body):
     url = f"https://greatwesternbooks.ai/{slug}/"
     nav = []
-    for href, label in [("/tutor/", "Tutor"), ("/#books", "Books"), ("/conversation/", "Ideas"), ("/timeline/", "Timeline"), ("/about/", "About")]:
+    for href, label in [("/tutor/", "Tutor"), ("/#books", "Books"), ("/conversations/", "Conversations"), ("/timeline/", "Timeline"), ("/about/", "About")]:
         cur = ' aria-current="page"' if label == current else ""
         nav.append(f'<a href="{href}"{cur}>{label}</a>')
     return f"""<!doctype html>
@@ -89,7 +89,7 @@ def page(slug, title, desc, current, body):
 </main>
 <footer class="site-footer"><div class="container">
   <span>© 2026 <a href="https://www.gregormilligan.com/">Gregor Milligan</a> · Texts from <a href="https://standardebooks.org/">Standard Ebooks</a></span>
-  <nav aria-label="Footer"><a href="/tutor/">Ask the tutor</a><a href="/conversation/">Ideas</a><a href="/timeline/">Timeline</a><a href="/about/">About</a></nav>
+  <nav aria-label="Footer"><a href="/tutor/">Ask the tutor</a><a href="/conversations/">Conversations</a><a href="/great-conversation/">The Great Conversation</a><a href="/timeline/">Timeline</a><a href="/about/">About</a></nav>
 </div></footer>
 </body>
 </html>
@@ -170,7 +170,7 @@ def timeline_body():
   </section>
 
   <section id="by-type" aria-labelledby="type-h">
-    <div class="section-head"><div><p class="label">By type</p><h2 id="type-h">Plays, poems, philosophy and more</h2></div><a class="textlink" href="/conversation/">Group by idea →</a></div>
+    <div class="section-head"><div><p class="label">By type</p><h2 id="type-h">Plays, poems, philosophy and more</h2></div><a class="textlink" href="/conversations/">Group by question →</a></div>
     <div class="types">{''.join(groups)}</div>
   </section>
 </div>
@@ -210,8 +210,8 @@ def timeline_body():
 </script>"""
 
 
-# ---------- Great Conversation ----------
-def conversation_body():
+# ---------- Conversations and the Great Conversation ----------
+def conversations_body():
     cards = []
     for c in CONVERSATIONS:
         rows = []
@@ -219,12 +219,17 @@ def conversation_body():
             b = find(key)
             rows.append(f'<li><a href="/timeline/#{e(b["id"])}">{e(short_author(b))}, <em>{e(b["title"])}</em></a>'
                         f' <span class="yr">{e(b["when"])}</span><span class="what">{e(note)}</span></li>')
+        more = "".join(f'<li>{e(a)}, <em>{e(t)}</em> <span class="yr">{e(y)}</span><span class="what">{e(n)}</span></li>'
+                       for a, t, y, n in FURTHER[c["id"]])
         cards.append(f"""<article class="idea" id="{c['id']}">
   <h3>{e(c['name'])}</h3>
   <p class="idea-q">{e(c['question'])}</p>
   <p>{e(c['intro'])}</p>
-  <ol class="voices">{''.join(rows)}</ol>
   <a class="question" href="{tutor_link(c['ask'])}"><span class="tag">Ask the tutor</span>{e(c['ask'])}</a>
+  <details class="drop"><summary>The books in this conversation <span>{len(rows)}</span></summary><ol class="voices">{''.join(rows)}</ol></details>
+  <details class="drop drop-more"><summary>Carry it on: more recent books <span>{len(FURTHER[c['id']])}</span></summary>
+    <p class="note">These aren't in the library, so the tutor can't quote them. They're suggestions for reading further.</p>
+    <ul class="voices">{more}</ul></details>
 </article>""")
     toc = "".join(f'<a class="chip" href="#{c["id"]}">{e(c["name"])}</a>' for c in CONVERSATIONS)
 
@@ -238,9 +243,42 @@ def conversation_body():
 
     return f"""<div class="container">
   <div class="hero hero-tight">
-    <p class="kicker">The Great Conversation</p>
-    <h1>Books that argue with each other across centuries</h1>
-    <p class="lede">The idea behind the Great Books is that they aren't separate monuments. They're one long argument, in which each writer <span class="mark">answers, borrows from or quarrels with</span> the ones who came before.</p>
+    <p class="kicker">Conversations</p>
+    <h1>Follow one question through the books</h1>
+    <p class="lede">The Great Books aren't separate monuments. They form what's been called the Great Conversation: one long argument in which each writer <span class="mark">answers, borrows from or quarrels with</span> the ones who came before. Pick a question below and listen in.</p>
+    <div class="actions"><a class="textlink" href="/great-conversation/">What is the Great Conversation? →</a></div>
+  </div>
+
+  <section aria-labelledby="how-h" class="how">
+    <p class="label" id="how-h">How to use a conversation</p>
+    <ol class="how-steps">
+      <li><strong>Read the question</strong> and the short guide to who says what.</li>
+      <li><strong>Ask the tutor</strong> the suggested question. It cites the passages so you can check.</li>
+      <li><strong>Open the book list</strong> and read the authors in order, earliest first.</li>
+      <li><strong>Carry it on</strong> with a more recent book, then make up your own mind.</li>
+    </ol>
+  </section>
+
+  <section aria-labelledby="ideas-h">
+    <div class="section-head"><div><p class="label">Ten conversations</p><h2 id="ideas-h">Choose a question</h2></div><a class="textlink" href="/timeline/">See the timeline →</a></div>
+    <div class="chips">{toc}</div>
+    <div class="ideas">{''.join(cards)}</div>
+  </section>
+
+  <section aria-labelledby="ex-h">
+    <div class="section-head"><div><p class="label">Direct replies</p><h2 id="ex-h">Who answers whom</h2></div></div>
+    <p class="note">Places where one author in this library openly takes up another, in order of writing.</p>
+    <ol class="exchanges">{''.join(ex)}</ol>
+  </section>
+</div>"""
+
+
+def great_conversation_body():
+    return """<div class="container">
+  <div class="hero hero-tight">
+    <p class="kicker">About the idea</p>
+    <h1>The Great Conversation</h1>
+    <p class="lede">Where the idea of the Great Books as one long conversation came from, what its critics said, and how this site uses it.</p>
   </div>
 
   <div class="prose prose-flush">
@@ -253,28 +291,9 @@ def conversation_body():
     <p>The project has been criticised from the start. In <em>The New Yorker</em> in 1952, Dwight Macdonald praised the choice of books but mocked the Syntopicon's attempt to file all of Western thought under a fixed list of ideas. Later critics pointed out that the original list was almost entirely European men, and that &ldquo;Western&rdquo; leaves out the conversations these authors had with other traditions. It's worth reading the books with those limits in mind.</p>
 
     <h2>How this site uses it</h2>
-    <p>The texts here are Standard Ebooks' public-domain collection based on the Great Books, not Britannica's edition, and the groupings below are our own. They aren't taken from the Syntopicon. Each one picks a big question, shows which books take part, and gives you a question to put to the tutor.</p>
-    <ol>
-      <li><strong>Pick a question</strong> that interests you below.</li>
-      <li><strong>Read what each author says</strong>, starting with the earliest. The links go to the timeline, and from there to the free ebook.</li>
-      <li><strong>Ask the tutor</strong> to compare two of them. It will cite the passages so you can check.</li>
-      <li><strong>Make up your own mind.</strong> The conversation is still going on, and the point is to join it.</li>
-    </ol>
-  </div>
+    <p>The texts here are Standard Ebooks' public-domain collection based on the Great Books, not Britannica's edition. The <a href="/conversations/">conversations</a> on this site are our own groupings, not taken from the Syntopicon. Each one picks a big question, shows which books take part, gives you a question to put to the tutor, and suggests more recent books that carry the argument on.</p>
+    <p style="margin-top:28px"><a class="button" href="/conversations/">Explore the conversations</a></p>
 
-  <section aria-labelledby="ideas-h">
-    <div class="section-head"><div><p class="label">Ten conversations</p><h2 id="ideas-h">Follow one question through the books</h2></div><a class="textlink" href="/timeline/">See the timeline →</a></div>
-    <div class="chips">{toc}</div>
-    <div class="ideas">{''.join(cards)}</div>
-  </section>
-
-  <section aria-labelledby="ex-h">
-    <div class="section-head"><div><p class="label">Direct replies</p><h2 id="ex-h">Who answers whom</h2></div></div>
-    <p class="note">Places where one author in this library openly takes up another, in order of writing.</p>
-    <ol class="exchanges">{''.join(ex)}</ol>
-  </section>
-
-  <div class="prose prose-flush">
     <h2 id="sources">Sources and further reading</h2>
     <ul class="sources">
       <li>Robert M. Hutchins, <em>The Great Conversation: The Substance of a Liberal Education</em>, volume 1 of <em>Great Books of the Western World</em> (Encyclopaedia Britannica, 1952).</li>
@@ -291,15 +310,20 @@ def conversation_body():
 def main():
     out = ROOT / "frontend"
     (out / "timeline").mkdir(exist_ok=True)
-    (out / "conversation").mkdir(exist_ok=True)
+    (out / "conversations").mkdir(exist_ok=True)
+    (out / "great-conversation").mkdir(exist_ok=True)
     (out / "timeline" / "index.html").write_text(page(
         "timeline", "Timeline of the Great Books | Great Western Books",
         "When each of the Great Books of the Western World was written, from Homer to Virginia Woolf, with the books grouped by type: plays, poetry, novels, history, philosophy, politics and science.",
         "Timeline", timeline_body()), encoding="utf-8")
-    (out / "conversation" / "index.html").write_text(page(
-        "conversation", "The Great Conversation | Great Western Books",
-        "What the Great Conversation is, where the idea comes from, and ten big questions you can follow through the Great Books, from Plato to Woolf.",
-        "Ideas", conversation_body()), encoding="utf-8")
+    (out / "conversations" / "index.html").write_text(page(
+        "conversations", "Conversations | Great Western Books",
+        "Ten big questions you can follow through the Great Books, from Plato to Woolf, with questions for the AI tutor and more recent books that carry each argument on.",
+        "Conversations", conversations_body()), encoding="utf-8")
+    (out / "great-conversation" / "index.html").write_text(page(
+        "great-conversation", "The Great Conversation | Great Western Books",
+        "What the Great Conversation is: Hutchins and Adler's idea of the Great Books as one long argument, its critics, and how this site uses it.",
+        "", great_conversation_body()), encoding="utf-8")
     print("wrote timeline and conversation pages for", len(BOOKS), "books")
 
 

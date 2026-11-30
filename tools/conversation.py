@@ -197,3 +197,58 @@ EXCHANGES = [
     ("james-joyce", "aristotle__nicomachean-ethics",
      "Stephen Dedalus builds a theory of beauty from Aristotle and Aquinas in the final chapter."),
 ]
+
+# More recent books that carry each conversation on. They are NOT in the library:
+# the site doesn't host them and the tutor can't quote them. (author, title, year, note)
+FURTHER = {
+    "justice": [
+        ("Martin Luther King Jr.", "Letter from Birmingham Jail", "1963", "When it is right to break an unjust law, a modern Antigone"),
+        ("John Rawls", "A Theory of Justice", "1971", "Justice as the rules we would choose without knowing our place in society"),
+        ("Robert Nozick", "Anarchy, State, and Utopia", "1974", "A reply to Rawls, defending a minimal state"),
+    ],
+    "good-life": [
+        ("Viktor Frankl", "Man's Search for Meaning", "1946", "A psychiatrist on finding meaning in a concentration camp"),
+        ("Alasdair MacIntyre", "After Virtue", "1981", "An argument for returning to Aristotle's ethics"),
+        ("Martha Nussbaum", "The Fragility of Goodness", "1986", "How luck shapes a good life, in Greek tragedy and philosophy"),
+    ],
+    "knowledge": [
+        ("Karl Popper", "The Logic of Scientific Discovery", "1934", "Science advances by trying to prove ideas false"),
+        ("Thomas Kuhn", "The Structure of Scientific Revolutions", "1962", "How whole scientific world-views get overturned"),
+        ("Ludwig Wittgenstein", "On Certainty", "1969", "What we can't sensibly doubt, a late reply to Descartes"),
+    ],
+    "god-evil": [
+        ("C. S. Lewis", "The Problem of Pain", "1940", "A Christian answer to why God allows suffering"),
+        ("Albert Camus", "The Plague", "1947", "A town under plague, and a doctor who fights without hope of meaning"),
+        ("Elie Wiesel", "Night", "1958", "Faith tested in Auschwitz"),
+    ],
+    "fate": [
+        ("Albert Camus", "The Myth of Sisyphus", "1942", "Living fully in a world without purpose"),
+        ("Jean-Paul Sartre", "Existentialism Is a Humanism", "1946", "We are “condemned to be free”"),
+        ("Daniel Dennett", "Elbow Room", "1984", "How free will can fit in a world of cause and effect"),
+    ],
+    "war": [
+        ("Erich Maria Remarque", "All Quiet on the Western Front", "1929", "The First World War from the trenches"),
+        ("Hannah Arendt", "On Violence", "1970", "Why power and violence are opposites"),
+        ("Michael Walzer", "Just and Unjust Wars", "1977", "When war can be justified, and how it may be fought"),
+    ],
+    "love": [
+        ("Simone de Beauvoir", "The Second Sex", "1949", "Love, marriage and what they have meant for women"),
+        ("C. S. Lewis", "The Four Loves", "1960", "Affection, friendship, romance and charity"),
+        ("bell hooks", "All About Love", "2000", "Love as a practice and a choice, not only a feeling"),
+    ],
+    "wealth": [
+        ("John Maynard Keynes", "The General Theory of Employment, Interest and Money", "1936", "Why markets can stay stuck in unemployment"),
+        ("Friedrich Hayek", "The Road to Serfdom", "1944", "A warning that central planning threatens freedom"),
+        ("Thomas Piketty", "Capital in the Twenty-First Century", "2013", "Why inequality of wealth tends to grow"),
+    ],
+    "nature": [
+        ("Aldo Leopold", "A Sand County Almanac", "1949", "A “land ethic” that treats us as members of nature"),
+        ("Rachel Carson", "Silent Spring", "1962", "How pesticides poisoned the living world"),
+        ("Richard Dawkins", "The Selfish Gene", "1976", "Natural selection seen from the gene's point of view"),
+    ],
+    "self": [
+        ("Gilbert Ryle", "The Concept of Mind", "1949", "An attack on Descartes' “ghost in the machine”"),
+        ("Derek Parfit", "Reasons and Persons", "1984", "Why personal identity may matter less than we think, close to Hume"),
+        ("Oliver Sacks", "The Man Who Mistook His Wife for a Hat", "1985", "What brain injuries reveal about the self"),
+    ],
+}
