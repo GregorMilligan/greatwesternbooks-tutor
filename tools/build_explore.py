@@ -1,7 +1,7 @@
 """Build the Timeline and Great Conversation pages from tools/books.json and tools/conversation.py.
 
 Run from the repository root:  python3 tools/build_explore.py
-It writes frontend/timeline/, frontend/conversations/ and frontend/great-conversation/.
+It writes frontend/books/, frontend/timeline/, frontend/conversations/ and frontend/great-conversation/.
 books.json holds one entry per UK-cleared work: dates are approximate dates of
 writing or first publication, and "form" is the type used for grouping.
 """
@@ -408,7 +408,6 @@ def conversations_body():
 def great_conversation_body():
     return """<div class="container">
   <div class="hero hero-tight">
-    <p class="kicker">About the idea</p>
     <h1>The Great Conversation</h1>
     <p class="lede">Where the idea of the Great Books as one long conversation came from, what its critics said, and how this site uses it.</p>
   </div>
@@ -439,11 +438,195 @@ def great_conversation_body():
 </div>"""
 
 
+# ---------- Books: the library as a bookcase ----------
+# Shelves follow the home page shelf (tools/build_home.py), so the two pages split the books the same way.
+SHELVES = [("Greece and Rome", -9999, 499), ("1300–1700", 500, 1699), ("1700s", 1700, 1799), ("1800s", 1800, 1899), ("1900s", 1900, 9999)]
+LIVED = {"Homer": "c. 8th century BC", "Herodotus": "c. 484–425 BC", "Sophocles": "c. 497–406 BC", "Thucydides": "c. 460–400 BC",
+         "Aristophanes": "c. 446–386 BC", "Plato": "c. 428–348 BC", "Aristotle": "384–322 BC", "Virgil": "70–19 BC",
+         "Epictetus": "c. 50–135", "Marcus Aurelius": "121–180"}
+SURNAME = {"Augustine of Hippo": "Augustine", "Dante Alighieri": "Dante", "Miguel de Cervantes Saavedra": "Cervantes", "Marcus Aurelius": "Marcus"}
+
+
+def full_authors(b):
+    names = [a.strip() for a in b["authors"].split(",")]
+    return names[0] if len(names) == 1 else ", ".join(names[:-1]) + " and " + names[-1]
+
+
+def sort_name(b):
+    first = b["authors"].split(",")[0].strip()
+    return (SURNAME.get(first) or first.split()[-1]).lower()
+
+
+def spine_size(b):
+    words = b.get("words", 20000)
+    w = max(19.0, min(42.0, 13 + 5 * math.log(words / 5000)))
+    h = 128 + jitter(b["id"], 40) + min(18.0, max(0.0, 3 * math.log(words / 10000)))
+    return round(w), round(h)
+
+
+def books_body():
+    order = sorted(BOOKS, key=lambda b: (b["year"], b["title"]))
+    where = {}
+    for c in CONVERSATIONS:
+        for key, note in c["books"]:
+            where.setdefault(find(key)["id"], []).append([c["name"], c["id"], note])
+    data = []
+    for b in order:
+        data.append({"id": b["id"], "t": b["title"], "a": full_authors(b), "w": b["when"], "tr": b["translators"], "u": b["url"],
+                     "k": KIND[b["form"]], "c": where.get(b["id"], []),
+                     "q": f'I’d like to read {b["title"]} by {short_author(b)}. Where should I start, and what should I look out for?'})
+    index = {b["id"]: i for i, b in enumerate(order)}
+
+    shelves = []
+    for label, lo, hi in SHELVES:
+        bs = [b for b in order if lo <= b["year"] <= hi]
+        spines = []
+        for b in bs:
+            w, h = spine_size(b)
+            spines.append(f'<li><button type="button" class="cspine" data-k="{KIND[b["form"]]}" data-i="{index[b["id"]]}" style="--w:{w}px;--h:{h}px" '
+                          f'aria-expanded="false" aria-controls="drawer" aria-label="{e(b["title"])}, {e(short_author(b))}">'
+                          f'<span class="ct" aria-hidden="true">{e(b["title"])}</span></button></li>')
+        shelves.append(f'<section class="case-sec" aria-label="{e(label)}, {len(bs)} books"><h3 class="case-era">{e(label)} <span>{len(bs)}</span></h3>'
+                       f'<ul class="case-row">{"".join(spines)}</ul></section>')
+
+    authors = {}
+    for b in sorted(BOOKS, key=lambda b: (sort_name(b), b["year"], b["title"])):
+        authors.setdefault(full_authors(b), []).append(b)
+    az = []
+    for name, bs in authors.items():
+        rows = "".join(f'<li><a href="{e(b["url"])}" rel="noopener">{e(b["title"])}</a>'
+                       + (f' <span class="tr">tr. {e(b["translators"])}</span>' if b["translators"] else "")
+                       + f' <a class="az-ask" href="#{e(b["id"])}" data-open="{index[b["id"]]}" aria-label="More about {e(b["title"])}">More</a></li>' for b in bs)
+        works = f'<details><summary>{len(bs)} plays and poems</summary><ul>{rows}</ul></details>' if len(bs) > 10 else f'<ul>{rows}</ul>'
+        dates = f' <span class="dates">{e(LIVED[name])}</span>' if name in LIVED else ""
+        find_text = " ".join([name] + [b["title"] + " " + b["translators"] for b in bs])
+        az.append(f'<li class="az-author" data-find="{e(find_text.lower())}"><h3>{e(name)}{dates}</h3>{works}</li>')
+
+    js = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+    return f"""<div class="container">
+  <div class="hero hero-tight lib-hero">
+    <h1>98 works, from Homer to Woolf</h1>
+    <p class="lede">These are the books the tutor reads. All are public-domain editions from Standard Ebooks, and each title links to its free ebook. <a href="/about/#texts">About the texts</a></p>
+  </div>
+
+  <div class="lib-tools">
+    <input type="search" id="find" class="lib-find" placeholder="Find a book or author" autocomplete="off" aria-label="Find a book or author" aria-describedby="find-count">
+    <ul class="shelf-key" aria-label="Colour key">{''.join(f'<li><span class="sw" data-k="{k}"></span>{e(l)}</li>' for k, l in KINDS)}</ul>
+  </div>
+  <p class="find-count" id="find-count" aria-live="polite"><span class="hint-hover">Oldest on the left, and thicker spines are longer books. Pick one to take it off the shelf.</span><span class="hint-touch">Oldest first, and thicker spines are longer books. Swipe along a shelf, and tap a book to take it off.</span></p>
+
+  <section class="bookcase" id="bookcase" aria-label="The shelves">
+    {''.join(shelves)}
+    <div class="drawer" id="drawer" role="region" aria-label="The book you picked" hidden></div>
+  </section>
+
+  <section class="az" aria-labelledby="az-h">
+    <div class="home-section-head"><h2 id="az-h">Authors A to Z</h2><a class="textlink" href="/timeline/">In order of writing →</a></div>
+    <ol class="az-list" id="az-list">{''.join(az)}</ol>
+  </section>
+</div>
+<script type="application/json" id="lib-data">{js}</script>
+<script>
+(function () {{
+  var DATA = JSON.parse(document.getElementById("lib-data").textContent);
+  var drawer = document.getElementById("drawer"), spines = document.querySelectorAll(".cspine"), open = null;
+  function el(tag, cls, text) {{ var n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; }}
+
+  // The drawer opens under the row of shelves that holds the book.
+  function place(sec) {{
+    var last = sec;
+    document.querySelectorAll(".case-sec").forEach(function (s) {{ if (s.offsetTop === sec.offsetTop) last = s; }});
+    last.after(drawer);
+  }}
+  function show(i, focus) {{
+    var b = DATA[i], btn = document.querySelector('.cspine[data-i="' + i + '"]');
+    spines.forEach(function (s) {{ s.setAttribute("aria-expanded", "false"); s.classList.remove("out"); }});
+    btn.setAttribute("aria-expanded", "true"); btn.classList.add("out");
+    drawer.textContent = "";
+    drawer.setAttribute("data-k", b.k);
+    var close = el("button", "d-close", "Close"); close.type = "button";
+    close.addEventListener("click", function () {{ hide(true); }});
+    var h = el("h3", "d-title", b.t);
+    var meta = el("p", "d-meta", b.a + " · " + b.w + (b.tr ? " · tr. " + b.tr : ""));
+    var acts = el("p", "d-acts");
+    var ask = el("a", "button", "Ask the tutor where to start"); ask.href = "/tutor/?send=1&q=" + encodeURIComponent(b.q);
+    var read = el("a", "textlink", "Read it free"); read.href = b.u; read.rel = "noopener"; read.target = "_blank";
+    var tl = el("a", "textlink", "On the timeline"); tl.href = "/timeline/#" + b.id;
+    acts.append(ask, read, tl);
+    drawer.append(close, h, meta);
+    if (b.c.length) {{
+      var lab = el("p", "d-lab", b.c.length === 1 ? "In the conversation on" : "In the conversations on");
+      var ul = el("ul", "d-convos");
+      b.c.forEach(function (c) {{
+        var li = el("li"), a = el("a", null, c[0]); a.href = "/conversations/#" + c[1];
+        li.append(a, el("span", null, c[2])); ul.appendChild(li);
+      }});
+      drawer.append(lab, ul);
+    }}
+    drawer.appendChild(acts);
+    place(btn.closest(".case-sec"));
+    drawer.hidden = false;
+    open = i;
+    history.replaceState(null, "", "#" + b.id);
+    if (focus) h.setAttribute("tabindex", "-1"), h.focus({{ preventScroll: true }});
+    var r = drawer.getBoundingClientRect();
+    if (r.bottom > innerHeight || r.top < 70) drawer.scrollIntoView({{ block: "nearest", behavior: "smooth" }});
+  }}
+  function hide(back) {{
+    if (open === null) return;
+    var btn = document.querySelector('.cspine[data-i="' + open + '"]');
+    drawer.hidden = true; btn.setAttribute("aria-expanded", "false"); btn.classList.remove("out"); open = null;
+    history.replaceState(null, "", location.pathname);
+    if (back) btn.focus();
+  }}
+  spines.forEach(function (s) {{
+    s.addEventListener("click", function () {{ var i = +s.getAttribute("data-i"); if (open === i) hide(false); else show(i, false); }});
+  }});
+  document.addEventListener("keydown", function (ev) {{ if (ev.key === "Escape" && open !== null) hide(true); }});
+  document.querySelectorAll(".az-ask").forEach(function (a) {{
+    a.addEventListener("click", function (ev) {{
+      ev.preventDefault(); var i = +a.getAttribute("data-open");
+      var btn = document.querySelector('.cspine[data-i="' + i + '"]'); show(i, true);
+      btn.scrollIntoView({{ block: "center", inline: "center" }});
+    }});
+  }});
+  addEventListener("resize", function () {{ if (open !== null) place(document.querySelector('.cspine[data-i="' + open + '"]').closest(".case-sec")); }});
+
+  // Find: dims the spines that don't match and hides authors that don't.
+  var find = document.getElementById("find"), count = document.getElementById("find-count"), idle = count.innerHTML;
+  var norm = function (t) {{ return (t || "").normalize("NFD").replace(/[\\u0300-\\u036f]/g, "").toLowerCase(); }};
+  find.addEventListener("input", function () {{
+    var q = norm(find.value.trim()), n = 0;
+    spines.forEach(function (s) {{
+      var b = DATA[+s.getAttribute("data-i")], hit = !q || norm(b.t + " " + b.a + " " + b.tr).indexOf(q) >= 0;
+      s.classList.toggle("dim", !hit); if (hit) n++;
+    }});
+    document.querySelectorAll(".az-author").forEach(function (li) {{ li.hidden = !!q && norm(li.getAttribute("data-find")).indexOf(q) < 0; }});
+    if (!q) count.innerHTML = idle;
+    else count.textContent = n === 0 ? "No books match “" + find.value.trim() + "”." : n === 1 ? "1 book matches." : n + " books match.";
+  }});
+
+  // /books/#book-id opens that book.
+  function fromHash() {{
+    var id = location.hash.slice(1);
+    DATA.forEach(function (b, i) {{ if (b.id === id) {{ document.querySelector('.cspine[data-i="' + i + '"]').scrollIntoView({{ block: "center", inline: "center" }}); show(i, false); }} }});
+  }}
+  addEventListener("hashchange", fromHash);
+  fromHash();
+}})();
+</script>"""
+
+
 def main():
     out = ROOT / "frontend"
     (out / "timeline").mkdir(exist_ok=True)
     (out / "conversations").mkdir(exist_ok=True)
     (out / "great-conversation").mkdir(exist_ok=True)
+    (out / "books").mkdir(exist_ok=True)
+    (out / "books" / "index.html").write_text(page(
+        "books", "The library: 98 works · Great Western Books",
+        "All 98 public-domain works the Great Western Books tutor reads, from Homer to Woolf, on a bookcase you can browse, with the translator of each and a link to its free ebook.",
+        "Books", books_body()), encoding="utf-8")
     (out / "timeline" / "index.html").write_text(page(
         "timeline", "Timeline of the Great Books | Great Western Books",
         "When each of the Great Books of the Western World was written, from Homer to Virginia Woolf, with the books grouped by type: plays, poetry, novels, history, philosophy, politics and science.",
@@ -456,7 +639,7 @@ def main():
         "great-conversation", "The Great Conversation | Great Western Books",
         "What the Great Conversation is: Hutchins and Adler's idea of the Great Books as one long argument, its critics, and how this site uses it.",
         "", great_conversation_body()), encoding="utf-8")
-    print("wrote timeline and conversation pages for", len(BOOKS), "books")
+    print("wrote books, timeline and conversation pages for", len(BOOKS), "books")
 
 
 if __name__ == "__main__":
