@@ -75,10 +75,21 @@ The home page, the About page and the tutor are all in this one Static Web App. 
 
 Then add the site to Google Search Console and Bing Webmaster Tools, and submit `https://greatwesternbooks.ai/sitemap.xml`.
 
+## Step 8. Keep usage limits across restarts (5 minutes)
+
+Each visitor can ask 20 questions an hour and 60 a day. The API keeps count in a small table in an Azure storage account, so the limits hold even when Azure restarts the API or runs more than one copy of it. Without this step the limits still work, but they reset now and then. It costs well under a penny a month.
+
+1. In portal.azure.com, search for **Storage accounts**, then click **Create**.
+2. Choose the same subscription and resource group as the Static Web App. Give it a name such as `greatbooksdata` (lowercase letters and numbers only). For **Redundancy**, choose **Locally-redundant storage (LRS)**, the cheapest. Click **Review + create**, then **Create**.
+3. When it's ready, open the storage account. Go to **Security + networking > Access keys**, click **Show** next to the first **Connection string**, and copy it.
+4. In your Static Web App, open **Settings > Environment variables**. Add `RATE_LIMIT_STORAGE` with the connection string as its value, then click **Apply**.
+
+That's all. The API creates its table, `visitorlimits`, the first time someone asks a question. Visitors who reach a limit see a friendly message saying when they can ask again.
+
 ## Good to know
 
 - **Busy errors.** If visitors see "the tutor is busy", raise the tokens-per-minute limit on the `gpt-5-mini` deployment in Foundry, under **Models + endpoints**.
-- **Usage limits.** Each visitor can send 6 messages a minute and 60 a day. To change this, add `MAX_MESSAGES_PER_MINUTE` or `MAX_MESSAGES_PER_DAY` in step 4.
+- **Usage limits.** Each visitor can ask 20 questions an hour and 60 a day, and no more than 6 in a single minute. To change these, add `MAX_MESSAGES_PER_HOUR`, `MAX_MESSAGES_PER_DAY` or `MAX_MESSAGES_PER_MINUTE` as environment variables, as in step 4. Visitors are told apart by their internet address. The table stores only a scrambled code for each address, never the address itself.
 - **Updating the site.** Edit the files on GitHub, and the site redeploys by itself.
 - **The secret expires.** Make a new one before the 24 months are up and replace `AZURE_CLIENT_SECRET`.
 - **Spending.** Keep a budget alert on your Azure subscription.
