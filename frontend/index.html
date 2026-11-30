@@ -17,7 +17,7 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono&family=Spectral:wght@300;400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono&family=Spectral:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap">
 <link rel="stylesheet" href="/assets/site.css">
 <script src="/assets/theme.js"></script>
 <script>
@@ -40,73 +40,61 @@
     <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark reading mode">☾</button>
   </nav>
 </div></header>
-<main>
+<main class="folio">
 <div class="container">
 
-  <!-- 1. Hero: who it is for, what it does, and a box to ask straight away.
-       Gregor: the headline and one-line pitch are the two lines to rewrite in your voice. -->
-  <div class="hero hero-home">
-    <h1>Think through the Great Books with a tutor</h1>
-    <p class="lede">Ask about Homer, Plato, Shakespeare or Darwin. The tutor reads the texts and <span class="mark">shows you the passages</span>. Free, no sign-up.</p>
-
-    <!-- Works without JavaScript: it opens /tutor/ with the question and sends it. -->
-    <form class="askbox" action="/tutor/" method="get">
-      <input type="hidden" name="send" value="1">
-      <div class="askbox-modes">
-        <div class="seg" role="radiogroup" aria-label="Tutor mode">
-          <label><input type="radio" name="mode" value="guide" checked><span>Guide me</span></label>
-          <label><input type="radio" name="mode" value="answer"><span>Answer</span></label>
-        </div>
-        <span class="mode-help" id="mode-help">The tutor asks you questions and points you to passages.</span>
-      </div>
-      <div class="askbox-bar">
-        <label class="sr-only" for="home-q">Your question</label>
-        <textarea id="home-q" name="q" rows="2" maxlength="1500" required placeholder="Ask anything, e.g. Is Hamlet really mad?"></textarea>
-        <button class="button" type="submit">Ask</button>
-      </div>
-    </form>
-
-    <div class="starters">
-      <p class="label">Or start with a big question</p>
-      <div class="questions questions-compact">
-<a class="question" href="/tutor/?send=1&amp;q=Thrasymachus%20says%20justice%20is%20the%20interest%20of%20the%20stronger.%20How%20does%20Socrates%20answer%20him%3F"><span class="tag">Justice</span>Thrasymachus says justice is the interest of the stronger. How does Socrates answer him?<span class="src">Plato, Republic</span></a>
-<a class="question" href="/tutor/?send=1&amp;q=What%20drives%20Macbeth%20to%20murder%3A%20the%20witches%2C%20his%20wife%20or%20himself%3F"><span class="tag">Ambition</span>What drives Macbeth to murder: the witches, his wife or himself?<span class="src">Shakespeare, Macbeth</span></a>
-<a class="question" href="/tutor/?send=1&amp;q=When%20does%20Mill%20think%20society%20may%20limit%20what%20a%20person%20does%3F"><span class="tag">Liberty</span>When does Mill think society may limit what a person does?<span class="src">Mill, On Liberty</span></a>
-<a class="question" href="/tutor/?send=1&amp;q=What%20evidence%20does%20Darwin%20give%20for%20natural%20selection%3F"><span class="tag">Nature</span>What evidence does Darwin give for natural selection?<span class="src">Darwin, The Origin of Species</span></a>
-      </div>
-      <details class="more-questions">
-        <summary>Six more big questions</summary>
-        <div class="questions questions-compact">
-<a class="question" href="/tutor/?send=1&amp;q=Why%20does%20Aristotle%20say%20happiness%20is%20an%20activity%20rather%20than%20a%20feeling%3F"><span class="tag">Happiness</span>Why does Aristotle say happiness is an activity rather than a feeling?<span class="src">Aristotle, Nicomachean Ethics</span></a>
-<a class="question" href="/tutor/?send=1&amp;q=Why%20does%20Hobbes%20think%20we%20need%20an%20absolute%20sovereign%2C%20and%20where%20does%20Locke%20disagree%3F"><span class="tag">Power</span>Why does Hobbes think we need an absolute sovereign, and where does Locke disagree?<span class="src">Hobbes, Leviathan · Locke, Two Treatises</span></a>
-<a class="question" href="/tutor/?send=1&amp;q=How%20does%20Descartes%20rebuild%20knowledge%20after%20doubting%20everything%2C%20and%20why%20would%20Hume%20be%20sceptical%3F"><span class="tag">Knowledge</span>How does Descartes rebuild knowledge after doubting everything, and why would Hume be sceptical?<span class="src">Descartes, Meditations · Hume, Enquiry</span></a>
-<a class="question" href="/tutor/?send=1&amp;q=Is%20Oedipus%20to%20blame%20for%20what%20happens%20to%20him%3F"><span class="tag">Fate</span>Is Oedipus to blame for what happens to him?<span class="src">Sophocles, Oedipus Rex</span></a>
-<a class="question" href="/tutor/?send=1&amp;q=What%20is%20Ivan%27s%20case%20against%20God%20in%20%E2%80%9CRebellion%E2%80%9D%2C%20and%20how%20does%20the%20novel%20answer%20it%3F"><span class="tag">Faith and evil</span>What is Ivan&#x27;s case against God in “Rebellion”, and how does the novel answer it?<span class="src">Dostoevsky, The Brothers Karamazov</span></a>
-<a class="question" href="/tutor/?send=1&amp;q=How%20do%20Smith%20and%20Marx%20see%20the%20division%20of%20labour%20differently%3F"><span class="tag">Work</span>How do Smith and Marx see the division of labour differently?<span class="src">Smith, Wealth of Nations · Marx and Engels, Manifesto</span></a>
-        </div>
-      </details>
-    </div>
+  <!-- Gregor: the headline and the opening paragraph are the lines to rewrite in your voice. -->
+  <div class="titlepage">
+    <h1>Think through the Great Books <em>with a&nbsp;tutor</em></h1>
+    <p class="opening">Ask about Homer, Plato, Shakespeare or Darwin. The tutor reads the texts and shows you the passages. Free, no sign-up.</p>
   </div>
 
-  <!-- 2. Short routes into the rest of the site -->
-  <section aria-labelledby="explore">
-    <div class="section-head"><div><p class="label">Explore</p><h2 id="explore">Other ways in</h2></div></div>
-    <div class="routes">
-      <a class="route" href="/conversations/"><span class="tag">Conversations</span><h3>Ten arguments across the centuries</h3><p>Justice, God, love, power: who said what, and who answered whom.</p></a>
-      <a class="route" href="/timeline/"><span class="tag">Timeline</span><h3>2,700 years on one page</h3><p>See when each book was written and what came before it.</p></a>
-      <a class="route" href="/books/"><span class="tag">Library</span><h3>All 98 works</h3><p>Homer to Woolf, with translators and free ebooks.</p></a>
+  <!-- Works without JavaScript: it opens /tutor/ with the question and sends it. -->
+  <form class="inkline" action="/tutor/" method="get">
+    <input type="hidden" name="send" value="1">
+    <label class="inkline-label" for="home-q">Your question</label>
+    <textarea id="home-q" name="q" rows="1" maxlength="1500" required placeholder="Is Hamlet really mad?"></textarea>
+    <div class="inkline-foot">
+      <fieldset class="modes">
+        <legend class="sr-only">Tutor mode</legend>
+        <label><input type="radio" name="mode" value="guide" checked><span>Guide me<sup>*</sup></span></label>
+        <span class="slash" aria-hidden="true">/</span>
+        <label><input type="radio" name="mode" value="answer"><span>Answer<sup>†</sup></span></label>
+      </fieldset>
+      <button class="ask" type="submit">Ask <span aria-hidden="true">→</span></button>
     </div>
-  </section>
+  </form>
 
-  <!-- 3. How it works, in three short lines -->
-  <section aria-labelledby="how" class="how">
-    <p class="label" id="how">How it works</p>
-    <ol class="how-list">
-      <li><strong>Guide me</strong> asks you questions and points you to passages, so you work it out yourself.</li>
-      <li><strong>Answer</strong> gives a direct answer that cites the text.</li>
-      <li>Answers come only from the books. Check the cited passage. <a href="/about/">More about the tutor</a></li>
-    </ol>
-  </section>
+  <div class="spread">
+    <section class="contents" aria-labelledby="contents-h">
+      <h2 id="contents-h">Contents</h2>
+      <p class="sub">Ten questions to begin with. Each one opens the tutor.</p>
+      <ol>
+      <li><a href="/tutor/?send=1&amp;q=Thrasymachus%20says%20justice%20is%20the%20interest%20of%20the%20stronger.%20How%20does%20Socrates%20answer%20him%3F"><span class="n">i.</span><span class="t">Thrasymachus says justice is the interest of the stronger. How does Socrates answer him?</span><span class="dots" aria-hidden="true"></span><span class="s">Plato, Republic</span></a></li>
+      <li><a href="/tutor/?send=1&amp;q=Why%20does%20Aristotle%20say%20happiness%20is%20an%20activity%20rather%20than%20a%20feeling%3F"><span class="n">ii.</span><span class="t">Why does Aristotle say happiness is an activity rather than a feeling?</span><span class="dots" aria-hidden="true"></span><span class="s">Aristotle, Nicomachean Ethics</span></a></li>
+      <li><a href="/tutor/?send=1&amp;q=Why%20does%20Hobbes%20think%20we%20need%20an%20absolute%20sovereign%2C%20and%20where%20does%20Locke%20disagree%3F"><span class="n">iii.</span><span class="t">Why does Hobbes think we need an absolute sovereign, and where does Locke disagree?</span><span class="dots" aria-hidden="true"></span><span class="s">Hobbes, Leviathan · Locke, Two Treatises</span></a></li>
+      <li><a href="/tutor/?send=1&amp;q=When%20does%20Mill%20think%20society%20may%20limit%20what%20a%20person%20does%3F"><span class="n">iv.</span><span class="t">When does Mill think society may limit what a person does?</span><span class="dots" aria-hidden="true"></span><span class="s">Mill, On Liberty</span></a></li>
+      <li><a href="/tutor/?send=1&amp;q=How%20does%20Descartes%20rebuild%20knowledge%20after%20doubting%20everything%2C%20and%20why%20would%20Hume%20be%20sceptical%3F"><span class="n">v.</span><span class="t">How does Descartes rebuild knowledge after doubting everything, and why would Hume be sceptical?</span><span class="dots" aria-hidden="true"></span><span class="s">Descartes, Meditations · Hume, Enquiry</span></a></li>
+      <li><a href="/tutor/?send=1&amp;q=Is%20Oedipus%20to%20blame%20for%20what%20happens%20to%20him%3F"><span class="n">vi.</span><span class="t">Is Oedipus to blame for what happens to him?</span><span class="dots" aria-hidden="true"></span><span class="s">Sophocles, Oedipus Rex</span></a></li>
+      <li><a href="/tutor/?send=1&amp;q=What%20drives%20Macbeth%20to%20murder%3A%20the%20witches%2C%20his%20wife%20or%20himself%3F"><span class="n">vii.</span><span class="t">What drives Macbeth to murder: the witches, his wife or himself?</span><span class="dots" aria-hidden="true"></span><span class="s">Shakespeare, Macbeth</span></a></li>
+      <li><a href="/tutor/?send=1&amp;q=What%20is%20Ivan%27s%20case%20against%20God%20in%20%E2%80%9CRebellion%E2%80%9D%2C%20and%20how%20does%20the%20novel%20answer%20it%3F"><span class="n">viii.</span><span class="t">What is Ivan&#x27;s case against God in “Rebellion”, and how does the novel answer it?</span><span class="dots" aria-hidden="true"></span><span class="s">Dostoevsky, The Brothers Karamazov</span></a></li>
+      <li><a href="/tutor/?send=1&amp;q=How%20do%20Smith%20and%20Marx%20see%20the%20division%20of%20labour%20differently%3F"><span class="n">ix.</span><span class="t">How do Smith and Marx see the division of labour differently?</span><span class="dots" aria-hidden="true"></span><span class="s">Smith, Wealth of Nations · Marx and Engels, Manifesto</span></a></li>
+      <li><a href="/tutor/?send=1&amp;q=What%20evidence%20does%20Darwin%20give%20for%20natural%20selection%3F"><span class="n">x.</span><span class="t">What evidence does Darwin give for natural selection?</span><span class="dots" aria-hidden="true"></span><span class="s">Darwin, The Origin of Species</span></a></li>
+      </ol>
+    </section>
+
+    <aside class="margin" aria-label="Elsewhere on the site">
+      <h2>Elsewhere</h2>
+      <p><a href="/conversations/">Conversations</a><br><span>who argued with whom about justice, God, love and power</span></p>
+      <p><a href="/timeline/">Timeline</a><br><span>when each book was written</span></p>
+      <p><a href="/books/">The library</a><br><span>all 98 works, Homer to Woolf, with free ebooks</span></p>
+    </aside>
+  </div>
+
+  <div class="notes" role="note">
+    <p><sup>*</sup> In <em>Guide me</em> the tutor won't hand you the answer. It asks questions and sends you to passages, so you work it out.</p>
+    <p><sup>†</sup> <em>Answer</em> gives a direct reply that cites the text. Answers come only from the books and can be wrong, so check the passage. <a href="/about/">About the tutor</a></p>
+  </div>
 
 </div>
 </main>
@@ -119,17 +107,17 @@
   <nav aria-label="Footer"><a href="/tutor/">Ask the tutor</a><a href="/books/">Books</a><a href="/conversations/">Conversations</a><a href="/great-conversation/">The Great Conversation</a><a href="/timeline/">Timeline</a><a href="/about/">About</a></nav>
 </div></footer>
 <script>
-  // Home ask box: remember the chosen mode (the tutor page reads the same key),
-  // update the help line, and let Enter send while Shift+Enter makes a new line.
+  // Remember the chosen mode (the tutor page reads the same key). Enter sends, Shift+Enter makes a new line.
+  // The question line grows as you type.
   (function () {
-    var HELP = { guide: 'The tutor asks you questions and points you to passages.', answer: 'A direct answer that cites the text.' };
-    var form = document.querySelector('.askbox'), help = document.getElementById('mode-help'), box = document.getElementById('home-q');
-    var saved = null;
+    var form = document.querySelector('.inkline'), box = document.getElementById('home-q'), saved = null;
     try { saved = localStorage.getItem('gwb-mode'); } catch (e) {}
-    function show(m) { help.textContent = HELP[m]; try { localStorage.setItem('gwb-mode', m); } catch (e) {} }
     if (saved === 'answer') form.querySelector('input[value="answer"]').checked = true;
-    help.textContent = HELP[saved === 'answer' ? 'answer' : 'guide'];
-    form.querySelectorAll('input[name="mode"]').forEach(function (r) { r.addEventListener('change', function () { show(r.value); }); });
+    form.querySelectorAll('input[name="mode"]').forEach(function (r) {
+      r.addEventListener('change', function () { try { localStorage.setItem('gwb-mode', r.value); } catch (e) {} });
+    });
+    function fit() { box.style.height = 'auto'; box.style.height = Math.min(box.scrollHeight, 200) + 'px'; }
+    box.addEventListener('input', fit);
     box.addEventListener('keydown', function (e) {
       if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); if (box.value.trim()) form.requestSubmit ? form.requestSubmit() : form.submit(); }
     });

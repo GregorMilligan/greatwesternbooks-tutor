@@ -151,57 +151,75 @@ h3 { font-weight: 500; font-size: 19px; line-height: 1.3; margin: 0; }
 .support-band p:not(.label) { color: var(--muted); font-size: 15px; max-width: 46em; margin: 8px 0 0; }
 .support-band + .site-footer { margin-top: 22px; }
 
-/* Home page: hero with an ask box above the fold */
+/* Shared helpers */
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
-.hero-home { padding: 48px 0 32px; max-width: 760px; }
-.hero-home h1 { margin-top: 0; }
-.hero-home h1 { max-width: 22ch; margin-bottom: 16px; }
-.hero-home .lede { margin-bottom: 24px; }
 .hero-compact { padding: 56px 0 8px; }
-.askbox { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 14px; box-shadow: 0 1px 0 var(--line); }
-.askbox:focus-within { border-color: var(--navy); }
-.askbox-modes { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 12px; margin-bottom: 10px; }
-.askbox .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; padding: 2px; background: var(--bg); }
-.askbox .seg label { cursor: pointer; }
-.askbox .seg input { position: absolute; opacity: 0; pointer-events: none; }
-.askbox .seg span { display: block; border-radius: 999px; padding: 4px 12px; font-size: 14px; color: var(--muted); }
-.askbox .seg input:checked + span { background: var(--navy); color: var(--on-navy); }
-.askbox .seg input:focus-visible + span { outline: 2px solid var(--navy); outline-offset: 2px; }
-.askbox .mode-help { color: var(--muted); font-size: 14px; }
-.askbox-bar { display: flex; align-items: flex-end; gap: 10px; }
-.askbox textarea { flex: 1; min-width: 0; resize: vertical; min-height: 56px; max-height: 220px; padding: 10px 12px; border-radius: 8px;
-  border: 1px solid var(--line); background: var(--bg); color: var(--ink); font: 400 17px/1.5 var(--serif); }
-.askbox textarea::placeholder { color: var(--faint); }
-.askbox textarea:focus { outline: none; border-color: var(--navy); }
-.askbox .button { height: 48px; padding: 0 26px; cursor: pointer; }
-.starters { margin-top: 28px; }
-.starters > .label { margin-bottom: 10px; }
-.questions-compact .question { font-size: 16px; padding: 12px 14px; line-height: 1.4; }
-.questions-compact .question .src { font-size: 12.5px; }
-.more-questions { margin-top: 12px; }
-.more-questions summary { cursor: pointer; color: var(--navy); font-size: 15px; list-style: none; display: inline-block; }
-.more-questions summary::-webkit-details-marker { display: none; }
-.more-questions summary::before { content: "+ "; font-family: var(--mono); }
-.more-questions[open] summary::before { content: "– "; }
-.more-questions .questions { margin-top: 12px; }
-
-/* Home page: routes into Conversations, Timeline and the library */
-.routes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-.route { display: block; background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 20px 22px; color: var(--ink); }
-.route:hover { border-color: var(--navy); }
-.route h3 { margin-top: 6px; }
-.route p { color: var(--body); font-size: 16px; margin: 6px 0 0; }
-.how { padding-top: 8px; }
-.how-list { margin: 10px 0 0; padding-left: 20px; color: var(--body); font-size: 16px; max-width: 46em; }
-.how-list li { margin: 4px 0; }
 .library { padding-top: 0; }
+@media (max-width: 760px) { .hero-compact { padding: 32px 0 0; } }
+
+/* Home page, set like the opening pages of a printed book:
+   rules instead of boxes, a contents list instead of cards, footnotes instead of a "how it works" grid. */
+.smallcaps, .folio h2, .inkline-label, .modes span, .ask, .contents .n {
+  font-family: var(--serif); font-weight: 500; font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; }
+
+.titlepage { padding: 64px 0 28px; border-bottom: 1px solid var(--ink); position: relative; }
+.titlepage::after { content: ""; position: absolute; left: 0; right: 0; bottom: -5px; border-bottom: 3px solid var(--ink); }
+.titlepage h1 { font-weight: 300; font-size: clamp(44px, 8.4vw, 92px); line-height: 0.98; letter-spacing: -0.03em; margin: 0; max-width: 15.5ch; }
+.titlepage h1 em { font-style: italic; font-weight: 300; color: var(--navy); }
+.opening { font-size: 21px; line-height: 1.55; color: var(--body); max-width: 31em; margin: 30px 0 0; }
+.opening::first-letter { float: left; font-size: 4.1em; line-height: 0.82; font-weight: 300; margin: 0.06em 0.08em 0 0; color: var(--ink); }
+
+/* The question is written on a ruled line, like a form on paper */
+.inkline { margin: 44px 0 0; max-width: 760px; }
+.inkline-label { display: block; color: var(--muted); margin-bottom: 4px; }
+.inkline textarea { display: block; width: 100%; resize: none; overflow: hidden; border: 0; border-bottom: 1px solid var(--ink); border-radius: 0;
+  background: transparent; color: var(--ink); padding: 6px 0 8px; font: italic 300 30px/1.35 var(--serif); min-height: 52px; }
+.inkline textarea::placeholder { color: var(--faint); }
+.inkline textarea:focus { outline: none; border-bottom: 2px solid var(--navy); padding-bottom: 7px; }
+.inkline-foot { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-top: 12px; flex-wrap: wrap; }
+.modes { border: 0; margin: 0; padding: 0; display: flex; align-items: baseline; gap: 10px; }
+.modes label { cursor: pointer; }
+.modes input { position: absolute; opacity: 0; pointer-events: none; }
+.modes span { color: var(--faint); padding: 1px 2px; }
+.modes input:checked + span { color: var(--ink); background: linear-gradient(transparent 58%, var(--mark) 58%, var(--mark) 94%, transparent 94%); }
+.modes input:focus-visible + span { outline: 2px solid var(--navy); outline-offset: 2px; }
+.modes sup, .notes sup { color: var(--navy); font-size: 0.8em; letter-spacing: 0; margin-left: 1px; }
+.modes .slash { color: var(--faint); }
+.ask { background: none; border: 0; border-bottom: 2px solid var(--ink); color: var(--ink); padding: 4px 0 3px; cursor: pointer; font-size: 15px; }
+.ask:hover { color: var(--navy); border-bottom-color: var(--navy); }
+
+/* Contents and margin notes */
+.spread { display: grid; grid-template-columns: minmax(0, 1fr) 220px; gap: 56px; margin-top: 64px; }
+.folio section { padding: 0; }
+.folio h2 { margin: 0; color: var(--ink); }
+.contents .sub { color: var(--muted); font-style: italic; font-size: 16px; margin: 4px 0 18px; }
+.contents ol { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.contents li { border-bottom: 1px solid var(--line); }
+.contents li a { display: grid; grid-template-columns: 2.6em fit-content(58%) minmax(24px, 1fr) auto; align-items: baseline; gap: 0 10px;
+  padding: 12px 0; color: var(--ink); border: 0; font-size: 18px; line-height: 1.4; }
+.contents .n { color: var(--faint); font-weight: 400; letter-spacing: 0.06em; text-transform: none; font-style: italic; font-size: 15px; }
+.contents .dots { border-bottom: 1px dotted var(--faint); transform: translateY(-5px); }
+.contents .s { color: var(--muted); font-style: italic; font-size: 15px; text-align: right; }
+.contents li a:hover .t { color: var(--navy); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.margin { border-left: 1px solid var(--line); padding-left: 22px; align-self: start; position: sticky; top: 84px; }
+.margin p { margin: 16px 0 0; font-size: 17px; line-height: 1.35; }
+.margin a { font-style: italic; font-size: 19px; }
+.margin span { color: var(--muted); font-size: 14.5px; }
+
+.notes { margin-top: 56px; padding-top: 14px; border-top: 1px solid var(--ink); width: 40%; min-width: 280px; }
+.notes p { color: var(--body); font-size: 14.5px; line-height: 1.5; margin: 0 0 8px; }
+.notes + * { margin-top: 0; }
 
 @media (max-width: 760px) {
-  .hero-home { padding: 28px 0 20px; }
-  .hero-home h1 { font-size: 34px; }
-  .hero-home .lede { font-size: 17px; margin-bottom: 18px; }
-  .routes { grid-template-columns: 1fr; }
-  .askbox { padding: 12px; }
-  .askbox .button { padding: 0 18px; }
-  .hero-compact { padding: 32px 0 0; }
+  .titlepage { padding: 32px 0 22px; }
+  .titlepage h1 { font-size: 46px; }
+  .opening { font-size: 18px; margin-top: 20px; }
+  .inkline { margin-top: 32px; }
+  .inkline textarea { font-size: 24px; }
+  .spread { grid-template-columns: 1fr; gap: 40px; margin-top: 44px; }
+  .margin { position: static; border-left: 0; padding-left: 0; border-top: 1px solid var(--ink); padding-top: 14px; }
+  .contents li a { grid-template-columns: 2.2em minmax(0, 1fr); font-size: 17px; }
+  .contents .dots { display: none; }
+  .contents .s { grid-column: 2; text-align: left; font-size: 14px; }
+  .notes { width: auto; min-width: 0; }
 }
