@@ -7,20 +7,30 @@ in the Static Web App (AZURE_TENANT_ID, AZURE_CLIENT_ID, AZURE_CLIENT_SECRET).
 Request:  {"message": "...", "conversation_id": "..." or null, "mode": "guide" or "answer"}
 Response: {"reply": "...", "sources": ["Plato - Dialogues - part 2 of 3", ...], "conversation_id": "..."}
 """
+import hashlib
+import hmac
 import json
 import logging
 import os
+import random
 import re
 import time
 from collections import defaultdict, deque
+from datetime import datetime, timezone
 
 import azure.functions as func
 
 ENDPOINT = os.environ.get("FOUNDRY_PROJECT_ENDPOINT", "")
 AGENT_NAME = os.environ.get("FOUNDRY_AGENT_NAME", "")
 MAX_MESSAGE_CHARS = 1500
-MAX_PER_MINUTE = int(os.environ.get("MAX_MESSAGES_PER_MINUTE", "6"))     # per visitor
+MAX_PER_MINUTE = int(os.environ.get("MAX_MESSAGES_PER_MINUTE", "6"))     # per visitor, quick burst check
+MAX_PER_HOUR = int(os.environ.get("MAX_MESSAGES_PER_HOUR", "20"))       # per visitor
 MAX_PER_DAY = int(os.environ.get("MAX_MESSAGES_PER_DAY", "60"))         # per visitor
+# Connection string of a storage account. With it, the hourly and daily counts are kept in
+# Table Storage, so they hold across server instances and restarts. Without it, they are kept
+# in memory, which is enough for testing but resets whenever Azure restarts the API.
+LIMIT_STORE = os.environ.get("RATE_LIMIT_STORAGE", "")
+LIMIT_TABLE = "visitorlimits"
 
 # "Guide me" mode: the tutor teaches by asking rather than telling. The note travels with
 # each message, so a visitor can switch modes in the middle of a conversation.
@@ -35,6 +45,7 @@ GUIDE_NOTE = (
 ANSWER_NOTE = "[Tutor mode: ANSWER. Answer my question directly, grounded in the texts, citing the works.]\n\n"
 
 _client = None
+_table = None
 _recent = defaultdict(deque)   # visitor -> times of recent messages (per server instance)
 
 
@@ -53,15 +64,90 @@ def _reply(status, body):
     return func.HttpResponse(json.dumps(body), status_code=status, mimetype="application/json")
 
 
-def _too_many(visitor):
+def _visitor(req):
+    """A private key for the visitor's address. Raw IP addresses are never stored.
+
+    IPv6 users are grouped by their /64 network, because one home connection can
+    hand out many addresses within it."""
+    ip = (req.headers.get("x-forwarded-for") or "unknown").split(",")[0].strip()
+    if ip.startswith("["):                       # [IPv6]:port
+        ip = ip[1:].split("]")[0]
+    elif ip.count(":") == 1:                     # IPv4:port
+        ip = ip.split(":")[0]
+    if ":" in ip:
+        ip = ":".join((ip.split(":") + ["0"] * 4)[:4]) + "::/64"
+    key = (LIMIT_STORE or os.environ.get("AZURE_CLIENT_SECRET", "") or "local").encode()
+    return hmac.new(key, ip.encode(), hashlib.sha256).hexdigest()[:32]
+
+
+def _burst(visitor):
+    """True if this visitor sent too many messages in the last minute (kept in memory)."""
     now = time.time()
     q = _recent[visitor]
-    while q and now - q[0] > 86400:
+    while q and now - q[0] > 60:
         q.popleft()
-    if len(q) >= MAX_PER_DAY or sum(1 for t in q if now - t < 60) >= MAX_PER_MINUTE:
+    if len(q) >= MAX_PER_MINUTE:
         return True
     q.append(now)
     return False
+
+
+_memory_counts = {}   # (visitor, window) -> count, used when no storage account is set
+
+
+def _store():
+    global _table
+    if _table is None:
+        from azure.data.tables import TableServiceClient
+        _table = TableServiceClient.from_connection_string(LIMIT_STORE).create_table_if_not_exists(LIMIT_TABLE)
+    return _table
+
+
+def _count(visitor, window):
+    """Add one to the visitor's count for this window (an hour or a day) and return the new count."""
+    if not LIMIT_STORE:
+        if len(_memory_counts) > 50000:
+            _memory_counts.clear()
+        n = _memory_counts[(visitor, window)] = _memory_counts.get((visitor, window), 0) + 1
+        return n
+    from azure.core import MatchConditions
+    from azure.core.exceptions import ResourceExistsError, ResourceModifiedError, ResourceNotFoundError
+    table = _store()
+    for _ in range(10):   # two messages at the same moment: the one that lost tries again
+        try:
+            row = table.get_entity(visitor, window)
+        except ResourceNotFoundError:
+            try:
+                table.create_entity({"PartitionKey": visitor, "RowKey": window, "n": 1})
+                return 1
+            except ResourceExistsError:
+                continue
+        row["n"] = int(row.get("n", 0)) + 1
+        try:
+            table.update_entity(row, etag=row.metadata["etag"], match_condition=MatchConditions.IfNotModified)
+            return row["n"]
+        except ResourceModifiedError:
+            time.sleep(random.uniform(0.02, 0.2))
+    raise RuntimeError("Could not update the usage count")
+
+
+def _limit_message(visitor):
+    """None if the visitor may ask, otherwise a friendly message saying when they can ask again."""
+    if _burst(visitor):
+        return "You're asking questions very quickly. Please wait a minute, then try again."
+    now = datetime.now(timezone.utc)
+    try:
+        if _count(visitor, "h" + now.strftime("%Y%m%d%H")) > MAX_PER_HOUR:
+            minutes = 60 - now.minute
+            wait = "a minute" if minutes <= 1 else f"{minutes} minutes"
+            return (f"You've reached the limit of {MAX_PER_HOUR} questions an hour. "
+                    f"You can ask again in {wait}. In the meantime, try reading the passages the tutor suggested.")
+        if _count(visitor, "d" + now.strftime("%Y%m%d")) > MAX_PER_DAY:
+            return (f"You've reached the limit of {MAX_PER_DAY} questions a day. "
+                    "Please come back tomorrow. Thanks for reading with the tutor!")
+    except Exception:   # never turn visitors away because the counter is unavailable
+        logging.exception("Usage limit check failed")
+    return None
 
 
 def _sources(response):
@@ -94,9 +180,9 @@ def main(req: func.HttpRequest) -> func.HttpResponse:
     if len(message) > MAX_MESSAGE_CHARS:
         return _reply(400, {"error": f"Please keep questions under {MAX_MESSAGE_CHARS} characters."})
 
-    visitor = (req.headers.get("x-forwarded-for") or "unknown").split(",")[0].strip()
-    if _too_many(visitor):
-        return _reply(429, {"error": "You've asked a lot of questions in a short time. Please wait a minute and try again."})
+    limited = _limit_message(_visitor(req))
+    if limited:
+        return _reply(429, {"error": limited})
 
     try:
         client = _openai()
