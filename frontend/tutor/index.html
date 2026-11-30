@@ -9,15 +9,17 @@
 <meta property="og:title" content="Ask the tutor · Great Western Books">
 <meta property="og:description" content="A free AI tutor for the Great Books of the Western World. Answers cite the text.">
 <meta property="og:url" content="https://greatwesternbooks.ai/tutor/">
-<meta name="theme-color" content="#fcf8ef">
+<meta name="theme-color" content="#fcf8ef" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#15140f" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono&family=Spectral:wght@300;400;500&display=swap">
 <link rel="stylesheet" href="/assets/site.css">
+<script src="/assets/theme.js"></script>
 <style>
   :root { --panel: var(--card); --quiet: var(--muted); --accent: var(--navy);
-          --accent-soft: #fbeec0; --you: var(--card-2); }
+          --accent-soft: var(--card-2); --you: var(--card-2); }
   * { box-sizing: border-box; }
   body { font-size: 17px; line-height: 1.6; }
   .wrap { max-width: 760px; margin: 0 auto; padding: 32px 16px 150px; }
@@ -29,15 +31,23 @@
   .link { background: none; border: 1px solid var(--line); color: var(--quiet); border-radius: 999px;
           padding: 4px 10px; font-size: .85rem; white-space: nowrap; }
   .intro { color: var(--quiet); }
-  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 4px; }
-  .chip { background: var(--panel); border: 1px solid var(--line); color: var(--ink); border-radius: 999px;
-          padding: 6px 12px; font-size: .9rem; text-align: left; }
+  .chips { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin: 14px 0 4px; }
+  .chip { display: block; background: var(--panel); border: 1px solid var(--line); color: var(--ink); border-radius: 10px;
+          padding: 12px 14px; font-size: 15.5px; line-height: 1.4; text-align: left; }
+  .chip .tag { display: block; margin-bottom: 4px; }
+  @media (max-width: 640px) { .chips { grid-template-columns: 1fr; } }
+  .modes { max-width: 760px; margin: 0 auto; padding: 10px 16px 0; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; padding: 2px; background: var(--panel); }
+  .seg button { background: none; border: 0; border-radius: 999px; padding: 4px 12px; font-size: 14px; color: var(--quiet); }
+  .seg button[aria-pressed="true"] { background: var(--accent); color: var(--on-navy); }
+  .mode-help { color: var(--quiet); font-size: 13.5px; }
   .chip:hover { border-color: var(--accent); }
   .msg { margin: 16px 0; padding: 12px 16px; border-radius: 10px; }
   .msg.you { background: var(--you); margin-left: 15%; }
   .msg.tutor { background: var(--panel); border: 1px solid var(--line); }
   .msg.error { background: var(--accent-soft); color: var(--ink); }
   .msg p { margin: 0 0 .7em; } .msg p:last-child { margin-bottom: 0; }
+  .msg ul, .msg ol { margin: 0 0 .7em; padding-left: 22px; } .msg li { margin: 0 0 .35em; }
   .who { font: 400 11px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase;
          color: var(--quiet); margin-bottom: 6px; }
   .sources { margin-top: 10px; padding-top: 8px; border-top: 1px solid var(--line);
@@ -48,7 +58,7 @@
   textarea { flex: 1; resize: none; min-height: 48px; max-height: 160px; padding: 12px; border-radius: 8px;
              border: 1px solid var(--line); background: var(--panel); color: var(--ink); font: inherit; }
   textarea:focus { outline: 2px solid var(--accent); outline-offset: -1px; }
-  .send { background: var(--accent); color: #fffdf6; border: 0; border-radius: 999px; padding: 0 22px; font-weight: 500; }
+  .send { background: var(--accent); color: var(--on-navy); border: 0; border-radius: 999px; padding: 0 22px; font-weight: 500; }
   .send:disabled { opacity: .5; cursor: default; }
   .note { max-width: 760px; margin: 0 auto; padding: 0 16px 10px; color: var(--quiet); font: 13px/1.4 var(--serif); }
 </style>
@@ -60,6 +70,7 @@
     <a href="/tutor/" aria-current="page">Tutor</a>
     <a href="/#books">Books</a>
     <a href="/about/">About</a>
+    <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark reading mode">☾</button>
   </nav>
 </div></header>
 <div class="wrap">
@@ -67,24 +78,40 @@
     <div>
       <p class="kicker">Free AI tutor</p>
       <h1>Ask the tutor</h1>
-      <p>Ask about the Great Books of the Western World. Answers cite the text.</p>
+      <p>Think through the Great Books of the Western World with a tutor that reads the texts.</p>
     </div>
     <button class="link" id="reset" type="button">New conversation</button>
   </div>
 
   <div id="log">
     <div class="intro" id="intro">
-      <p>The tutor reads Plato, Aristotle, Shakespeare, Smith, Darwin and many more, and points you to the passages behind each answer. Try one of these:</p>
+      <p>In <strong>Guide me</strong> mode the tutor won't hand you the answer. It asks you questions and points you to passages, so you work it out yourself. Switch to <strong>Answer</strong> below for a direct answer. Start with one of these big questions, or ask your own:</p>
       <div class="chips">
-        <button class="chip" type="button">Why does Socrates think the unexamined life is not worth living?</button>
-        <button class="chip" type="button">How do Hobbes and Locke differ on the state of nature?</button>
-        <button class="chip" type="button">What does Machiavelli say about whether it is better to be loved or feared?</button>
+        <!-- chips:start -->
+        <button class="chip" type="button" data-q="Thrasymachus says justice is the interest of the stronger. How does Socrates answer him?"><span class="tag">Justice</span>Thrasymachus says justice is the interest of the stronger. How does Socrates answer him?<span class="src">Plato, Republic</span></button>
+        <button class="chip" type="button" data-q="Why does Aristotle say happiness is an activity rather than a feeling?"><span class="tag">Happiness</span>Why does Aristotle say happiness is an activity rather than a feeling?<span class="src">Aristotle, Nicomachean Ethics</span></button>
+        <button class="chip" type="button" data-q="Why does Hobbes think we need an absolute sovereign, and where does Locke disagree?"><span class="tag">Power</span>Why does Hobbes think we need an absolute sovereign, and where does Locke disagree?<span class="src">Hobbes, Leviathan · Locke, Two Treatises</span></button>
+        <button class="chip" type="button" data-q="When does Mill think society may limit what a person does?"><span class="tag">Liberty</span>When does Mill think society may limit what a person does?<span class="src">Mill, On Liberty</span></button>
+        <button class="chip" type="button" data-q="How does Descartes rebuild knowledge after doubting everything, and why would Hume be sceptical?"><span class="tag">Knowledge</span>How does Descartes rebuild knowledge after doubting everything, and why would Hume be sceptical?<span class="src">Descartes, Meditations · Hume, Enquiry</span></button>
+        <button class="chip" type="button" data-q="Is Oedipus to blame for what happens to him?"><span class="tag">Fate</span>Is Oedipus to blame for what happens to him?<span class="src">Sophocles, Oedipus Rex</span></button>
+        <button class="chip" type="button" data-q="What drives Macbeth to murder: the witches, his wife or himself?"><span class="tag">Ambition</span>What drives Macbeth to murder: the witches, his wife or himself?<span class="src">Shakespeare, Macbeth</span></button>
+        <button class="chip" type="button" data-q="What is Ivan&#x27;s case against God in “Rebellion”, and how does the novel answer it?"><span class="tag">Faith and evil</span>What is Ivan&#x27;s case against God in “Rebellion”, and how does the novel answer it?<span class="src">Dostoevsky, The Brothers Karamazov</span></button>
+        <button class="chip" type="button" data-q="How do Smith and Marx see the division of labour differently?"><span class="tag">Work</span>How do Smith and Marx see the division of labour differently?<span class="src">Smith, Wealth of Nations · Marx and Engels, Manifesto</span></button>
+        <button class="chip" type="button" data-q="What evidence does Darwin give for natural selection?"><span class="tag">Nature</span>What evidence does Darwin give for natural selection?<span class="src">Darwin, The Origin of Species</span></button>
+        <!-- chips:end -->
       </div>
     </div>
   </div>
 </div>
 
 <form id="ask">
+  <div class="modes">
+    <div class="seg" role="group" aria-label="Tutor mode">
+      <button type="button" data-mode="guide" aria-pressed="true">Guide me</button>
+      <button type="button" data-mode="answer" aria-pressed="false">Answer</button>
+    </div>
+    <span class="mode-help" id="mode-help"></span>
+  </div>
   <div class="bar">
     <textarea id="q" rows="1" maxlength="1500" placeholder="Ask a question about the books…" aria-label="Your question"></textarea>
     <button class="send" id="send" type="submit">Ask</button>
@@ -97,6 +124,19 @@
   const q = document.getElementById('q');
   const send = document.getElementById('send');
   let conversationId = null;
+  // Tutor mode: "guide" (questions and passages, the default) or "answer" (a direct answer).
+  const HELP = { guide: 'Questions and passages to read, not the answer.', answer: 'A direct answer that cites the text.' };
+  let mode = 'guide';
+  try { if (localStorage.getItem('gwb-mode') === 'answer') mode = 'answer'; } catch (e) {}
+  function setMode(m) {
+    mode = m;
+    document.querySelectorAll('.seg button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.mode === m)));
+    document.getElementById('mode-help').textContent = HELP[m];
+    q.placeholder = m === 'guide' ? 'Ask, or try your own answer…' : 'Ask a question about the books…';
+    try { localStorage.setItem('gwb-mode', m); } catch (e) {}
+  }
+  document.querySelectorAll('.seg button').forEach(b => b.addEventListener('click', () => { setMode(b.dataset.mode); q.focus(); }));
+  setMode(mode);
   try { conversationId = sessionStorage.getItem('gb-conversation'); } catch (e) {}
 
   function add(kind, text, sources) {
@@ -108,10 +148,24 @@
     who.className = 'who';
     who.textContent = kind === 'you' ? 'You' : kind === 'tutor' ? 'Tutor' : 'Notice';
     box.appendChild(who);
-    for (const para of text.split(/\n{2,}/)) {
-      const p = document.createElement('p');
-      p.textContent = para.trim();
-      box.appendChild(p);
+    // Light Markdown: blank lines make paragraphs, "- " or "1. " lines make lists, **bold** is kept as plain text.
+    for (const block of text.replace(/\*\*/g, '').split(/\n{2,}/)) {
+      let list = null, para = null;
+      for (const raw of block.split('\n')) {
+        const line = raw.trim();
+        if (!line) continue;
+        const item = line.match(/^(?:[-*•]|\d+[.)])\s+(.*)$/);
+        if (item) {
+          if (!list) { list = document.createElement(/^\d/.test(line) ? 'ol' : 'ul'); box.appendChild(list); }
+          const li = document.createElement('li'); li.textContent = item[1]; list.appendChild(li);
+          para = null;
+        } else {
+          list = null;
+          if (!para) { para = document.createElement('p'); box.appendChild(para); }
+          else para.appendChild(document.createTextNode(' '));
+          para.appendChild(document.createTextNode(line));
+        }
+      }
     }
     if (sources && sources.length) {
       const s = document.createElement('div');
@@ -137,12 +191,12 @@
     add('you', text);
     q.value = '';
     send.disabled = true;
-    const waiting = add('tutor', 'Reading the books…');
+    const waiting = add('tutor', mode === 'guide' ? 'Finding passages for you…' : 'Reading the books…');
     try {
       const r = await fetch('/api/chat', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ message: text, conversation_id: conversationId })
+        body: JSON.stringify({ message: text, conversation_id: conversationId, mode: mode })
       });
       const data = await r.json().catch(() => ({}));
       waiting.remove();
@@ -169,7 +223,7 @@
     const pre = new URLSearchParams(location.search).get('q');
     if (pre) { q.value = pre.slice(0, 1500); q.dispatchEvent(new Event('input')); q.focus(); }
   } catch (e) {}
-  document.querySelectorAll('.chip').forEach(c => c.addEventListener('click', () => ask(c.textContent)));
+  document.querySelectorAll('.chip').forEach(c => c.addEventListener('click', () => ask(c.dataset.q)));
   document.getElementById('reset').addEventListener('click', () => {
     conversationId = null;
     try { sessionStorage.removeItem('gb-conversation'); } catch (e) {}
