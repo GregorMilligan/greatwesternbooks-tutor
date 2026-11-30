@@ -47,6 +47,7 @@
   .msg.tutor { background: var(--panel); border: 1px solid var(--line); }
   .msg.error { background: var(--accent-soft); color: var(--ink); }
   .msg p { margin: 0 0 .7em; } .msg p:last-child { margin-bottom: 0; }
+  .msg ul, .msg ol { margin: 0 0 .7em; padding-left: 22px; } .msg li { margin: 0 0 .35em; }
   .who { font: 400 11px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase;
          color: var(--quiet); margin-bottom: 6px; }
   .sources { margin-top: 10px; padding-top: 8px; border-top: 1px solid var(--line);
@@ -149,10 +150,24 @@
     who.className = 'who';
     who.textContent = kind === 'you' ? 'You' : kind === 'tutor' ? 'Tutor' : 'Notice';
     box.appendChild(who);
-    for (const para of text.split(/\n{2,}/)) {
-      const p = document.createElement('p');
-      p.textContent = para.trim();
-      box.appendChild(p);
+    // Light Markdown: blank lines make paragraphs, "- " or "1. " lines make lists, **bold** is kept as plain text.
+    for (const block of text.replace(/\*\*/g, '').split(/\n{2,}/)) {
+      let list = null, para = null;
+      for (const raw of block.split('\n')) {
+        const line = raw.trim();
+        if (!line) continue;
+        const item = line.match(/^(?:[-*•]|\d+[.)])\s+(.*)$/);
+        if (item) {
+          if (!list) { list = document.createElement(/^\d/.test(line) ? 'ol' : 'ul'); box.appendChild(list); }
+          const li = document.createElement('li'); li.textContent = item[1]; list.appendChild(li);
+          para = null;
+        } else {
+          list = null;
+          if (!para) { para = document.createElement('p'); box.appendChild(para); }
+          else para.appendChild(document.createTextNode(' '));
+          para.appendChild(document.createTextNode(line));
+        }
+      }
     }
     if (sources && sources.length) {
       const s = document.createElement('div');
