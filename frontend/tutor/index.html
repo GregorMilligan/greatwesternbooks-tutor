@@ -14,56 +14,100 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono&family=Spectral:wght@300;400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono&family=Spectral:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap">
 <link rel="stylesheet" href="/assets/site.css">
 <script src="/assets/theme.js"></script>
 <style>
-  :root { --panel: var(--card); --quiet: var(--muted); --accent: var(--navy);
-          --accent-soft: var(--card-2); --you: var(--card-2); }
-  * { box-sizing: border-box; }
-  body { font-size: 17px; line-height: 1.6; }
-  .wrap { max-width: 760px; margin: 0 auto; padding: 32px 16px 150px; }
-  .top { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px;
-         border-bottom: 1px solid var(--line); padding-bottom: 16px; margin-bottom: 20px; }
-  .top h1 { font-size: clamp(30px, 5vw, 40px); font-weight: 300; letter-spacing: -0.015em; line-height: 1.1; margin: 12px 0 6px; }
-  .top p:not(.kicker) { margin: 0; color: var(--quiet); font-size: 16px; }
-  button { font: inherit; cursor: pointer; }
-  .link { background: none; border: 1px solid var(--line); color: var(--quiet); border-radius: 999px;
-          padding: 4px 10px; font-size: .85rem; white-space: nowrap; }
-  .intro { color: var(--quiet); }
-  .chips { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin: 14px 0 4px; }
-  .chip { display: block; background: var(--panel); border: 1px solid var(--line); color: var(--ink); border-radius: 10px;
-          padding: 12px 14px; font-size: 15.5px; line-height: 1.4; text-align: left; }
-  .chip .tag { display: block; margin-bottom: 4px; }
-  @media (max-width: 640px) { .chips { grid-template-columns: 1fr; } }
-  .modes { max-width: 760px; margin: 0 auto; padding: 10px 16px 0; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-  .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; padding: 2px; background: var(--panel); }
-  .seg button { background: none; border: 0; border-radius: 999px; padding: 4px 12px; font-size: 14px; color: var(--quiet); }
-  .seg button[aria-pressed="true"] { background: var(--accent); color: var(--on-navy); }
-  .mode-help { color: var(--quiet); font-size: 13.5px; }
-  .chip:hover { border-color: var(--accent); }
-  .msg { margin: 16px 0; padding: 12px 16px; border-radius: 10px; }
-  .msg.you { background: var(--you); margin-left: 15%; }
-  .msg.tutor { background: var(--panel); border: 1px solid var(--line); }
-  .msg.error { background: var(--accent-soft); color: var(--ink); }
-  .msg p { margin: 0 0 .7em; } .msg p:last-child { margin-bottom: 0; }
-  .msg ul, .msg ol { margin: 0 0 .7em; padding-left: 22px; } .msg li { margin: 0 0 .35em; }
-  .who { font: 400 11px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase;
-         color: var(--quiet); margin-bottom: 6px; }
-  .sources { margin-top: 10px; padding-top: 8px; border-top: 1px solid var(--line);
-             font: 14px/1.45 var(--serif); color: var(--quiet); }
-  .sources ul { margin: 4px 0 0; padding-left: 18px; }
-  form { position: fixed; left: 0; right: 0; bottom: 0; background: var(--bg); border-top: 1px solid var(--line); }
-  .bar { max-width: 760px; margin: 0 auto; padding: 12px 16px; display: flex; align-items: flex-end; gap: 8px; }
-  textarea { flex: 1; resize: none; height: 48px; min-height: 48px; overflow-y: hidden; max-height: 160px; padding: 10px 12px; line-height: 26px; border-radius: 8px;
-             border: 1px solid var(--line); background: var(--panel); color: var(--ink); font: inherit; }
-  textarea:focus { outline: 2px solid var(--accent); outline-offset: -1px; }
-  .send { background: var(--accent); color: var(--on-navy); border: 0; border-radius: 999px; padding: 0 22px; height: 48px; font-weight: 500; }
-  .send:disabled { opacity: .5; cursor: default; }
-  .note { max-width: 760px; margin: 0 auto; padding: 0 16px 10px; color: var(--quiet); font: 13px/1.4 var(--serif); }
+  /* Tutor page. Shared pieces (passage panel, question list, tabs, spine colours) live in /assets/site.css. */
+  body { padding-bottom: 190px; }
+  .talk { max-width: 860px; margin: 0 auto; padding: 36px 24px 0; }
+  .talk-top { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding-bottom: 14px; border-bottom: 1px solid var(--ink); }
+  .talk-top h1 { font-weight: 300; font-size: clamp(32px, 4.6vw, 44px); line-height: 1.1; letter-spacing: -0.015em; margin: 0; }
+  .talk-new { background: none; border: 0; border-bottom: 1px solid var(--navy-soft); padding: 0 0 1px; color: var(--navy); font: 400 15px/1.3 var(--serif); cursor: pointer; white-space: nowrap; }
+  .talk-new:hover { border-bottom-color: var(--navy); }
+
+  .intro-lede { color: var(--body); font-size: 17.5px; max-width: 40em; margin: 18px 0 22px; }
+  .intro section { padding: 0; }
+  .intro .passage { margin-bottom: 36px; }
+  .intro .passage .p-ask { cursor: pointer; }
+  .intro h2 { font-size: 24px; margin: 0 0 12px; }
+  .bigq-list button { all: unset; box-sizing: border-box; display: grid; grid-template-columns: 7.2em minmax(0, 1fr); align-content: start; column-gap: 14px;
+    width: 100%; height: 100%; padding: 13px 0 14px; border-top: 1px solid var(--line); color: var(--ink); cursor: pointer; font: inherit; }
+  .bigq-list button:hover .bq-q { color: var(--navy); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+  .bigq-list button:focus-visible { outline: 2px solid var(--navy); outline-offset: 2px; }
+  .talk .bigq-list { column-gap: 30px; }
+
+  /* The conversation, set out like a dialogue: speaker in the margin, no bubbles */
+  .turn { display: grid; grid-template-columns: 6.5em minmax(0, 1fr); column-gap: 22px; padding: 20px 0; border-top: 1px solid var(--line); }
+  .turn:first-child { border-top: 0; }
+  .turn { scroll-margin-top: 76px; }
+  .who { font: 500 12.5px/1.3 var(--serif); letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); padding-top: 5px; }
+  .who small { display: block; margin-top: 4px; font: italic 400 13px/1.3 var(--serif); letter-spacing: 0; text-transform: none; color: var(--faint); }
+  .tutor .who { color: var(--navy); }
+  .said { font-size: 18px; line-height: 1.62; color: var(--ink); min-width: 0; overflow-wrap: anywhere; }
+  .you .said { font-style: italic; color: var(--body); }
+  .said p { margin: 0 0 .75em; } .said p:last-child { margin-bottom: 0; }
+  .said ul, .said ol { margin: 0 0 .75em; padding-left: 22px; } .said li { margin: 0 0 .35em; }
+  .said blockquote { margin: .2em 0 .9em; padding: 2px 0 2px 16px; border-left: 3px solid var(--gold); font-style: italic; color: var(--body); }
+  .said strong { font-weight: 500; }
+  .notice .said { color: var(--body); }
+  .notice .who { color: var(--muted); }
+
+  .sources { margin-top: 16px; padding-top: 10px; border-top: 1px dashed var(--line); }
+  .sources p { margin: 0 0 6px; font: italic 400 14px/1.4 var(--serif); color: var(--muted); }
+  .sources ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 18px; }
+  .sources li { display: flex; align-items: flex-end; gap: 7px; font-size: 15px; line-height: 1.3; }
+  .sources .mini { width: 7px; height: 18px; border-radius: 1.5px 1.5px 0 0; flex: none; background-color: var(--faint); }
+  .sources .mini[data-k="plays"] { background-color: var(--sp-plays); } .sources .mini[data-k="poetry"] { background-color: var(--sp-poetry); }
+  .sources .mini[data-k="novels"] { background-color: var(--sp-novels); } .sources .mini[data-k="ideas"] { background-color: var(--sp-ideas); }
+  .sources .by { color: var(--muted); }
+
+  /* While the tutor reads: three spines rising in turn */
+  .reading { display: inline-flex; align-items: flex-end; gap: 3px; height: 22px; margin-right: 10px; vertical-align: -3px; }
+  .reading i { display: block; width: 6px; border-radius: 1.5px 1.5px 0 0; animation: lift 1.1s ease-in-out infinite; }
+  .reading i:nth-child(1) { height: 16px; background: var(--sp-ideas); }
+  .reading i:nth-child(2) { height: 20px; background: var(--sp-plays); animation-delay: .15s; }
+  .reading i:nth-child(3) { height: 14px; background: var(--sp-novels); animation-delay: .3s; }
+  @keyframes lift { 0%, 60%, 100% { transform: none; } 30% { transform: translateY(-5px); } }
+  @media (prefers-reduced-motion: reduce) { .reading i { animation: none; } }
+  .waiting .said { color: var(--muted); font-style: italic; }
+
+  /* The question bar, fixed to the bottom of the window */
+  .talk-bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 5; background: var(--bg); border-top: 1px solid var(--ink); }
+  .talk-bar-in { max-width: 860px; margin: 0 auto; padding: 8px 24px 10px; }
+  .talk-bar .ask-modes { gap: 20px; border-bottom: 0; }
+  .talk-bar .ask-modes button { background: none; border: 0; padding: 4px 0 6px; font: 400 15px/1.3 var(--serif); color: var(--muted); cursor: pointer; }
+  .talk-bar .ask-modes button:hover { color: var(--ink); }
+  .talk-bar .ask-modes button[aria-pressed="true"] { color: var(--ink); box-shadow: inset 0 -2px 0 var(--navy); }
+  .talk-bar .mode-help { color: var(--muted); font-size: 14px; font-style: italic; margin-left: auto; align-self: center; }
+  .talk-row { display: flex; align-items: flex-end; gap: 10px; margin-top: 6px; }
+  .talk-row textarea { flex: 1; min-width: 0; resize: none; height: 50px; min-height: 50px; max-height: 170px; overflow-y: hidden; padding: 11px 14px; line-height: 26px;
+    border: 1px solid var(--line); border-radius: 8px; background: var(--card); color: var(--ink); font: 400 17.5px/26px var(--serif); }
+  .talk-row textarea::placeholder { color: var(--faint); font-style: italic; }
+  .talk-row textarea:focus { outline: none; border-color: var(--navy); box-shadow: 0 0 0 1px var(--navy); }
+  .talk-row .send { height: 50px; padding: 0 22px; background: var(--navy); color: var(--on-navy); border: 0; border-radius: 8px; font: 500 16px/1 var(--serif); cursor: pointer; }
+  .talk-row .send:hover { background: var(--navy-hover); }
+  .talk-row .send:disabled { opacity: .5; cursor: default; }
+  .talk-note { margin: 6px 0 0; color: var(--muted); font-size: 13px; line-height: 1.4; }
+
+  @media (max-width: 860px) { .talk .bigq-list { grid-template-columns: 1fr; } }
+  @media (max-width: 640px) {
+    body { padding-bottom: 200px; }
+    .talk { padding: 22px 16px 0; }
+    .talk-bar-in { padding: 6px 16px 8px; }
+    .talk-bar .mode-help { display: none; }
+    .turn { grid-template-columns: minmax(0, 1fr); row-gap: 4px; padding: 16px 0; scroll-margin-top: 96px; }
+    .who { padding-top: 0; }
+    .who small { display: inline; margin: 0 0 0 6px; }
+    .said { font-size: 17px; }
+    .bigq-list button { grid-template-columns: minmax(0, 1fr); }
+    .bigq-list button .bq-topic { grid-row: auto; font-size: 14.5px; margin-bottom: 2px; }
+    .bigq-list button .bq-src { grid-column: 1; }
+    .talk-row .send { padding: 0 16px; }
+  }
 </style>
 </head>
-<body>
+<body class="talk-page">
 <header class="site-header"><div class="container">
   <a class="brand" href="/">Great Western Books</a>
   <nav class="nav" aria-label="Main">
@@ -75,116 +119,179 @@
     <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark reading mode">☾</button>
   </nav>
 </div></header>
-<div class="wrap">
-  <div class="top">
-    <div>
-      <p class="kicker">Free AI tutor</p>
-      <h1>Ask the tutor</h1>
-      <p>Think through the Great Books of the Western World with a tutor that reads the texts.</p>
-    </div>
-    <button class="link" id="reset" type="button">New conversation</button>
+<main class="talk">
+  <div class="talk-top">
+    <h1>Ask the tutor</h1>
+    <button class="talk-new" id="reset" type="button">New conversation</button>
   </div>
 
-  <div id="log">
+  <div id="log" class="dialogue">
     <div class="intro" id="intro">
-      <p>In <strong>Guide me</strong> mode the tutor won't hand you the answer. It asks you questions and points you to passages, so you work it out yourself. Switch to <strong>Answer</strong> below for a direct answer. Start with one of these big questions, or ask your own:</p>
-      <div class="chips">
-        <!-- chips:start -->
-        <button class="chip" type="button" data-q="Thrasymachus says justice is the interest of the stronger. How does Socrates answer him?"><span class="tag">Justice</span>Thrasymachus says justice is the interest of the stronger. How does Socrates answer him?<span class="src">Plato, Republic</span></button>
-        <button class="chip" type="button" data-q="Why does Aristotle say happiness is an activity rather than a feeling?"><span class="tag">Happiness</span>Why does Aristotle say happiness is an activity rather than a feeling?<span class="src">Aristotle, Nicomachean Ethics</span></button>
-        <button class="chip" type="button" data-q="Why does Hobbes think we need an absolute sovereign, and where does Locke disagree?"><span class="tag">Power</span>Why does Hobbes think we need an absolute sovereign, and where does Locke disagree?<span class="src">Hobbes, Leviathan · Locke, Two Treatises</span></button>
-        <button class="chip" type="button" data-q="When does Mill think society may limit what a person does?"><span class="tag">Liberty</span>When does Mill think society may limit what a person does?<span class="src">Mill, On Liberty</span></button>
-        <button class="chip" type="button" data-q="How does Descartes rebuild knowledge after doubting everything, and why would Hume be sceptical?"><span class="tag">Knowledge</span>How does Descartes rebuild knowledge after doubting everything, and why would Hume be sceptical?<span class="src">Descartes, Meditations · Hume, Enquiry</span></button>
-        <button class="chip" type="button" data-q="Is Oedipus to blame for what happens to him?"><span class="tag">Fate</span>Is Oedipus to blame for what happens to him?<span class="src">Sophocles, Oedipus Rex</span></button>
-        <button class="chip" type="button" data-q="What drives Macbeth to murder: the witches, his wife or himself?"><span class="tag">Ambition</span>What drives Macbeth to murder: the witches, his wife or himself?<span class="src">Shakespeare, Macbeth</span></button>
-        <button class="chip" type="button" data-q="What is Ivan&#x27;s case against God in “Rebellion”, and how does the novel answer it?"><span class="tag">Faith and evil</span>What is Ivan&#x27;s case against God in “Rebellion”, and how does the novel answer it?<span class="src">Dostoevsky, The Brothers Karamazov</span></button>
-        <button class="chip" type="button" data-q="How do Smith and Marx see the division of labour differently?"><span class="tag">Work</span>How do Smith and Marx see the division of labour differently?<span class="src">Smith, Wealth of Nations · Marx and Engels, Manifesto</span></button>
-        <button class="chip" type="button" data-q="What evidence does Darwin give for natural selection?"><span class="tag">Nature</span>What evidence does Darwin give for natural selection?<span class="src">Darwin, The Origin of Species</span></button>
-        <!-- chips:end -->
-      </div>
+      <p class="intro-lede">Ask about any of the 98 books. In <em>Guide me</em> the tutor replies with questions and passages to read, so you work it out. <em>Answer</em> gives a direct reply that cites the text.</p>
+
+      <section class="passage" aria-labelledby="passage-h">
+        <div class="passage-head">
+          <h2 class="start-h" id="passage-h">Start from a passage</h2>
+          <button class="passage-next" type="button" id="passage-next" hidden>Another <span aria-hidden="true">↻</span></button>
+        </div>
+        <!-- passage:start -->
+      <figure data-i="0">
+        <blockquote class="">…daily to discourse about virtue … is the greatest good of man, and that the unexamined life is not worth living</blockquote>
+        <figcaption><span class="p-who">Plato, Dialogues</span> <span class="p-where">Apology</span> <span class="p-tr">tr. Benjamin Jowett</span></figcaption>
+        <a class="p-ask" href="/tutor/?send=1&amp;q=Socrates%20says%20the%20unexamined%20life%20is%20not%20worth%20living.%20What%20does%20he%20mean%2C%20and%20is%20he%20right%3F" data-q="Socrates says the unexamined life is not worth living. What does he mean, and is he right?">Talk about this passage <span aria-hidden="true">→</span></a>
+      </figure>
+      <!-- passage:end -->
+      </section>
+
+      <section aria-labelledby="bigq-h">
+        <h2 id="bigq-h">Or a big question</h2>
+        <ol class="bigq-list">
+          <li><button type="button" data-q="Thrasymachus says justice is the interest of the stronger. How does Socrates answer him?"><span class="bq-topic">Justice</span><span class="bq-q">Thrasymachus says justice is the interest of the stronger. How does Socrates answer him?</span><span class="bq-src">Plato, Republic</span></button></li>
+          <li><button type="button" data-q="Why does Aristotle say happiness is an activity rather than a feeling?"><span class="bq-topic">Happiness</span><span class="bq-q">Why does Aristotle say happiness is an activity rather than a feeling?</span><span class="bq-src">Aristotle, Nicomachean Ethics</span></button></li>
+          <li><button type="button" data-q="Why does Hobbes think we need an absolute sovereign, and where does Locke disagree?"><span class="bq-topic">Power</span><span class="bq-q">Why does Hobbes think we need an absolute sovereign, and where does Locke disagree?</span><span class="bq-src">Hobbes, Leviathan · Locke, Two Treatises</span></button></li>
+          <li><button type="button" data-q="When does Mill think society may limit what a person does?"><span class="bq-topic">Liberty</span><span class="bq-q">When does Mill think society may limit what a person does?</span><span class="bq-src">Mill, On Liberty</span></button></li>
+          <li><button type="button" data-q="How does Descartes rebuild knowledge after doubting everything, and why would Hume be sceptical?"><span class="bq-topic">Knowledge</span><span class="bq-q">How does Descartes rebuild knowledge after doubting everything, and why would Hume be sceptical?</span><span class="bq-src">Descartes, Meditations · Hume, Enquiry</span></button></li>
+          <li><button type="button" data-q="Is Oedipus to blame for what happens to him?"><span class="bq-topic">Fate</span><span class="bq-q">Is Oedipus to blame for what happens to him?</span><span class="bq-src">Sophocles, Oedipus Rex</span></button></li>
+          <li><button type="button" data-q="What drives Macbeth to murder: the witches, his wife or himself?"><span class="bq-topic">Ambition</span><span class="bq-q">What drives Macbeth to murder: the witches, his wife or himself?</span><span class="bq-src">Shakespeare, Macbeth</span></button></li>
+          <li><button type="button" data-q="What is Ivan&#x27;s case against God in “Rebellion”, and how does the novel answer it?"><span class="bq-topic">Faith and evil</span><span class="bq-q">What is Ivan&#x27;s case against God in “Rebellion”, and how does the novel answer it?</span><span class="bq-src">Dostoevsky, The Brothers Karamazov</span></button></li>
+          <li><button type="button" data-q="How do Smith and Marx see the division of labour differently?"><span class="bq-topic">Work</span><span class="bq-q">How do Smith and Marx see the division of labour differently?</span><span class="bq-src">Smith, Wealth of Nations · Marx and Engels, Manifesto</span></button></li>
+          <li><button type="button" data-q="What evidence does Darwin give for natural selection?"><span class="bq-topic">Nature</span><span class="bq-q">What evidence does Darwin give for natural selection?</span><span class="bq-src">Darwin, The Origin of Species</span></button></li>
+        </ol>
+      </section>
     </div>
   </div>
-</div>
+</main>
 
-<form id="ask">
-  <div class="modes">
-    <div class="seg" role="group" aria-label="Tutor mode">
+<form id="ask" class="talk-bar">
+  <div class="talk-bar-in">
+    <div class="ask-modes" role="group" aria-label="How should the tutor reply?">
       <button type="button" data-mode="guide" aria-pressed="true">Guide me</button>
       <button type="button" data-mode="answer" aria-pressed="false">Answer</button>
+      <span class="mode-help" id="mode-help"></span>
     </div>
-    <span class="mode-help" id="mode-help"></span>
+    <div class="talk-row">
+      <textarea id="q" rows="1" maxlength="1500" placeholder="Ask a question about the books…" aria-label="Your question"></textarea>
+      <button class="send" id="send" type="submit">Ask</button>
+    </div>
+    <p class="talk-note">Answers come only from public-domain texts and can still be wrong. Check the cited passage. <a href="/about/">About the tutor</a></p>
   </div>
-  <div class="bar">
-    <textarea id="q" rows="1" maxlength="1500" placeholder="Ask a question about the books…" aria-label="Your question"></textarea>
-    <button class="send" id="send" type="submit">Ask</button>
-  </div>
-  <div class="note">Answers come only from public-domain texts and can still be wrong. Check the cited passage. <a href="/about/">About the tutor</a></div>
 </form>
 
+<!-- passages:start -->
+      <script type="application/json" id="passages">[{"lines": ["daily to discourse about virtue … is the greatest good of man, and that the unexamined life is not worth living"], "who": "Plato, Dialogues", "where": "Apology", "tr": "Benjamin Jowett", "ask": "Socrates says the unexamined life is not worth living. What does he mean, and is he right?"}, {"lines": ["O Goddess! Sing the wrath of Peleus’ son,", "Achilles; sing the deadly wrath that brought", "Woes numberless upon the Greeks"], "who": "Homer, The Iliad", "where": "Book I", "tr": "William Cullen Bryant", "ask": "Why does the Iliad open with the wrath of Achilles? What is he angry about?"}, {"lines": ["Nor did I deem that thou, a mortal man,", "Could’st by a breath annul and override", "The immutable unwritten laws of Heaven."], "who": "Sophocles, Antigone", "where": "Antigone to Creon", "tr": "Francis Storr", "ask": "Antigone appeals to the “unwritten laws of Heaven” against Creon. Is she right to defy him?"}, {"lines": ["I have written my work, not as an essay which is to win the applause of the moment, but as a possession for all time."], "who": "Thucydides, History of the Peloponnesian War", "where": "Book I", "tr": "Richard Crawley", "ask": "Thucydides calls his history “a possession for all time”. What did he think history was for?"}, {"lines": ["one swallow or one fine day does not make a spring, nor does one day or any small space of time make a blessed or happy man."], "who": "Aristotle, Nicomachean Ethics", "where": "Book I", "tr": "F. H. Peters", "ask": "Why does Aristotle say one day, or a short time, cannot make a person happy?"}, {"lines": ["The universe is transformation: life is opinion."], "who": "Marcus Aurelius, Meditations", "where": "Book IV", "tr": "George Long", "ask": "What does Marcus Aurelius mean by “the universe is transformation: life is opinion”?"}, {"lines": ["Midway upon the journey of our life", "I found myself within a forest dark,", "For the straightforward pathway had been lost."], "who": "Dante Alighieri, The Divine Comedy", "where": "Inferno, Canto I", "tr": "Henry Wadsworth Longfellow", "ask": "What is the dark forest at the start of Dante’s Inferno, and how did he get lost?"}, {"lines": ["it is much safer to be feared than loved, when, of the two, either must be dispensed with."], "who": "Niccolò Machiavelli, The Prince", "where": "Chapter XVII", "tr": "W. K. Marriott", "ask": "Why does Machiavelli think it is safer for a prince to be feared than loved?"}, {"lines": ["Why, then, ’tis none to you; for there is nothing either good or bad, but thinking makes it so: to me it is a prison."], "who": "William Shakespeare, Hamlet", "where": "Act II, Scene II", "tr": "", "ask": "Hamlet says “there is nothing either good or bad, but thinking makes it so”. What does he mean about Denmark?"}, {"lines": ["Men must endure", "Their going hence, even as their coming hither;", "Ripeness is all"], "who": "William Shakespeare, King Lear", "where": "Act V, Scene II", "tr": "", "ask": "What does Edgar mean by “ripeness is all” in King Lear?"}, {"lines": ["this truth, “I think, hence I am,” was so certain and of such evidence that no ground of doubt, however extravagant, could be alleged by the sceptics capable of shaking it"], "who": "René Descartes, Philosophical Works", "where": "Discourse on the Method, Part IV", "tr": "John Veitch", "ask": "How does Descartes arrive at “I think, hence I am”, and why does he think no doubt can shake it?"}, {"lines": ["Better to reign in Hell, than serve in Heaven."], "who": "John Milton, Paradise Lost", "where": "Book I", "tr": "", "ask": "Satan says it is “better to reign in Hell, than serve in Heaven”. Is Milton on his side?"}, {"lines": ["no arts; no letters; no society; and, which is worst of all, continual fear and danger of violent death; and the life of man, solitary, poor, nasty, brutish, and short."], "who": "Thomas Hobbes, Leviathan", "where": "Chapter XIII", "tr": "", "ask": "Why does Hobbes think life without a government would be “solitary, poor, nasty, brutish, and short”?"}, {"lines": ["“I know also,” said Candide, “that we must cultivate our garden.”"], "who": "Voltaire, Candide", "where": "Chapter XXX", "tr": "The Modern Library", "ask": "What does Candide mean at the end when he says “we must cultivate our garden”?"}, {"lines": ["It is not from the benevolence of the butcher, the brewer, or the baker, that we expect our dinner, but from their regard to their own interest."], "who": "Adam Smith, The Wealth of Nations", "where": "Book I, Chapter II", "tr": "", "ask": "Adam Smith says we get our dinner from the butcher’s self-interest, not his benevolence. What follows from that?"}, {"lines": ["If men were angels, no government would be necessary. If angels were to govern men, neither external nor internal controls on government would be necessary."], "who": "Hamilton, Madison and Jay, The Federalist Papers", "where": "No. LI", "tr": "", "ask": "What does Federalist 51 mean by “if men were angels, no government would be necessary”?"}, {"lines": ["Over himself, over his own body and mind, the individual is sovereign."], "who": "John Stuart Mill, On Liberty", "where": "Chapter I", "tr": "", "ask": "Mill says the individual is sovereign over his own body and mind. Where does he draw the line?"}, {"lines": ["The history of all hitherto existing society is the history of class struggles."], "who": "Marx and Engels, The Communist Manifesto", "where": "Part I", "tr": "Samuel Moore", "ask": "What do Marx and Engels mean when they say all history is “the history of class struggles”?"}, {"lines": ["There is grandeur in this view of life … from so simple a beginning endless forms most beautiful and most wonderful have been, and are being evolved."], "who": "Charles Darwin, The Origin of Species", "where": "Chapter XV", "tr": "", "ask": "Why does Darwin find “grandeur” in evolution by natural selection?"}, {"lines": ["the growing good of the world is partly dependent on unhistoric acts; and that things are not so ill with you and me as they might have been, is half owing to the number who lived faithfully a hidden life, and rest in unvisited tombs."], "who": "George Eliot, Middlemarch", "where": "Finale", "tr": "", "ask": "What does the end of Middlemarch say about quiet lives like Dorothea’s?"}, {"lines": ["He who fights with monsters should be careful lest he thereby become a monster. And if thou gaze long into an abyss, the abyss will also gaze into thee."], "who": "Friedrich Nietzsche, Beyond Good and Evil", "where": "§146", "tr": "Helen Zimmern, L. A. Magnus", "ask": "What is Nietzsche warning about with monsters and the abyss?"}, {"lines": ["The great revelation had never come. The great revelation perhaps never did come. Instead there were little daily miracles, illuminations, matches struck unexpectedly in the dark"], "who": "Virginia Woolf, To the Lighthouse", "where": "Part III", "tr": "", "ask": "What are Lily Briscoe’s “little daily miracles” in To the Lighthouse?"}, {"lines": ["So we beat on, boats against the current, borne back ceaselessly into the past."], "who": "F. Scott Fitzgerald, The Great Gatsby", "where": "Chapter IX", "tr": "", "ask": "What does the last line of The Great Gatsby say about Gatsby’s dream?"}]</script>
+      <!-- passages:end -->
+<!-- books:start -->
+      <script type="application/json" id="books">[{"t":"The Iliad","a":"Homer","k":"poetry","u":"https://standardebooks.org/ebooks/homer/the-iliad/william-cullen-bryant"},{"t":"The Odyssey","a":"Homer","k":"poetry","u":"https://standardebooks.org/ebooks/homer/the-odyssey/william-cullen-bryant"},{"t":"Ajax","a":"Sophocles","k":"plays","u":"https://standardebooks.org/ebooks/sophocles/ajax/francis-storr"},{"t":"Antigone","a":"Sophocles","k":"plays","u":"https://standardebooks.org/ebooks/sophocles/antigone/francis-storr"},{"t":"Histories","a":"Herodotus","k":"ideas","u":"https://standardebooks.org/ebooks/herodotus/histories/g-c-macaulay"},{"t":"The Trachiniae","a":"Sophocles","k":"plays","u":"https://standardebooks.org/ebooks/sophocles/the-trachiniae/francis-storr"},{"t":"Oedipus Rex","a":"Sophocles","k":"plays","u":"https://standardebooks.org/ebooks/sophocles/oedipus-rex/francis-storr"},{"t":"The Birds","a":"Aristophanes","k":"plays","u":"https://standardebooks.org/ebooks/aristophanes/the-birds/the-athenian-society"},{"t":"Electra","a":"Sophocles","k":"plays","u":"https://standardebooks.org/ebooks/sophocles/electra/francis-storr"},{"t":"Philoctetes","a":"Sophocles","k":"plays","u":"https://standardebooks.org/ebooks/sophocles/philoctetes/francis-storr"},{"t":"Oedipus at Colonus","a":"Sophocles","k":"plays","u":"https://standardebooks.org/ebooks/sophocles/oedipus-at-colonus/francis-storr"},{"t":"History of the Peloponnesian War","a":"Thucydides","k":"ideas","u":"https://standardebooks.org/ebooks/thucydides/history-of-the-peloponnesian-war/richard-crawley"},{"t":"Dialogues","a":"Plato","k":"ideas","u":"https://standardebooks.org/ebooks/plato/dialogues/benjamin-jowett"},{"t":"Nicomachean Ethics","a":"Aristotle","k":"ideas","u":"https://standardebooks.org/ebooks/aristotle/nicomachean-ethics/f-h-peters"},{"t":"The Eclogues","a":"Virgil","k":"poetry","u":"https://standardebooks.org/ebooks/virgil/the-eclogues/john-dryden"},{"t":"The Georgics","a":"Virgil","k":"poetry","u":"https://standardebooks.org/ebooks/virgil/the-georgics/john-dryden"},{"t":"The Aeneid","a":"Virgil","k":"poetry","u":"https://standardebooks.org/ebooks/virgil/the-aeneid/john-dryden"},{"t":"Discourses","a":"Epictetus","k":"ideas","u":"https://standardebooks.org/ebooks/epictetus/discourses/george-long"},{"t":"Meditations","a":"Marcus Aurelius","k":"ideas","u":"https://standardebooks.org/ebooks/marcus-aurelius/meditations/george-long"},{"t":"The City of God","a":"Augustine of Hippo","k":"ideas","u":"https://standardebooks.org/ebooks/augustine-of-hippo/the-city-of-god/marcus-dods_george-wilson_j-j-smith"},{"t":"The Divine Comedy","a":"Dante Alighieri","k":"poetry","u":"https://standardebooks.org/ebooks/dante-alighieri/the-divine-comedy/henry-wadsworth-longfellow"},{"t":"The Canterbury Tales","a":"Geoffrey Chaucer","k":"poetry","u":"https://standardebooks.org/ebooks/geoffrey-chaucer/the-canterbury-tales"},{"t":"The Prince","a":"Niccolò Machiavelli","k":"ideas","u":"https://standardebooks.org/ebooks/niccolo-machiavelli/the-prince/w-k-marriott"},{"t":"The Two Gentlemen of Verona","a":"William Shakespeare","k":"plays","u":"https://standardebooks.org/ebooks/william-shakespeare/the-two-gentlemen-of-verona"},{"t":"Henry VI, Part II","a":"William Shakespeare","k":"plays","u":"https://standardebooks.org/ebooks/william-shakespeare/henry-vi-part-ii"},{"t":"Henry VI, Part III","a":"William Shakespeare","k":"plays","u":"https://standardebooks.org/ebooks/william-shakespeare/henry-vi-part-iii"},{"t":"The Taming of the Shrew","a":"William Shakespeare","k":"plays","u":"https://standardebooks.org/ebooks/william-shakespeare/the-taming-of-the-shrew"},{"t":"Henry VI, Part I","a":"William Shakespeare","k":"plays","u":"https://standardebooks.org/ebooks/william-shakespeare/henry-vi-part-i"},{"t":"Titus Andronicus","a":"William Shakespeare","k":"plays","u":"https://standardebooks.org/ebooks/william-shakespeare/titus-andronicus"},{"t":"Richard III","a":"William Shakespeare","k":"plays","u":"https://standardebooks.org/ebooks/william-shakespeare/richard-iii"},{"t":"The Comedy of Errors","a":"William Shakespeare","k":"plays","u":"https://standardebooks.org/ebooks/william-shakespeare/the-comedy-of-errors"},{"t":"A Midsummer Night’s Dream","a":"William Shakespeare","k":"plays","u":"https://standardebooks.org/ebooks/william-shakespeare/a-midsummer-nights-dream"},{"t":"Love’s Labour’s Lost","a":"William Shakespeare","k":"plays","u":"https://standardebooks.org/ebooks/william-shakespeare/loves-labours-lost"},{"t":"Richard II","a":"William Shakespeare","k":"plays","u":"https://standardebooks.org/ebooks/william-shakespeare/richard-ii"},{"t":"Romeo and Juliet","a":"William Shakespeare","k":"plays","u":"https://standardebooks.org/ebooks/william-shakespeare/romeo-and-juliet"},{"t":"King John","a":"William Shakespeare","k":"plays","u":"https://standardebooks.org/ebooks/william-shakespeare/king-john"},{"t":"Henry IV, Part I","a":"William Shakespeare","k":"plays","u":"https://standardebooks.org/ebooks/william-shakespeare/henry-iv-part-i"},{"t":"The Merchant of Venice","a":"William Shakespeare","k":"plays","u":"https://standardebooks.org/ebooks/william-shakespeare/the-merchant-of-venice"},{"t":"The Merry Wives of Windsor","a":"William Shakespeare","k":"plays","u":"https://standardebooks.org/ebooks/william-shakespeare/the-merry-wives-of-windsor"},{"t":"Henry IV, Part II","a":"William Shakespeare","k":"plays","u":"https://standardebooks.org/ebooks/william-shakespeare/henry-iv-part-ii"},{"t":"Much Ado About Nothing","a":"William Shakespeare","k":"plays","u":"https://standardebooks.org/ebooks/william-shakespeare/much-ado-about-nothing"},{"t":"As You Like It","a":"William Shakespeare","k":"plays","u":"https://standardebooks.org/ebooks/william-shakespeare/as-you-like-it"},{"t":"Henry V","a":"William Shakespeare","k":"plays","u":"https://standardebooks.org/ebooks/william-shakespeare/henry-v"},{"t":"Julius Caesar","a":"William Shakespeare","k":"plays","u":"https://standardebooks.org/ebooks/william-shakespeare/julius-caesar"},{"t":"Hamlet","a":"William Shakespeare","k":"plays","u":"https://standardebooks.org/ebooks/william-shakespeare/hamlet"},{"t":"Twelfth Night","a":"William Shakespeare","k":"plays","u":"https://standardebooks.org/ebooks/william-shakespeare/twelfth-night"},{"t":"Troilus and Cressida","a":"William Shakespeare","k":"plays","u":"https://standardebooks.org/ebooks/william-shakespeare/troilus-and-cressida"},{"t":"Measure for Measure","a":"William Shakespeare","k":"plays","u":"https://standardebooks.org/ebooks/william-shakespeare/measure-for-measure"},{"t":"Othello","a":"William Shakespeare","k":"plays","u":"https://standardebooks.org/ebooks/william-shakespeare/othello"},{"t":"All’s Well That Ends Well","a":"William Shakespeare","k":"plays","u":"https://standardebooks.org/ebooks/william-shakespeare/alls-well-that-ends-well"},{"t":"Don Quixote","a":"Miguel de Cervantes Saavedra","k":"novels","u":"https://standardebooks.org/ebooks/miguel-de-cervantes-saavedra/don-quixote/john-ormsby"},{"t":"Timon of Athens","a":"William Shakespeare","k":"plays","u":"https://standardebooks.org/ebooks/william-shakespeare/timon-of-athens"},{"t":"Antony and Cleopatra","a":"William Shakespeare","k":"plays","u":"https://standardebooks.org/ebooks/william-shakespeare/antony-and-cleopatra"},{"t":"King Lear","a":"William Shakespeare","k":"plays","u":"https://standardebooks.org/ebooks/william-shakespeare/king-lear"},{"t":"Macbeth","a":"William Shakespeare","k":"plays","u":"https://standardebooks.org/ebooks/william-shakespeare/macbeth"},{"t":"Pericles","a":"William Shakespeare","k":"plays","u":"https://standardebooks.org/ebooks/william-shakespeare/pericles"},{"t":"Coriolanus","a":"William Shakespeare","k":"plays","u":"https://standardebooks.org/ebooks/william-shakespeare/coriolanus"},{"t":"Poetry","a":"William Shakespeare","k":"poetry","u":"https://standardebooks.org/ebooks/william-shakespeare/poetry"},{"t":"Cymbeline","a":"William Shakespeare","k":"plays","u":"https://standardebooks.org/ebooks/william-shakespeare/cymbeline"},{"t":"The Winter’s Tale","a":"William Shakespeare","k":"plays","u":"https://standardebooks.org/ebooks/william-shakespeare/the-winters-tale"},{"t":"The Tempest","a":"William Shakespeare","k":"plays","u":"https://standardebooks.org/ebooks/william-shakespeare/the-tempest"},{"t":"Henry VIII","a":"William Shakespeare","k":"plays","u":"https://standardebooks.org/ebooks/william-shakespeare/henry-viii"},{"t":"Philosophical Works","a":"René Descartes","k":"ideas","u":"https://standardebooks.org/ebooks/rene-descartes/philosophical-works/john-veitch"},{"t":"Leviathan","a":"Thomas Hobbes","k":"ideas","u":"https://standardebooks.org/ebooks/thomas-hobbes/leviathan"},{"t":"Tartuffe","a":"Molière","k":"plays","u":"https://standardebooks.org/ebooks/moliere/tartuffe/curtis-hidden-page"},{"t":"Paradise Lost","a":"John Milton","k":"poetry","u":"https://standardebooks.org/ebooks/john-milton/paradise-lost"},{"t":"Two Treatises of Government","a":"John Locke","k":"ideas","u":"https://standardebooks.org/ebooks/john-locke/two-treatises-of-government"},{"t":"Gulliver’s Travels","a":"Jonathan Swift","k":"novels","u":"https://standardebooks.org/ebooks/jonathan-swift/gullivers-travels"},{"t":"An Enquiry Concerning Human Understanding","a":"David Hume","k":"ideas","u":"https://standardebooks.org/ebooks/david-hume/an-enquiry-concerning-human-understanding"},{"t":"The History of Tom Jones, a Foundling","a":"Henry Fielding","k":"novels","u":"https://standardebooks.org/ebooks/henry-fielding/the-history-of-tom-jones-a-foundling"},{"t":"Candide","a":"Voltaire","k":"novels","u":"https://standardebooks.org/ebooks/voltaire/candide/the-modern-library"},{"t":"The Life and Opinions of Tristram Shandy, Gentleman","a":"Laurence Sterne","k":"novels","u":"https://standardebooks.org/ebooks/laurence-sterne/the-life-and-opinions-of-tristram-shandy-gentleman"},{"t":"The History of the Decline and Fall of the Roman Empire","a":"Edward Gibbon","k":"ideas","u":"https://standardebooks.org/ebooks/edward-gibbon/the-history-of-the-decline-and-fall-of-the-roman-empire"},{"t":"The Wealth of Nations","a":"Adam Smith","k":"ideas","u":"https://standardebooks.org/ebooks/adam-smith/the-wealth-of-nations"},{"t":"The Federalist Papers","a":"Hamilton, Madison and Jay","k":"ideas","u":"https://standardebooks.org/ebooks/alexander-hamilton_john-jay_james-madison/the-federalist-papers"},{"t":"Emma","a":"Jane Austen","k":"novels","u":"https://standardebooks.org/ebooks/jane-austen/emma"},{"t":"The Communist Manifesto","a":"Marx and Engels","k":"ideas","u":"https://standardebooks.org/ebooks/karl-marx_friedrich-engels/the-communist-manifesto/samuel-moore"},{"t":"Moby Dick","a":"Herman Melville","k":"novels","u":"https://standardebooks.org/ebooks/herman-melville/moby-dick"},{"t":"Little Dorrit","a":"Charles Dickens","k":"novels","u":"https://standardebooks.org/ebooks/charles-dickens/little-dorrit"},{"t":"On Liberty","a":"John Stuart Mill","k":"ideas","u":"https://standardebooks.org/ebooks/john-stuart-mill/on-liberty"},{"t":"The Origin of Species","a":"Charles Darwin","k":"ideas","u":"https://standardebooks.org/ebooks/charles-darwin/the-origin-of-species"},{"t":"War and Peace","a":"Leo Tolstoy","k":"novels","u":"https://standardebooks.org/ebooks/leo-tolstoy/war-and-peace/louise-maude_aylmer-maude"},{"t":"Middlemarch","a":"George Eliot","k":"novels","u":"https://standardebooks.org/ebooks/george-eliot/middlemarch"},{"t":"A Doll’s House","a":"Henrik Ibsen","k":"plays","u":"https://standardebooks.org/ebooks/henrik-ibsen/a-dolls-house/r-farquharson-sharp"},{"t":"The Brothers Karamazov","a":"Fyodor Dostoevsky","k":"novels","u":"https://standardebooks.org/ebooks/fyodor-dostoevsky/the-brothers-karamazov/constance-garnett"},{"t":"The Adventures of Huckleberry Finn","a":"Mark Twain","k":"novels","u":"https://standardebooks.org/ebooks/mark-twain/the-adventures-of-huckleberry-finn"},{"t":"Beyond Good and Evil","a":"Friedrich Nietzsche","k":"ideas","u":"https://standardebooks.org/ebooks/friedrich-nietzsche/beyond-good-and-evil/helen-zimmern"},{"t":"Hedda Gabler","a":"Henrik Ibsen","k":"plays","u":"https://standardebooks.org/ebooks/henrik-ibsen/hedda-gabler/edmund-gosse_william-archer"},{"t":"Uncle Vanya","a":"Anton Chekhov","k":"plays","u":"https://standardebooks.org/ebooks/anton-chekhov/uncle-vanya/constance-garnett"},{"t":"Short Fiction","a":"Joseph Conrad","k":"novels","u":"https://standardebooks.org/ebooks/joseph-conrad/short-fiction"},{"t":"The Theory of the Leisure Class","a":"Thorstein Veblen","k":"ideas","u":"https://standardebooks.org/ebooks/thorstein-veblen/the-theory-of-the-leisure-class"},{"t":"Pragmatism","a":"William James","k":"ideas","u":"https://standardebooks.org/ebooks/william-james/pragmatism"},{"t":"In Search of Lost Time","a":"Marcel Proust","k":"novels","u":"https://standardebooks.org/ebooks/marcel-proust/in-search-of-lost-time/c-k-scott-moncrieff"},{"t":"A Portrait of the Artist as a Young Man","a":"James Joyce","k":"novels","u":"https://standardebooks.org/ebooks/james-joyce/a-portrait-of-the-artist-as-a-young-man"},{"t":"Six Characters in Search of an Author","a":"Luigi Pirandello","k":"plays","u":"https://standardebooks.org/ebooks/luigi-pirandello/six-characters-in-search-of-an-author/edward-storer"},{"t":"Saint Joan","a":"George Bernard Shaw","k":"plays","u":"https://standardebooks.org/ebooks/george-bernard-shaw/saint-joan"},{"t":"The Great Gatsby","a":"F. Scott Fitzgerald","k":"novels","u":"https://standardebooks.org/ebooks/f-scott-fitzgerald/the-great-gatsby"},{"t":"To the Lighthouse","a":"Virginia Woolf","k":"novels","u":"https://standardebooks.org/ebooks/virginia-woolf/to-the-lighthouse"}]</script>
+      <!-- books:end -->
 <script>
   const log = document.getElementById('log');
   const q = document.getElementById('q');
   const send = document.getElementById('send');
   let conversationId = null;
+
   // Tutor mode: "guide" (questions and passages, the default) or "answer" (a direct answer).
-  const HELP = { guide: 'Questions and passages to read, not the answer.', answer: 'A direct answer that cites the text.' };
+  const HELP = { guide: 'Questions and passages to read, not the answer', answer: 'A direct answer that cites the text' };
   let mode = 'guide';
   try { if (localStorage.getItem('gwb-mode') === 'answer') mode = 'answer'; } catch (e) {}
   function setMode(m) {
     mode = m;
-    document.querySelectorAll('.seg button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.mode === m)));
+    document.querySelectorAll('.ask-modes button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.mode === m)));
     document.getElementById('mode-help').textContent = HELP[m];
     q.placeholder = m === 'guide' ? 'Ask, or try your own answer…' : 'Ask a question about the books…';
     try { localStorage.setItem('gwb-mode', m); } catch (e) {}
   }
-  document.querySelectorAll('.seg button').forEach(b => b.addEventListener('click', () => { setMode(b.dataset.mode); q.focus(); }));
+  document.querySelectorAll('.ask-modes button').forEach(b => b.addEventListener('click', () => { setMode(b.dataset.mode); q.focus(); }));
   setMode(mode);
   try { conversationId = sessionStorage.getItem('gb-conversation'); } catch (e) {}
 
-  function add(kind, text, sources) {
-    const intro = document.getElementById('intro');
-    if (intro) intro.remove();
-    const box = document.createElement('div');
-    box.className = 'msg ' + kind;
-    const who = document.createElement('div');
-    who.className = 'who';
-    who.textContent = kind === 'you' ? 'You' : kind === 'tutor' ? 'Tutor' : 'Notice';
-    box.appendChild(who);
-    // Light Markdown: blank lines make paragraphs, "- " or "1. " lines make lists, **bold** is kept as plain text.
-    for (const block of text.replace(/\*\*/g, '').split(/\n{2,}/)) {
-      let list = null, para = null;
+  // Books, for turning the file names the tutor cites into titles with a coloured spine.
+  let BOOKS = [];
+  try { BOOKS = JSON.parse(document.getElementById('books').textContent); } catch (e) {}
+  const norm = s => (s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+  function findBook(name) {
+    const parts = name.replace(/\s*-\s*part\s+\d+\s+of\s+\d+\s*$/i, '').split(' - ');
+    const title = norm(parts.length > 1 ? parts.slice(1).join(' ') : parts[0]), who = norm(parts.length > 1 ? parts[0] : '');
+    const same = BOOKS.filter(b => norm(b.t) === title);
+    return same.find(b => who && (norm(b.a).includes(who) || who.includes(norm(b.a).split(' ').pop()))) || (same.length === 1 ? same[0] : null);
+  }
+
+  // Light Markdown: paragraphs, "- " and "1. " lists, "> " quotes, **bold** and *italics*. Built with text nodes only.
+  function inline(el, text) {
+    for (const bit of text.split(/(\*\*[^*]+\*\*|\*[^*\s][^*]*\*)/)) {
+      if (!bit) continue;
+      if (/^\*\*.+\*\*$/.test(bit)) { const s = document.createElement('strong'); s.textContent = bit.slice(2, -2); el.appendChild(s); }
+      else if (/^\*.+\*$/.test(bit)) { const i = document.createElement('em'); i.textContent = bit.slice(1, -1); el.appendChild(i); }
+      else el.appendChild(document.createTextNode(bit));
+    }
+  }
+  function render(box, text) {
+    for (const block of text.split(/\n{2,}/)) {
+      let list = null, para = null, quote = null;
       for (const raw of block.split('\n')) {
         const line = raw.trim();
         if (!line) continue;
-        const item = line.match(/^(?:[-*•]|\d+[.)])\s+(.*)$/);
-        if (item) {
+        const item = line.match(/^(?:[-*•]|\d+[.)])\s+(.*)$/), qt = line.match(/^>\s?(.*)$/), head = line.match(/^#{1,6}\s+(.*)$/);
+        if (qt) {
+          if (!quote) { quote = document.createElement('blockquote'); box.appendChild(quote); } else quote.appendChild(document.createTextNode(' '));
+          inline(quote, qt[1]); list = para = null;
+        } else if (item) {
           if (!list) { list = document.createElement(/^\d/.test(line) ? 'ol' : 'ul'); box.appendChild(list); }
-          const li = document.createElement('li'); li.textContent = item[1]; list.appendChild(li);
-          para = null;
+          const li = document.createElement('li'); inline(li, item[1]); list.appendChild(li); para = quote = null;
         } else {
-          list = null;
-          if (!para) { para = document.createElement('p'); box.appendChild(para); }
-          else para.appendChild(document.createTextNode(' '));
-          para.appendChild(document.createTextNode(line));
+          list = quote = null;
+          if (head) { const p = document.createElement('p'); const s = document.createElement('strong'); s.textContent = head[1].replace(/\*/g, ''); p.appendChild(s); box.appendChild(p); para = null; continue; }
+          if (!para) { para = document.createElement('p'); box.appendChild(para); } else para.appendChild(document.createTextNode(' '));
+          inline(para, line);
         }
       }
     }
+  }
+
+  function add(kind, text, sources, usedMode) {
+    const intro = document.getElementById('intro');
+    if (intro) intro.remove();
+    const turn = document.createElement('div');
+    turn.className = 'turn ' + kind;
+    const who = document.createElement('div');
+    who.className = 'who';
+    who.textContent = kind === 'you' ? 'You' : kind === 'error' ? 'Note' : 'Tutor';
+    if (kind === 'tutor' && usedMode) { const s = document.createElement('small'); s.textContent = usedMode === 'guide' ? 'guiding' : 'answering'; who.appendChild(s); }
+    if (kind === 'error') turn.className = 'turn notice';
+    const said = document.createElement('div');
+    said.className = 'said';
+    render(said, text);
     if (sources && sources.length) {
-      const s = document.createElement('div');
-      s.className = 'sources';
-      s.textContent = 'Sources searched';
+      const seen = new Map(), loose = [];
+      for (const name of sources) { const b = findBook(name); if (b) seen.set(b.u, b); else if (!loose.includes(name)) loose.push(name); }
+      const box = document.createElement('div'); box.className = 'sources';
+      const lab = document.createElement('p'); lab.textContent = 'Passages came from'; box.appendChild(lab);
       const ul = document.createElement('ul');
-      for (const name of sources) {
+      for (const b of seen.values()) {
         const li = document.createElement('li');
-        li.textContent = name;
-        ul.appendChild(li);
+        const m = document.createElement('span'); m.className = 'mini'; m.setAttribute('data-k', b.k); m.setAttribute('aria-hidden', 'true');
+        const a = document.createElement('a'); a.href = b.u; a.rel = 'noopener'; a.textContent = b.t; a.title = 'Read ' + b.t + ' free at Standard Ebooks';
+        const by = document.createElement('span'); by.className = 'by'; by.textContent = b.a;
+        li.append(m, a, by); ul.appendChild(li);
       }
-      s.appendChild(ul);
-      box.appendChild(s);
+      for (const name of loose) { const li = document.createElement('li'); const m = document.createElement('span'); m.className = 'mini'; li.append(m, document.createTextNode(name)); ul.appendChild(li); }
+      box.appendChild(ul); said.appendChild(box);
     }
-    log.appendChild(box);
-    box.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    return box;
+    turn.append(who, said);
+    log.appendChild(turn);
+    turn.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    return turn;
+  }
+
+  function waiting() {
+    const intro = document.getElementById('intro');
+    if (intro) intro.remove();
+    const turn = document.createElement('div');
+    turn.className = 'turn tutor waiting';
+    turn.innerHTML = '<div class="who">Tutor</div><div class="said"><span class="reading" aria-hidden="true"><i></i><i></i><i></i></span></div>';
+    turn.querySelector('.said').appendChild(document.createTextNode(mode === 'guide' ? 'Finding passages for you…' : 'Reading the books…'));
+    log.appendChild(turn);
+    turn.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    return turn;
   }
 
   async function ask(text) {
@@ -194,21 +301,22 @@
     q.value = '';
     fitBox();
     send.disabled = true;
-    const waiting = add('tutor', mode === 'guide' ? 'Finding passages for you…' : 'Reading the books…');
+    const usedMode = mode;
+    const wait = waiting();
     try {
       const r = await fetch('/api/chat', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ message: text, conversation_id: conversationId, mode: mode })
+        body: JSON.stringify({ message: text, conversation_id: conversationId, mode: usedMode })
       });
       const data = await r.json().catch(() => ({}));
-      waiting.remove();
+      wait.remove();
       if (!r.ok) { add('error', data.error || 'Something went wrong. Please try again.'); return; }
       conversationId = data.conversation_id;
       try { sessionStorage.setItem('gb-conversation', conversationId); } catch (e) {}
-      add('tutor', data.reply || '(no answer)', data.sources);
+      add('tutor', data.reply || '(no answer)', data.sources, usedMode);
     } catch (e) {
-      waiting.remove();
+      wait.remove();
       add('error', 'Could not reach the tutor. Check your connection and try again.');
     } finally {
       send.disabled = false;
@@ -218,18 +326,49 @@
 
   document.getElementById('ask').addEventListener('submit', e => { e.preventDefault(); ask(q.value); });
   q.addEventListener('keydown', e => {
-    if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); ask(q.value); }
+    if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); ask(q.value); }
   });
-  // The box grows with the text up to 160px, then scrolls, and shrinks back when text is removed or sent.
+  // The box grows with the text up to 170px, then scrolls, and shrinks back when text is removed or sent.
   function fitBox() {
     q.style.height = 'auto';
     const need = q.scrollHeight + 2;   // + the 1px border top and bottom
-    const h = need <= 50 ? 48 : Math.min(need, 160);
+    const h = need <= 52 ? 50 : Math.min(need, 170);
     q.style.height = h + 'px';
-    q.style.overflowY = q.scrollHeight + 2 > 160 ? 'auto' : 'hidden';
+    q.style.overflowY = q.scrollHeight + 2 > 170 ? 'auto' : 'hidden';
   }
   q.addEventListener('input', fitBox);
-  // A question passed from the home page (?q=...) is placed in the box, ready to send.
+
+  // Starting points: the big questions, and a passage (a random one, with "Another").
+  document.querySelectorAll('.bigq-list button').forEach(b => b.addEventListener('click', () => ask(b.dataset.q)));
+  let PASSAGES = [];
+  try { PASSAGES = JSON.parse(document.getElementById('passages').textContent); } catch (e) {}
+  const fig = document.querySelector('.passage figure'), next = document.getElementById('passage-next');
+  function showPassage(i) {
+    const p = PASSAGES[i], bq = fig.querySelector('blockquote'), n = p.lines.join(' ').length;
+    bq.textContent = '';
+    bq.className = (p.lines.length > 1 ? 'verse' : '') + (n > 150 ? ' long' : n < 70 ? ' short' : '');
+    p.lines.forEach((l, k) => { if (k) bq.appendChild(document.createElement('br')); bq.appendChild(document.createTextNode(!k && /^[a-z]/.test(l) ? '…' + l : l)); });
+    fig.querySelector('.p-who').textContent = p.who;
+    fig.querySelector('.p-where').textContent = p.where;
+    fig.querySelector('.p-tr').textContent = p.tr ? 'tr. ' + p.tr : '';
+    fig.querySelector('.p-ask').dataset.q = p.ask;
+  }
+  if (fig && PASSAGES.length) {
+    let cur = Math.floor(Math.random() * PASSAGES.length);
+    showPassage(cur);
+    if (PASSAGES.length > 1) {
+      next.hidden = false;
+      next.addEventListener('click', () => {
+        const n = Math.floor(Math.random() * (PASSAGES.length - 1));
+        cur = n >= cur ? n + 1 : n;
+        fig.classList.remove('fade'); void fig.offsetWidth; fig.classList.add('fade');
+        showPassage(cur);
+      });
+    }
+    fig.querySelector('.p-ask').addEventListener('click', e => { e.preventDefault(); ask(e.currentTarget.dataset.q || PASSAGES[cur].ask); });
+  }
+
+  // A question passed from another page (?q=...) is placed in the box, ready to send.
   // ?mode=guide|answer picks the mode, and ?send=1 sends the question straight away.
   // The address is then cleaned, so reloading the page does not ask the question again.
   try {
@@ -242,7 +381,7 @@
       else q.focus();
     }
   } catch (e) {}
-  document.querySelectorAll('.chip').forEach(c => c.addEventListener('click', () => ask(c.dataset.q)));
+
   document.getElementById('reset').addEventListener('click', () => {
     conversationId = null;
     try { sessionStorage.removeItem('gb-conversation'); } catch (e) {}

@@ -1,4 +1,4 @@
-"""Fill the generated parts of the home page (frontend/index.html).
+"""Fill the generated parts of the home page (frontend/index.html) and the tutor page (frontend/tutor/index.html).
 
     python3 tools/build_home.py
 
@@ -6,7 +6,8 @@ It rewrites only what sits between these markers, so the rest of the page can be
 
   <!-- passage:start --> ... <!-- passage:end -->    the passage shown before JavaScript picks a random one
   <!-- passages:start --> ... <!-- passages:end -->  every passage, as JSON for the "Another" button
-  <!-- shelf:start --> ... <!-- shelf:end -->        the shelf of 98 spines
+  <!-- shelf:start --> ... <!-- shelf:end -->        the shelf of 98 spines (home page only)
+  <!-- books:start --> ... <!-- books:end -->        titles, authors and links, so the tutor page can name the books it cites
 
 Passages come from tools/passages.json. Check new ones against the corpus with tools/check_passages.py.
 Books come from tools/books.json ("words" sets the thickness of each spine).
@@ -21,6 +22,7 @@ from urllib.parse import quote
 
 ROOT = Path(__file__).resolve().parent.parent
 PAGE = ROOT / "frontend" / "index.html"
+TUTOR = ROOT / "frontend" / "tutor" / "index.html"
 BOOKS = json.loads((ROOT / "tools" / "books.json").read_text(encoding="utf-8"))
 BY_ID = {b["id"]: b for b in BOOKS}
 PASSAGES = json.loads((ROOT / "tools" / "passages.json").read_text(encoding="utf-8"))
@@ -56,7 +58,7 @@ def passage_html(d):
     return f'''<figure data-i="0">
         <blockquote class="{cls.strip()}">{lines}</blockquote>
         <figcaption><span class="p-who">{e(d["who"])}</span> <span class="p-where">{e(d["where"])}</span> <span class="p-tr">{tr}</span></figcaption>
-        <a class="p-ask" href="/tutor/?send=1&amp;q={quote(d["ask"], safe="")}">Talk about this passage <span aria-hidden="true">→</span></a>
+        <a class="p-ask" href="/tutor/?send=1&amp;q={quote(d["ask"], safe="")}" data-q="{e(d["ask"])}">Talk about this passage <span aria-hidden="true">→</span></a>
       </figure>'''
 
 
@@ -97,15 +99,24 @@ def fill(page, name, content):
     return pat.sub(lambda m: m.group(1) + "\n      " + content + "\n      " + m.group(3), page, count=1)
 
 
+def books_json():
+    rows = [{"t": b["title"], "a": short_author(b["authors"]), "k": KIND[b["form"]], "u": b["url"]} for b in BOOKS]
+    return json.dumps(rows, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+
+
 def main():
     data = [passage_data(p) for p in PASSAGES]
-    page = PAGE.read_text(encoding="utf-8")
-    page = fill(page, "passage", passage_html(data[0]))
     js = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
-    page = fill(page, "passages", f'<script type="application/json" id="passages">{js}</script>')
-    page = fill(page, "shelf", shelf_html())
-    PAGE.write_text(page, encoding="utf-8")
-    print(f"Home page: {len(data)} passages, {len(BOOKS)} books on the shelf")
+    for path in (PAGE, TUTOR):
+        page = path.read_text(encoding="utf-8")
+        page = fill(page, "passage", passage_html(data[0]))
+        page = fill(page, "passages", f'<script type="application/json" id="passages">{js}</script>')
+        if path == PAGE:
+            page = fill(page, "shelf", shelf_html())
+        else:
+            page = fill(page, "books", f'<script type="application/json" id="books">{books_json()}</script>')
+        path.write_text(page, encoding="utf-8")
+    print(f"Home and tutor pages: {len(data)} passages, {len(BOOKS)} books")
 
 
 if __name__ == "__main__":
