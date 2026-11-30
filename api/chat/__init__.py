@@ -4,7 +4,7 @@ The browser never sees any Azure credentials. This function signs in to Foundry
 with the app registration whose details are stored as environment variables
 in the Static Web App (AZURE_TENANT_ID, AZURE_CLIENT_ID, AZURE_CLIENT_SECRET).
 
-Request:  {"message": "...", "conversation_id": "..." or null}
+Request:  {"message": "...", "conversation_id": "..." or null, "mode": "guide" or "answer"}
 Response: {"reply": "...", "sources": ["Plato - Dialogues - part 2 of 3", ...], "conversation_id": "..."}
 """
 import json
@@ -21,6 +21,18 @@ AGENT_NAME = os.environ.get("FOUNDRY_AGENT_NAME", "")
 MAX_MESSAGE_CHARS = 1500
 MAX_PER_MINUTE = int(os.environ.get("MAX_MESSAGES_PER_MINUTE", "6"))     # per visitor
 MAX_PER_DAY = int(os.environ.get("MAX_MESSAGES_PER_DAY", "60"))         # per visitor
+
+# "Guide me" mode: the tutor teaches by asking rather than telling. The note travels with
+# each message, so a visitor can switch modes in the middle of a conversation.
+GUIDE_NOTE = (
+    "[Tutor mode: GUIDE. Do not give me the answer, and do not summarise the author's position for me. "
+    "Instead: (1) ask me two or three short questions that help me think it through myself; "
+    "(2) point me to one to three specific passages to read, naming the work and the book, chapter or section, "
+    "and quote at most one short line; "
+    "(3) if my message is my own attempt at an answer, say briefly what holds up and what the text complicates, "
+    "then ask a follow-up question. Keep it under 160 words. Search the texts as usual.]\n\n"
+)
+ANSWER_NOTE = "[Tutor mode: ANSWER. Answer my question directly, grounded in the texts, citing the works.]\n\n"
 
 _client = None
 _recent = defaultdict(deque)   # visitor -> times of recent messages (per server instance)
@@ -76,6 +88,7 @@ def main(req: func.HttpRequest) -> func.HttpResponse:
 
     message = str(data.get("message") or "").strip()
     conversation_id = data.get("conversation_id") or None
+    mode = "answer" if data.get("mode") == "answer" else "guide"
     if not message:
         return _reply(400, {"error": "Please type a question."})
     if len(message) > MAX_MESSAGE_CHARS:
@@ -89,7 +102,8 @@ def main(req: func.HttpRequest) -> func.HttpResponse:
         client = _openai()
         if not conversation_id:
             conversation_id = client.conversations.create().id
-        response = client.responses.create(conversation=conversation_id, input=message)
+        response = client.responses.create(
+            conversation=conversation_id, input=(GUIDE_NOTE if mode == "guide" else ANSWER_NOTE) + message)
     except Exception as e:   # keep Azure details out of the visitor's view
         logging.exception("Agent call failed")
         text = str(e).lower()
