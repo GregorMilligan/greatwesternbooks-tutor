@@ -100,7 +100,7 @@ def fill(page, name, content):
 
 
 def books_json():
-    rows = [{"t": b["title"], "a": short_author(b["authors"]), "k": KIND[b["form"]], "u": b["url"]} for b in BOOKS]
+    rows = [{"t": b["title"], "a": short_author(b["authors"]), "k": KIND[b["form"]], "u": b["url"], "w": b.get("words", 20000)} for b in BOOKS]
     return json.dumps(rows, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
 
 
