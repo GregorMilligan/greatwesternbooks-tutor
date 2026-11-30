@@ -68,7 +68,7 @@
   <a class="brand" href="/">Great Western Books</a>
   <nav class="nav" aria-label="Main">
     <a href="/tutor/" aria-current="page">Tutor</a>
-    <a href="/#books">Books</a>
+    <a href="/books/">Books</a>
     <a href="/conversations/">Conversations</a>
     <a href="/timeline/">Timeline</a>
     <a href="/about/">About</a>
@@ -230,9 +230,17 @@
   }
   q.addEventListener('input', fitBox);
   // A question passed from the home page (?q=...) is placed in the box, ready to send.
+  // ?mode=guide|answer picks the mode, and ?send=1 sends the question straight away.
+  // The address is then cleaned, so reloading the page does not ask the question again.
   try {
-    const pre = new URLSearchParams(location.search).get('q');
-    if (pre) { q.value = pre.slice(0, 1500); q.dispatchEvent(new Event('input')); q.focus(); }
+    const params = new URLSearchParams(location.search);
+    const pre = params.get('q'), m = params.get('mode');
+    if (m === 'guide' || m === 'answer') setMode(m);
+    if (pre && pre.trim()) {
+      q.value = pre.slice(0, 1500); q.dispatchEvent(new Event('input'));
+      if (params.get('send') === '1') { history.replaceState(null, '', location.pathname); ask(q.value); }
+      else q.focus();
+    }
   } catch (e) {}
   document.querySelectorAll('.chip').forEach(c => c.addEventListener('click', () => ask(c.dataset.q)));
   document.getElementById('reset').addEventListener('click', () => {
