@@ -1,0 +1,982 @@
+[
+ {
+  "id": "homer__the-iliad__william-cullen-bryant",
+  "title": "The Iliad",
+  "authors": "Homer",
+  "translators": "William Cullen Bryant",
+  "url": "https://standardebooks.org/ebooks/homer/the-iliad/william-cullen-bryant",
+  "year": -750,
+  "when": "c. 750 BC",
+  "form": "poetry"
+ },
+ {
+  "id": "homer__the-odyssey__william-cullen-bryant",
+  "title": "The Odyssey",
+  "authors": "Homer",
+  "translators": "William Cullen Bryant",
+  "url": "https://standardebooks.org/ebooks/homer/the-odyssey/william-cullen-bryant",
+  "year": -725,
+  "when": "c. 725 BC",
+  "form": "poetry"
+ },
+ {
+  "id": "sophocles__ajax__francis-storr",
+  "title": "Ajax",
+  "authors": "Sophocles",
+  "translators": "Francis Storr",
+  "url": "https://standardebooks.org/ebooks/sophocles/ajax/francis-storr",
+  "year": -442,
+  "when": "c. 440s BC",
+  "form": "drama"
+ },
+ {
+  "id": "sophocles__antigone__francis-storr",
+  "title": "Antigone",
+  "authors": "Sophocles",
+  "translators": "Francis Storr",
+  "url": "https://standardebooks.org/ebooks/sophocles/antigone/francis-storr",
+  "year": -441,
+  "when": "c. 441 BC",
+  "form": "drama"
+ },
+ {
+  "id": "herodotus__histories__g-c-macaulay",
+  "title": "Histories",
+  "authors": "Herodotus",
+  "translators": "G. C. Macaulay",
+  "url": "https://standardebooks.org/ebooks/herodotus/histories/g-c-macaulay",
+  "year": -430,
+  "when": "c. 430 BC",
+  "form": "history"
+ },
+ {
+  "id": "sophocles__the-trachiniae__francis-storr",
+  "title": "The Trachiniae",
+  "authors": "Sophocles",
+  "translators": "Francis Storr",
+  "url": "https://standardebooks.org/ebooks/sophocles/the-trachiniae/francis-storr",
+  "year": -430,
+  "when": "c. 430 BC",
+  "form": "drama"
+ },
+ {
+  "id": "sophocles__oedipus-rex__francis-storr",
+  "title": "Oedipus Rex",
+  "authors": "Sophocles",
+  "translators": "Francis Storr",
+  "url": "https://standardebooks.org/ebooks/sophocles/oedipus-rex/francis-storr",
+  "year": -429,
+  "when": "c. 429 BC",
+  "form": "drama"
+ },
+ {
+  "id": "aristophanes__the-birds__the-athenian-society",
+  "title": "The Birds",
+  "authors": "Aristophanes",
+  "translators": "The Athenian Society",
+  "url": "https://standardebooks.org/ebooks/aristophanes/the-birds/the-athenian-society",
+  "year": -414,
+  "when": "414 BC",
+  "form": "drama"
+ },
+ {
+  "id": "sophocles__electra__francis-storr",
+  "title": "Electra",
+  "authors": "Sophocles",
+  "translators": "Francis Storr",
+  "url": "https://standardebooks.org/ebooks/sophocles/electra/francis-storr",
+  "year": -413,
+  "when": "c. 413 BC",
+  "form": "drama"
+ },
+ {
+  "id": "sophocles__philoctetes__francis-storr",
+  "title": "Philoctetes",
+  "authors": "Sophocles",
+  "translators": "Francis Storr",
+  "url": "https://standardebooks.org/ebooks/sophocles/philoctetes/francis-storr",
+  "year": -409,
+  "when": "409 BC",
+  "form": "drama"
+ },
+ {
+  "id": "sophocles__oedipus-at-colonus__francis-storr",
+  "title": "Oedipus at Colonus",
+  "authors": "Sophocles",
+  "translators": "Francis Storr",
+  "url": "https://standardebooks.org/ebooks/sophocles/oedipus-at-colonus/francis-storr",
+  "year": -401,
+  "when": "401 BC (staged after his death)",
+  "form": "drama"
+ },
+ {
+  "id": "thucydides__history-of-the-peloponnesian-war__richard-crawley",
+  "title": "History of the Peloponnesian War",
+  "authors": "Thucydides",
+  "translators": "Richard Crawley",
+  "url": "https://standardebooks.org/ebooks/thucydides/history-of-the-peloponnesian-war/richard-crawley",
+  "year": -400,
+  "when": "c. 400 BC",
+  "form": "history"
+ },
+ {
+  "id": "plato__dialogues__benjamin-jowett",
+  "title": "Dialogues",
+  "authors": "Plato",
+  "translators": "Benjamin Jowett",
+  "url": "https://standardebooks.org/ebooks/plato/dialogues/benjamin-jowett",
+  "year": -380,
+  "when": "c. 399–347 BC",
+  "form": "philosophy"
+ },
+ {
+  "id": "aristotle__nicomachean-ethics__f-h-peters",
+  "title": "Nicomachean Ethics",
+  "authors": "Aristotle",
+  "translators": "F. H. Peters",
+  "url": "https://standardebooks.org/ebooks/aristotle/nicomachean-ethics/f-h-peters",
+  "year": -340,
+  "when": "c. 340 BC",
+  "form": "philosophy"
+ },
+ {
+  "id": "virgil__the-eclogues__john-dryden",
+  "title": "The Eclogues",
+  "authors": "Virgil",
+  "translators": "John Dryden",
+  "url": "https://standardebooks.org/ebooks/virgil/the-eclogues/john-dryden",
+  "year": -38,
+  "when": "c. 38 BC",
+  "form": "poetry"
+ },
+ {
+  "id": "virgil__the-georgics__john-dryden",
+  "title": "The Georgics",
+  "authors": "Virgil",
+  "translators": "John Dryden",
+  "url": "https://standardebooks.org/ebooks/virgil/the-georgics/john-dryden",
+  "year": -29,
+  "when": "29 BC",
+  "form": "poetry"
+ },
+ {
+  "id": "virgil__the-aeneid__john-dryden",
+  "title": "The Aeneid",
+  "authors": "Virgil",
+  "translators": "John Dryden",
+  "url": "https://standardebooks.org/ebooks/virgil/the-aeneid/john-dryden",
+  "year": -19,
+  "when": "19 BC",
+  "form": "poetry"
+ },
+ {
+  "id": "epictetus__discourses__george-long",
+  "title": "Discourses",
+  "authors": "Epictetus",
+  "translators": "George Long",
+  "url": "https://standardebooks.org/ebooks/epictetus/discourses/george-long",
+  "year": 108,
+  "when": "c. AD 108",
+  "form": "philosophy"
+ },
+ {
+  "id": "marcus-aurelius__meditations__george-long",
+  "title": "Meditations",
+  "authors": "Marcus Aurelius",
+  "translators": "George Long",
+  "url": "https://standardebooks.org/ebooks/marcus-aurelius/meditations/george-long",
+  "year": 175,
+  "when": "c. AD 170–180",
+  "form": "philosophy"
+ },
+ {
+  "id": "augustine-of-hippo__the-city-of-god__marcus-dods_george-wilson_j-j-smith",
+  "title": "The City of God",
+  "authors": "Augustine of Hippo",
+  "translators": "Marcus Dods, George Wilson, J. J. Smith",
+  "url": "https://standardebooks.org/ebooks/augustine-of-hippo/the-city-of-god/marcus-dods_george-wilson_j-j-smith",
+  "year": 426,
+  "when": "AD 413–426",
+  "form": "philosophy"
+ },
+ {
+  "id": "dante-alighieri__the-divine-comedy__henry-wadsworth-longfellow",
+  "title": "The Divine Comedy",
+  "authors": "Dante Alighieri",
+  "translators": "Henry Wadsworth Longfellow",
+  "url": "https://standardebooks.org/ebooks/dante-alighieri/the-divine-comedy/henry-wadsworth-longfellow",
+  "year": 1320,
+  "when": "c. 1308–1320",
+  "form": "poetry"
+ },
+ {
+  "id": "geoffrey-chaucer__the-canterbury-tales",
+  "title": "The Canterbury Tales",
+  "authors": "Geoffrey Chaucer",
+  "translators": "",
+  "url": "https://standardebooks.org/ebooks/geoffrey-chaucer/the-canterbury-tales",
+  "year": 1400,
+  "when": "c. 1387–1400",
+  "form": "poetry"
+ },
+ {
+  "id": "niccolo-machiavelli__the-prince__w-k-marriott",
+  "title": "The Prince",
+  "authors": "Niccolò Machiavelli",
+  "translators": "W. K. Marriott",
+  "url": "https://standardebooks.org/ebooks/niccolo-machiavelli/the-prince/w-k-marriott",
+  "year": 1513,
+  "when": "written 1513, published 1532",
+  "form": "politics"
+ },
+ {
+  "id": "william-shakespeare__the-two-gentlemen-of-verona",
+  "title": "The Two Gentlemen of Verona",
+  "authors": "William Shakespeare",
+  "translators": "",
+  "url": "https://standardebooks.org/ebooks/william-shakespeare/the-two-gentlemen-of-verona",
+  "year": 1590,
+  "when": "c. 1590",
+  "form": "drama"
+ },
+ {
+  "id": "william-shakespeare__henry-vi-part-ii",
+  "title": "Henry VI, Part II",
+  "authors": "William Shakespeare",
+  "translators": "",
+  "url": "https://standardebooks.org/ebooks/william-shakespeare/henry-vi-part-ii",
+  "year": 1591,
+  "when": "c. 1591",
+  "form": "drama"
+ },
+ {
+  "id": "william-shakespeare__henry-vi-part-iii",
+  "title": "Henry VI, Part III",
+  "authors": "William Shakespeare",
+  "translators": "",
+  "url": "https://standardebooks.org/ebooks/william-shakespeare/henry-vi-part-iii",
+  "year": 1591,
+  "when": "c. 1591",
+  "form": "drama"
+ },
+ {
+  "id": "william-shakespeare__the-taming-of-the-shrew",
+  "title": "The Taming of the Shrew",
+  "authors": "William Shakespeare",
+  "translators": "",
+  "url": "https://standardebooks.org/ebooks/william-shakespeare/the-taming-of-the-shrew",
+  "year": 1591,
+  "when": "c. 1591",
+  "form": "drama"
+ },
+ {
+  "id": "william-shakespeare__henry-vi-part-i",
+  "title": "Henry VI, Part I",
+  "authors": "William Shakespeare",
+  "translators": "",
+  "url": "https://standardebooks.org/ebooks/william-shakespeare/henry-vi-part-i",
+  "year": 1592,
+  "when": "c. 1592",
+  "form": "drama"
+ },
+ {
+  "id": "william-shakespeare__titus-andronicus",
+  "title": "Titus Andronicus",
+  "authors": "William Shakespeare",
+  "translators": "",
+  "url": "https://standardebooks.org/ebooks/william-shakespeare/titus-andronicus",
+  "year": 1592,
+  "when": "c. 1592",
+  "form": "drama"
+ },
+ {
+  "id": "william-shakespeare__richard-iii",
+  "title": "Richard III",
+  "authors": "William Shakespeare",
+  "translators": "",
+  "url": "https://standardebooks.org/ebooks/william-shakespeare/richard-iii",
+  "year": 1593,
+  "when": "c. 1593",
+  "form": "drama"
+ },
+ {
+  "id": "william-shakespeare__the-comedy-of-errors",
+  "title": "The Comedy of Errors",
+  "authors": "William Shakespeare",
+  "translators": "",
+  "url": "https://standardebooks.org/ebooks/william-shakespeare/the-comedy-of-errors",
+  "year": 1594,
+  "when": "c. 1594",
+  "form": "drama"
+ },
+ {
+  "id": "william-shakespeare__a-midsummer-nights-dream",
+  "title": "A Midsummer Night’s Dream",
+  "authors": "William Shakespeare",
+  "translators": "",
+  "url": "https://standardebooks.org/ebooks/william-shakespeare/a-midsummer-nights-dream",
+  "year": 1595,
+  "when": "c. 1595",
+  "form": "drama"
+ },
+ {
+  "id": "william-shakespeare__loves-labours-lost",
+  "title": "Love’s Labour’s Lost",
+  "authors": "William Shakespeare",
+  "translators": "",
+  "url": "https://standardebooks.org/ebooks/william-shakespeare/loves-labours-lost",
+  "year": 1595,
+  "when": "c. 1595",
+  "form": "drama"
+ },
+ {
+  "id": "william-shakespeare__richard-ii",
+  "title": "Richard II",
+  "authors": "William Shakespeare",
+  "translators": "",
+  "url": "https://standardebooks.org/ebooks/william-shakespeare/richard-ii",
+  "year": 1595,
+  "when": "c. 1595",
+  "form": "drama"
+ },
+ {
+  "id": "william-shakespeare__romeo-and-juliet",
+  "title": "Romeo and Juliet",
+  "authors": "William Shakespeare",
+  "translators": "",
+  "url": "https://standardebooks.org/ebooks/william-shakespeare/romeo-and-juliet",
+  "year": 1595,
+  "when": "c. 1595",
+  "form": "drama"
+ },
+ {
+  "id": "william-shakespeare__king-john",
+  "title": "King John",
+  "authors": "William Shakespeare",
+  "translators": "",
+  "url": "https://standardebooks.org/ebooks/william-shakespeare/king-john",
+  "year": 1596,
+  "when": "c. 1596",
+  "form": "drama"
+ },
+ {
+  "id": "william-shakespeare__henry-iv-part-i",
+  "title": "Henry IV, Part I",
+  "authors": "William Shakespeare",
+  "translators": "",
+  "url": "https://standardebooks.org/ebooks/william-shakespeare/henry-iv-part-i",
+  "year": 1597,
+  "when": "c. 1597",
+  "form": "drama"
+ },
+ {
+  "id": "william-shakespeare__the-merchant-of-venice",
+  "title": "The Merchant of Venice",
+  "authors": "William Shakespeare",
+  "translators": "",
+  "url": "https://standardebooks.org/ebooks/william-shakespeare/the-merchant-of-venice",
+  "year": 1597,
+  "when": "c. 1597",
+  "form": "drama"
+ },
+ {
+  "id": "william-shakespeare__the-merry-wives-of-windsor",
+  "title": "The Merry Wives of Windsor",
+  "authors": "William Shakespeare",
+  "translators": "",
+  "url": "https://standardebooks.org/ebooks/william-shakespeare/the-merry-wives-of-windsor",
+  "year": 1597,
+  "when": "c. 1597",
+  "form": "drama"
+ },
+ {
+  "id": "william-shakespeare__henry-iv-part-ii",
+  "title": "Henry IV, Part II",
+  "authors": "William Shakespeare",
+  "translators": "",
+  "url": "https://standardebooks.org/ebooks/william-shakespeare/henry-iv-part-ii",
+  "year": 1598,
+  "when": "c. 1598",
+  "form": "drama"
+ },
+ {
+  "id": "william-shakespeare__much-ado-about-nothing",
+  "title": "Much Ado About Nothing",
+  "authors": "William Shakespeare",
+  "translators": "",
+  "url": "https://standardebooks.org/ebooks/william-shakespeare/much-ado-about-nothing",
+  "year": 1598,
+  "when": "c. 1598",
+  "form": "drama"
+ },
+ {
+  "id": "william-shakespeare__as-you-like-it",
+  "title": "As You Like It",
+  "authors": "William Shakespeare",
+  "translators": "",
+  "url": "https://standardebooks.org/ebooks/william-shakespeare/as-you-like-it",
+  "year": 1599,
+  "when": "c. 1599",
+  "form": "drama"
+ },
+ {
+  "id": "william-shakespeare__henry-v",
+  "title": "Henry V",
+  "authors": "William Shakespeare",
+  "translators": "",
+  "url": "https://standardebooks.org/ebooks/william-shakespeare/henry-v",
+  "year": 1599,
+  "when": "c. 1599",
+  "form": "drama"
+ },
+ {
+  "id": "william-shakespeare__julius-caesar",
+  "title": "Julius Caesar",
+  "authors": "William Shakespeare",
+  "translators": "",
+  "url": "https://standardebooks.org/ebooks/william-shakespeare/julius-caesar",
+  "year": 1599,
+  "when": "c. 1599",
+  "form": "drama"
+ },
+ {
+  "id": "william-shakespeare__hamlet",
+  "title": "Hamlet",
+  "authors": "William Shakespeare",
+  "translators": "",
+  "url": "https://standardebooks.org/ebooks/william-shakespeare/hamlet",
+  "year": 1600,
+  "when": "c. 1600",
+  "form": "drama"
+ },
+ {
+  "id": "william-shakespeare__twelfth-night",
+  "title": "Twelfth Night",
+  "authors": "William Shakespeare",
+  "translators": "",
+  "url": "https://standardebooks.org/ebooks/william-shakespeare/twelfth-night",
+  "year": 1601,
+  "when": "c. 1601",
+  "form": "drama"
+ },
+ {
+  "id": "william-shakespeare__troilus-and-cressida",
+  "title": "Troilus and Cressida",
+  "authors": "William Shakespeare",
+  "translators": "",
+  "url": "https://standardebooks.org/ebooks/william-shakespeare/troilus-and-cressida",
+  "year": 1602,
+  "when": "c. 1602",
+  "form": "drama"
+ },
+ {
+  "id": "william-shakespeare__measure-for-measure",
+  "title": "Measure for Measure",
+  "authors": "William Shakespeare",
+  "translators": "",
+  "url": "https://standardebooks.org/ebooks/william-shakespeare/measure-for-measure",
+  "year": 1603,
+  "when": "c. 1603",
+  "form": "drama"
+ },
+ {
+  "id": "william-shakespeare__othello",
+  "title": "Othello",
+  "authors": "William Shakespeare",
+  "translators": "",
+  "url": "https://standardebooks.org/ebooks/william-shakespeare/othello",
+  "year": 1604,
+  "when": "c. 1604",
+  "form": "drama"
+ },
+ {
+  "id": "william-shakespeare__alls-well-that-ends-well",
+  "title": "All’s Well That Ends Well",
+  "authors": "William Shakespeare",
+  "translators": "",
+  "url": "https://standardebooks.org/ebooks/william-shakespeare/alls-well-that-ends-well",
+  "year": 1605,
+  "when": "c. 1605",
+  "form": "drama"
+ },
+ {
+  "id": "miguel-de-cervantes-saavedra__don-quixote__john-ormsby",
+  "title": "Don Quixote",
+  "authors": "Miguel de Cervantes Saavedra",
+  "translators": "John Ormsby",
+  "url": "https://standardebooks.org/ebooks/miguel-de-cervantes-saavedra/don-quixote/john-ormsby",
+  "year": 1605,
+  "when": "1605 and 1615",
+  "form": "novels"
+ },
+ {
+  "id": "william-shakespeare__timon-of-athens",
+  "title": "Timon of Athens",
+  "authors": "William Shakespeare",
+  "translators": "",
+  "url": "https://standardebooks.org/ebooks/william-shakespeare/timon-of-athens",
+  "year": 1605,
+  "when": "c. 1605",
+  "form": "drama"
+ },
+ {
+  "id": "william-shakespeare__antony-and-cleopatra",
+  "title": "Antony and Cleopatra",
+  "authors": "William Shakespeare",
+  "translators": "",
+  "url": "https://standardebooks.org/ebooks/william-shakespeare/antony-and-cleopatra",
+  "year": 1606,
+  "when": "c. 1606",
+  "form": "drama"
+ },
+ {
+  "id": "william-shakespeare__king-lear",
+  "title": "King Lear",
+  "authors": "William Shakespeare",
+  "translators": "",
+  "url": "https://standardebooks.org/ebooks/william-shakespeare/king-lear",
+  "year": 1606,
+  "when": "c. 1606",
+  "form": "drama"
+ },
+ {
+  "id": "william-shakespeare__macbeth",
+  "title": "Macbeth",
+  "authors": "William Shakespeare",
+  "translators": "",
+  "url": "https://standardebooks.org/ebooks/william-shakespeare/macbeth",
+  "year": 1606,
+  "when": "c. 1606",
+  "form": "drama"
+ },
+ {
+  "id": "william-shakespeare__pericles",
+  "title": "Pericles",
+  "authors": "William Shakespeare",
+  "translators": "",
+  "url": "https://standardebooks.org/ebooks/william-shakespeare/pericles",
+  "year": 1607,
+  "when": "c. 1607",
+  "form": "drama"
+ },
+ {
+  "id": "william-shakespeare__coriolanus",
+  "title": "Coriolanus",
+  "authors": "William Shakespeare",
+  "translators": "",
+  "url": "https://standardebooks.org/ebooks/william-shakespeare/coriolanus",
+  "year": 1608,
+  "when": "c. 1608",
+  "form": "drama"
+ },
+ {
+  "id": "william-shakespeare__poetry",
+  "title": "Poetry",
+  "authors": "William Shakespeare",
+  "translators": "",
+  "url": "https://standardebooks.org/ebooks/william-shakespeare/poetry",
+  "year": 1609,
+  "when": "Sonnets published 1609",
+  "form": "poetry"
+ },
+ {
+  "id": "william-shakespeare__cymbeline",
+  "title": "Cymbeline",
+  "authors": "William Shakespeare",
+  "translators": "",
+  "url": "https://standardebooks.org/ebooks/william-shakespeare/cymbeline",
+  "year": 1610,
+  "when": "c. 1610",
+  "form": "drama"
+ },
+ {
+  "id": "william-shakespeare__the-winters-tale",
+  "title": "The Winter’s Tale",
+  "authors": "William Shakespeare",
+  "translators": "",
+  "url": "https://standardebooks.org/ebooks/william-shakespeare/the-winters-tale",
+  "year": 1610,
+  "when": "c. 1610",
+  "form": "drama"
+ },
+ {
+  "id": "william-shakespeare__the-tempest",
+  "title": "The Tempest",
+  "authors": "William Shakespeare",
+  "translators": "",
+  "url": "https://standardebooks.org/ebooks/william-shakespeare/the-tempest",
+  "year": 1611,
+  "when": "c. 1611",
+  "form": "drama"
+ },
+ {
+  "id": "william-shakespeare__henry-viii",
+  "title": "Henry VIII",
+  "authors": "William Shakespeare",
+  "translators": "",
+  "url": "https://standardebooks.org/ebooks/william-shakespeare/henry-viii",
+  "year": 1613,
+  "when": "c. 1613",
+  "form": "drama"
+ },
+ {
+  "id": "rene-descartes__philosophical-works__john-veitch",
+  "title": "Philosophical Works",
+  "authors": "René Descartes",
+  "translators": "John Veitch",
+  "url": "https://standardebooks.org/ebooks/rene-descartes/philosophical-works/john-veitch",
+  "year": 1637,
+  "when": "1637–1644",
+  "form": "philosophy"
+ },
+ {
+  "id": "thomas-hobbes__leviathan",
+  "title": "Leviathan",
+  "authors": "Thomas Hobbes",
+  "translators": "",
+  "url": "https://standardebooks.org/ebooks/thomas-hobbes/leviathan",
+  "year": 1651,
+  "when": "1651",
+  "form": "politics"
+ },
+ {
+  "id": "moliere__tartuffe__curtis-hidden-page",
+  "title": "Tartuffe",
+  "authors": "Molière",
+  "translators": "Curtis Hidden Page",
+  "url": "https://standardebooks.org/ebooks/moliere/tartuffe/curtis-hidden-page",
+  "year": 1664,
+  "when": "1664 (final version 1669)",
+  "form": "drama"
+ },
+ {
+  "id": "john-milton__paradise-lost",
+  "title": "Paradise Lost",
+  "authors": "John Milton",
+  "translators": "",
+  "url": "https://standardebooks.org/ebooks/john-milton/paradise-lost",
+  "year": 1667,
+  "when": "1667",
+  "form": "poetry"
+ },
+ {
+  "id": "john-locke__two-treatises-of-government",
+  "title": "Two Treatises of Government",
+  "authors": "John Locke",
+  "translators": "",
+  "url": "https://standardebooks.org/ebooks/john-locke/two-treatises-of-government",
+  "year": 1689,
+  "when": "1689",
+  "form": "politics"
+ },
+ {
+  "id": "jonathan-swift__gullivers-travels",
+  "title": "Gulliver’s Travels",
+  "authors": "Jonathan Swift",
+  "translators": "",
+  "url": "https://standardebooks.org/ebooks/jonathan-swift/gullivers-travels",
+  "year": 1726,
+  "when": "1726",
+  "form": "novels"
+ },
+ {
+  "id": "david-hume__an-enquiry-concerning-human-understanding",
+  "title": "An Enquiry Concerning Human Understanding",
+  "authors": "David Hume",
+  "translators": "",
+  "url": "https://standardebooks.org/ebooks/david-hume/an-enquiry-concerning-human-understanding",
+  "year": 1748,
+  "when": "1748",
+  "form": "philosophy"
+ },
+ {
+  "id": "henry-fielding__the-history-of-tom-jones-a-foundling",
+  "title": "The History of Tom Jones, a Foundling",
+  "authors": "Henry Fielding",
+  "translators": "",
+  "url": "https://standardebooks.org/ebooks/henry-fielding/the-history-of-tom-jones-a-foundling",
+  "year": 1749,
+  "when": "1749",
+  "form": "novels"
+ },
+ {
+  "id": "voltaire__candide__the-modern-library",
+  "title": "Candide",
+  "authors": "Voltaire",
+  "translators": "The Modern Library",
+  "url": "https://standardebooks.org/ebooks/voltaire/candide/the-modern-library",
+  "year": 1759,
+  "when": "1759",
+  "form": "novels"
+ },
+ {
+  "id": "laurence-sterne__the-life-and-opinions-of-tristram-shandy-gentleman",
+  "title": "The Life and Opinions of Tristram Shandy, Gentleman",
+  "authors": "Laurence Sterne",
+  "translators": "",
+  "url": "https://standardebooks.org/ebooks/laurence-sterne/the-life-and-opinions-of-tristram-shandy-gentleman",
+  "year": 1759,
+  "when": "1759–1767",
+  "form": "novels"
+ },
+ {
+  "id": "edward-gibbon__the-history-of-the-decline-and-fall-of-the-roman-empire",
+  "title": "The History of the Decline and Fall of the Roman Empire",
+  "authors": "Edward Gibbon",
+  "translators": "",
+  "url": "https://standardebooks.org/ebooks/edward-gibbon/the-history-of-the-decline-and-fall-of-the-roman-empire",
+  "year": 1776,
+  "when": "1776–1789",
+  "form": "history"
+ },
+ {
+  "id": "adam-smith__the-wealth-of-nations",
+  "title": "The Wealth of Nations",
+  "authors": "Adam Smith",
+  "translators": "",
+  "url": "https://standardebooks.org/ebooks/adam-smith/the-wealth-of-nations",
+  "year": 1776,
+  "when": "1776",
+  "form": "economics-science"
+ },
+ {
+  "id": "alexander-hamilton_john-jay_james-madison__the-federalist-papers",
+  "title": "The Federalist Papers",
+  "authors": "Alexander Hamilton, John Jay, James Madison",
+  "translators": "",
+  "url": "https://standardebooks.org/ebooks/alexander-hamilton_john-jay_james-madison/the-federalist-papers",
+  "year": 1787,
+  "when": "1787–1788",
+  "form": "politics"
+ },
+ {
+  "id": "jane-austen__emma",
+  "title": "Emma",
+  "authors": "Jane Austen",
+  "translators": "",
+  "url": "https://standardebooks.org/ebooks/jane-austen/emma",
+  "year": 1815,
+  "when": "1815",
+  "form": "novels"
+ },
+ {
+  "id": "karl-marx_friedrich-engels__the-communist-manifesto__samuel-moore",
+  "title": "The Communist Manifesto",
+  "authors": "Karl Marx, Friedrich Engels",
+  "translators": "Samuel Moore",
+  "url": "https://standardebooks.org/ebooks/karl-marx_friedrich-engels/the-communist-manifesto/samuel-moore",
+  "year": 1848,
+  "when": "1848",
+  "form": "economics-science"
+ },
+ {
+  "id": "herman-melville__moby-dick",
+  "title": "Moby Dick",
+  "authors": "Herman Melville",
+  "translators": "",
+  "url": "https://standardebooks.org/ebooks/herman-melville/moby-dick",
+  "year": 1851,
+  "when": "1851",
+  "form": "novels"
+ },
+ {
+  "id": "charles-dickens__little-dorrit",
+  "title": "Little Dorrit",
+  "authors": "Charles Dickens",
+  "translators": "",
+  "url": "https://standardebooks.org/ebooks/charles-dickens/little-dorrit",
+  "year": 1855,
+  "when": "1855–1857",
+  "form": "novels"
+ },
+ {
+  "id": "john-stuart-mill__on-liberty",
+  "title": "On Liberty",
+  "authors": "John Stuart Mill",
+  "translators": "",
+  "url": "https://standardebooks.org/ebooks/john-stuart-mill/on-liberty",
+  "year": 1859,
+  "when": "1859",
+  "form": "politics"
+ },
+ {
+  "id": "charles-darwin__the-origin-of-species",
+  "title": "The Origin of Species",
+  "authors": "Charles Darwin",
+  "translators": "",
+  "url": "https://standardebooks.org/ebooks/charles-darwin/the-origin-of-species",
+  "year": 1859,
+  "when": "1859",
+  "form": "economics-science"
+ },
+ {
+  "id": "leo-tolstoy__war-and-peace__louise-maude_aylmer-maude",
+  "title": "War and Peace",
+  "authors": "Leo Tolstoy",
+  "translators": "Louise Maude, Aylmer Maude",
+  "url": "https://standardebooks.org/ebooks/leo-tolstoy/war-and-peace/louise-maude_aylmer-maude",
+  "year": 1867,
+  "when": "1865–1869",
+  "form": "novels"
+ },
+ {
+  "id": "george-eliot__middlemarch",
+  "title": "Middlemarch",
+  "authors": "George Eliot",
+  "translators": "",
+  "url": "https://standardebooks.org/ebooks/george-eliot/middlemarch",
+  "year": 1871,
+  "when": "1871–1872",
+  "form": "novels"
+ },
+ {
+  "id": "henrik-ibsen__a-dolls-house__r-farquharson-sharp",
+  "title": "A Doll’s House",
+  "authors": "Henrik Ibsen",
+  "translators": "R. Farquharson Sharp",
+  "url": "https://standardebooks.org/ebooks/henrik-ibsen/a-dolls-house/r-farquharson-sharp",
+  "year": 1879,
+  "when": "1879",
+  "form": "drama"
+ },
+ {
+  "id": "fyodor-dostoevsky__the-brothers-karamazov__constance-garnett",
+  "title": "The Brothers Karamazov",
+  "authors": "Fyodor Dostoevsky",
+  "translators": "Constance Garnett",
+  "url": "https://standardebooks.org/ebooks/fyodor-dostoevsky/the-brothers-karamazov/constance-garnett",
+  "year": 1880,
+  "when": "1879–1880",
+  "form": "novels"
+ },
+ {
+  "id": "mark-twain__the-adventures-of-huckleberry-finn",
+  "title": "The Adventures of Huckleberry Finn",
+  "authors": "Mark Twain",
+  "translators": "",
+  "url": "https://standardebooks.org/ebooks/mark-twain/the-adventures-of-huckleberry-finn",
+  "year": 1884,
+  "when": "1884",
+  "form": "novels"
+ },
+ {
+  "id": "friedrich-nietzsche__beyond-good-and-evil__helen-zimmern",
+  "title": "Beyond Good and Evil",
+  "authors": "Friedrich Nietzsche",
+  "translators": "Helen Zimmern, L. A. Magnus",
+  "url": "https://standardebooks.org/ebooks/friedrich-nietzsche/beyond-good-and-evil/helen-zimmern",
+  "year": 1886,
+  "when": "1886",
+  "form": "philosophy"
+ },
+ {
+  "id": "henrik-ibsen__hedda-gabler__edmund-gosse_william-archer",
+  "title": "Hedda Gabler",
+  "authors": "Henrik Ibsen",
+  "translators": "Edmund Gosse, William Archer",
+  "url": "https://standardebooks.org/ebooks/henrik-ibsen/hedda-gabler/edmund-gosse_william-archer",
+  "year": 1890,
+  "when": "1890",
+  "form": "drama"
+ },
+ {
+  "id": "anton-chekhov__uncle-vanya__constance-garnett",
+  "title": "Uncle Vanya",
+  "authors": "Anton Chekhov",
+  "translators": "Constance Garnett",
+  "url": "https://standardebooks.org/ebooks/anton-chekhov/uncle-vanya/constance-garnett",
+  "year": 1897,
+  "when": "1897",
+  "form": "drama"
+ },
+ {
+  "id": "joseph-conrad__short-fiction",
+  "title": "Short Fiction",
+  "authors": "Joseph Conrad",
+  "translators": "",
+  "url": "https://standardebooks.org/ebooks/joseph-conrad/short-fiction",
+  "year": 1899,
+  "when": "1890s–1910s",
+  "form": "novels"
+ },
+ {
+  "id": "thorstein-veblen__the-theory-of-the-leisure-class",
+  "title": "The Theory of the Leisure Class",
+  "authors": "Thorstein Veblen",
+  "translators": "",
+  "url": "https://standardebooks.org/ebooks/thorstein-veblen/the-theory-of-the-leisure-class",
+  "year": 1899,
+  "when": "1899",
+  "form": "economics-science"
+ },
+ {
+  "id": "william-james__pragmatism",
+  "title": "Pragmatism",
+  "authors": "William James",
+  "translators": "",
+  "url": "https://standardebooks.org/ebooks/william-james/pragmatism",
+  "year": 1907,
+  "when": "1907",
+  "form": "philosophy"
+ },
+ {
+  "id": "marcel-proust__in-search-of-lost-time__c-k-scott-moncrieff",
+  "title": "In Search of Lost Time",
+  "authors": "Marcel Proust",
+  "translators": "C. K. Scott Moncrieff",
+  "url": "https://standardebooks.org/ebooks/marcel-proust/in-search-of-lost-time/c-k-scott-moncrieff",
+  "year": 1913,
+  "when": "1913–1927",
+  "form": "novels"
+ },
+ {
+  "id": "james-joyce__a-portrait-of-the-artist-as-a-young-man",
+  "title": "A Portrait of the Artist as a Young Man",
+  "authors": "James Joyce",
+  "translators": "",
+  "url": "https://standardebooks.org/ebooks/james-joyce/a-portrait-of-the-artist-as-a-young-man",
+  "year": 1916,
+  "when": "1916",
+  "form": "novels"
+ },
+ {
+  "id": "luigi-pirandello__six-characters-in-search-of-an-author__edward-storer",
+  "title": "Six Characters in Search of an Author",
+  "authors": "Luigi Pirandello",
+  "translators": "Edward Storer",
+  "url": "https://standardebooks.org/ebooks/luigi-pirandello/six-characters-in-search-of-an-author/edward-storer",
+  "year": 1921,
+  "when": "1921",
+  "form": "drama"
+ },
+ {
+  "id": "george-bernard-shaw__saint-joan",
+  "title": "Saint Joan",
+  "authors": "George Bernard Shaw",
+  "translators": "",
+  "url": "https://standardebooks.org/ebooks/george-bernard-shaw/saint-joan",
+  "year": 1923,
+  "when": "1923",
+  "form": "drama"
+ },
+ {
+  "id": "f-scott-fitzgerald__the-great-gatsby",
+  "title": "The Great Gatsby",
+  "authors": "F. Scott Fitzgerald",
+  "translators": "",
+  "url": "https://standardebooks.org/ebooks/f-scott-fitzgerald/the-great-gatsby",
+  "year": 1925,
+  "when": "1925",
+  "form": "novels"
+ },
+ {
+  "id": "virginia-woolf__to-the-lighthouse",
+  "title": "To the Lighthouse",
+  "authors": "Virginia Woolf",
+  "translators": "",
+  "url": "https://standardebooks.org/ebooks/virginia-woolf/to-the-lighthouse",
+  "year": 1927,
+  "when": "1927",
+  "form": "novels"
+ }
+]
