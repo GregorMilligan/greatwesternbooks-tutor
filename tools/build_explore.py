@@ -11,7 +11,6 @@ from urllib.parse import quote
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 from conversation import CONVERSATIONS, EXCHANGES, FURTHER  # noqa: E402
-import math  # noqa: E402
 
 BOOKS = json.loads((ROOT / "tools" / "books.json").read_text(encoding="utf-8"))
 FORMS = [  # id, label, one-line description
