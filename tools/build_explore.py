@@ -11,6 +11,7 @@ from urllib.parse import quote
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 from conversation import CONVERSATIONS, EXCHANGES, FURTHER  # noqa: E402
+import math  # noqa: E402
 
 BOOKS = json.loads((ROOT / "tools" / "books.json").read_text(encoding="utf-8"))
 FORMS = [  # id, label, one-line description
@@ -215,66 +216,119 @@ def timeline_body():
 
 
 # ---------- Conversations and the Great Conversation ----------
+VOICE_KIND = {"drama": "plays", "poetry": "poetry", "novels": "novels",
+              "philosophy": "ideas", "history": "ideas", "politics": "ideas", "economics-science": "ideas"}
+
+
+def voice_name(b):
+    """A short name for the relay under each conversation."""
+    a = b["authors"]
+    special = {"Alexander Hamilton": "The Federalist", "Karl Marx": "Marx and Engels", "Augustine of Hippo": "Augustine",
+               "Dante Alighieri": "Dante", "Miguel de Cervantes Saavedra": "Cervantes", "Geoffrey Chaucer": "Chaucer"}
+    for k, v in special.items():
+        if a.startswith(k):
+            return v
+    return a.split(",")[0].split()[-1]
+
+
+def short_when(w):
+    """"written 1513, published 1532" -> "1513", for the narrow labels under the relay."""
+    return w.replace("written ", "").split(",")[0].split(" (")[0]
+
+
+def ask_now(q):
+    return "/tutor/?send=1&q=" + quote(q, safe="")
+
+
+def relay(c):
+    """The books in a conversation as a short shelf, in order of writing."""
+    books = sorted(((find(k), note) for k, note in c["books"]), key=lambda t: t[0]["year"])
+    items = []
+    for b, note in books:
+        h = min(78, 34 + int(7 * math.log(max(b.get("words", 20000), 6000) / 6000)))
+        items.append(f'<li><a class="voice" href="/timeline/#{e(b["id"])}" data-note="{e(note)}" data-t="{e(b["title"])}" data-a="{e(short_author(b))}" data-w="{e(b["when"])}" '
+                     f'aria-label="{e(short_author(b))}, {e(b["title"])}, {e(b["when"])}: {e(note)}">'
+                     f'<span class="v-shelf"><span class="v-spine" data-k="{VOICE_KIND[b["form"]]}" style="height:{h}px"></span></span>'
+                     f'<span class="v-who">{e(voice_name(b))}</span><span class="v-yr">{e(short_when(b["when"]))}</span></a></li>')
+    return f'<ol class="relay" aria-label="The books in this conversation, oldest first">{"".join(items)}</ol>'
+
+
 def conversations_body():
-    cards = []
+    arts = []
     for c in CONVERSATIONS:
         rows = []
-        for key, note in c["books"]:
+        for key, note in sorted(c["books"], key=lambda t: find(t[0])["year"]):
             b = find(key)
             rows.append(f'<li><a href="/timeline/#{e(b["id"])}">{e(short_author(b))}, <em>{e(b["title"])}</em></a>'
-                        f' <span class="yr">{e(b["when"])}</span><span class="what">{e(note)}</span></li>')
-        more = "".join(f'<li>{e(a)}, <em>{e(t)}</em> <span class="yr">{e(y)}</span><span class="what">{e(n)}</span></li>'
+                        f' <span class="v-when">{e(b["when"])}</span><span class="what">{e(note)}</span></li>')
+        more = "".join(f'<li>{e(a)}, <em>{e(t)}</em> <span class="v-when">{e(y)}</span><span class="what">{e(n)}</span></li>'
                        for a, t, y, n in FURTHER[c["id"]])
-        cards.append(f"""<article class="idea" id="{c['id']}">
-  <h3>{e(c['name'])}</h3>
-  <p class="idea-q">{e(c['question'])}</p>
-  <p>{e(c['intro'])}</p>
-  <a class="question" href="{tutor_link(c['ask'])}"><span class="tag">Ask the tutor</span>{e(c['ask'])}</a>
-  <details class="drop"><summary>The books in this conversation <span>{len(rows)}</span></summary><ol class="voices">{''.join(rows)}</ol></details>
+        arts.append(f"""<article class="convo" id="{c['id']}" aria-labelledby="{c['id']}-h">
+  <div class="convo-top">
+    <div>
+      <h2 id="{c['id']}-h">{e(c['name'])}</h2>
+      <p class="convo-q">{e(c['question'])}</p>
+      <p class="convo-intro">{e(c['intro'])}</p>
+    </div>
+    <a class="convo-ask" href="{ask_now(c['ask'])}"><span class="convo-ask-label">Ask the tutor</span>{e(c['ask'])} <span aria-hidden="true">→</span></a>
+  </div>
+  <div class="relay-scroll">{relay(c)}</div>
+  <p class="relay-caption" aria-live="polite"><span class="hint-hover">Oldest on the left. Point at a book to see what it adds.</span><span class="hint-touch">Oldest on the left. Swipe along; tap a book to find it on the timeline.</span></p>
+  <details class="drop"><summary>The books, with a line on each <span>{len(rows)}</span></summary><ol class="voices">{''.join(rows)}</ol></details>
   <details class="drop drop-more"><summary>Carry it on: more recent books <span>{len(FURTHER[c['id']])}</span></summary>
     <p class="note">These aren't in the library, so the tutor can't quote them. They're suggestions for reading further.</p>
     <ul class="voices">{more}</ul></details>
 </article>""")
-    toc = "".join(f'<a class="chip" href="#{c["id"]}">{e(c["name"])}</a>' for c in CONVERSATIONS)
+    toc = "".join(f'<li><a href="#{c["id"]}"><span class="toc-name">{e(c["name"])}</span><span class="toc-q">{e(c["question"])}</span></a></li>' for c in CONVERSATIONS)
 
     ex = []
     for a, b, note in sorted(EXCHANGES, key=lambda t: find(t[0])["year"]):
         A, B = find(a), find(b)
         ex.append(f'<li><p class="pair"><a href="/timeline/#{e(A["id"])}">{e(short_author(A))}</a>'
-                  f' <span class="arrow" aria-label="responds to">answers</span> '
+                  f' <span class="answers">answers</span> '
                   f'<a href="/timeline/#{e(B["id"])}">{e(short_author(B))}</a>'
-                  f' <span class="yr">{e(B["when"])} → {e(A["when"])}</span></p><p>{e(note)}</p></li>')
+                  f' <span class="v-when">{e(B["when"])} → {e(A["when"])}</span></p><p>{e(note)}</p></li>')
 
     return f"""<div class="container">
-  <div class="hero hero-tight">
-    <p class="kicker">Conversations</p>
+  <div class="hero hero-tight convo-hero">
     <h1>Follow one question through the books</h1>
     <p class="lede">The Great Books aren't separate monuments. They form what's been called the Great Conversation: one long argument in which each writer <span class="mark">answers, borrows from or quarrels with</span> the ones who came before. Pick a question below and listen in.</p>
-    <div class="actions"><a class="textlink" href="/great-conversation/">What is the Great Conversation? →</a></div>
+    <p class="convo-how">Read the short guide, put the question to the tutor, then read the books in order, earliest first. <a href="/great-conversation/">What is the Great Conversation?</a></p>
   </div>
 
-  <section aria-labelledby="how-h" class="how">
-    <p class="label" id="how-h">How to use a conversation</p>
-    <ol class="how-steps">
-      <li><strong>Read the question</strong> and the short guide to who says what.</li>
-      <li><strong>Ask the tutor</strong> the suggested question. It cites the passages so you can check.</li>
-      <li><strong>Open the book list</strong> and read the authors in order, earliest first.</li>
-      <li><strong>Carry it on</strong> with a more recent book, then make up your own mind.</li>
-    </ol>
-  </section>
+  <nav class="convo-toc" aria-labelledby="toc-h">
+    <h2 class="sr-only" id="toc-h">The ten conversations</h2>
+    <ol>{toc}</ol>
+  </nav>
 
-  <section aria-labelledby="ideas-h">
-    <div class="section-head"><div><p class="label">Ten conversations</p><h2 id="ideas-h">Choose a question</h2></div><a class="textlink" href="/timeline/">See the timeline →</a></div>
-    <div class="chips">{toc}</div>
-    <div class="ideas">{''.join(cards)}</div>
-  </section>
+  <div class="convos">{''.join(arts)}</div>
 
-  <section aria-labelledby="ex-h">
-    <div class="section-head"><div><p class="label">Direct replies</p><h2 id="ex-h">Who answers whom</h2></div></div>
+  <section class="convo-ex" aria-labelledby="ex-h">
+    <div class="home-section-head"><h2 id="ex-h">Who answers whom</h2><a class="textlink" href="/timeline/">The timeline →</a></div>
     <p class="note">Places where one author in this library openly takes up another, in order of writing.</p>
     <ol class="exchanges">{''.join(ex)}</ol>
   </section>
-</div>"""
+</div>
+<script>
+(function () {{
+  // Under each conversation, name the book under the pointer or keyboard focus, with what it adds.
+  document.querySelectorAll(".convo").forEach(function (art) {{
+    var cap = art.querySelector(".relay-caption"), idle = cap.innerHTML, list = art.querySelector(".relay");
+    function show(a) {{
+      cap.innerHTML = "";
+      var t = document.createElement("strong"); t.textContent = a.getAttribute("data-a") + ", " + a.getAttribute("data-t");
+      cap.appendChild(t);
+      cap.appendChild(document.createTextNode(" (" + a.getAttribute("data-w") + "): " + a.getAttribute("data-note")));
+    }}
+    art.querySelectorAll(".voice").forEach(function (a) {{
+      a.addEventListener("mouseenter", function () {{ show(a); }});
+      a.addEventListener("focus", function () {{ show(a); }});
+    }});
+    list.addEventListener("mouseleave", function () {{ cap.innerHTML = idle; }});
+    list.addEventListener("focusout", function (ev) {{ if (!list.contains(ev.relatedTarget)) cap.innerHTML = idle; }});
+  }});
+}})();
+</script>"""
 
 
 def great_conversation_body():
