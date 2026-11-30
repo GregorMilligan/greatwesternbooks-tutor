@@ -2,7 +2,9 @@
   "platform": { "apiRuntime": "python:3.11" },
   "routes": [
     { "route": "/tutor", "redirect": "/tutor/", "statusCode": 301 },
-    { "route": "/about", "redirect": "/about/", "statusCode": 301 }
+    { "route": "/about", "redirect": "/about/", "statusCode": 301 },
+    { "route": "/conversation", "redirect": "/conversation/", "statusCode": 301 },
+    { "route": "/timeline", "redirect": "/timeline/", "statusCode": 301 }
   ],
   "responseOverrides": {
     "404": { "redirect": "/", "statusCode": 302 }
